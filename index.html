@@ -21,19 +21,19 @@
       --bg-panel:     #f9f6f1;
       --bg-modal:     #f9f6f1;
       --bg-input:     #f9f6f1;
-      --border:       #e5ddd0;
-      --border-light: #ede8e0;
-      --accent:       #8c7355;
-      --accent-hover: #7a6248;
-      --accent-light: #f0e8dc;
-      --text-primary: #2c2620;
-      --text-muted:   #9c8e7e;
-      --text-dim:     #c8bdb0;
+      --border:       #e3e3e3;
+      --border-light: #ececec;
+      --accent:       #3d3d3d;
+      --accent-hover: #1f1f1f;
+      --accent-light: #ededed;
+      --text-primary: #1f1f1f;
+      --text-muted:   #8a8a8a;
+      --text-dim:     #b8b8b8;
       --danger:       #8a6e6e;
       --success:      #6e7e74;
       --warning:      #c9a84c;
-      --shadow-sm:    0 1px 3px rgba(44,38,32,0.06);
-      --shadow-md:    0 4px 16px rgba(44,38,32,0.08);
+      --shadow-sm:    0 1px 3px rgba(30,30,30,0.06);
+      --shadow-md:    0 4px 16px rgba(30,30,30,0.08);
       --radius-sm:    6px;
       --radius-md:    10px;
       --radius-lg:    16px;
@@ -115,9 +115,9 @@
     .nav-btn:hover {
       color: var(--text-primary);
       background: radial-gradient(closest-side,
-        rgba(60, 52, 44, 0.13) 0%,
-        rgba(60, 52, 44, 0.07) 55%,
-        rgba(60, 52, 44, 0) 100%);
+        rgba(40, 40, 40, 0.13) 0%,
+        rgba(40, 40, 40, 0.07) 55%,
+        rgba(40, 40, 40, 0) 100%);
       border-radius: 999px;
     }
     /* Current page is marked by colour alone — no underline. */
@@ -129,9 +129,9 @@
     .nav-btn.active:hover {
       color: var(--accent);
       background: radial-gradient(closest-side,
-        rgba(60, 52, 44, 0.10) 0%,
-        rgba(60, 52, 44, 0.05) 55%,
-        rgba(60, 52, 44, 0) 100%);
+        rgba(40, 40, 40, 0.10) 0%,
+        rgba(40, 40, 40, 0.05) 55%,
+        rgba(40, 40, 40, 0) 100%);
     }
 
     .nav-btn.home-icon {
@@ -198,7 +198,7 @@
     }
     .nav-drop-item:hover {
       background: radial-gradient(closest-side,
-        rgba(60, 52, 44, 0.13) 0%, rgba(60, 52, 44, 0.07) 55%, rgba(60, 52, 44, 0) 100%);
+        rgba(40, 40, 40, 0.13) 0%, rgba(40, 40, 40, 0.07) 55%, rgba(40, 40, 40, 0) 100%);
     }
     .nav-drop-item.active { color: var(--accent); }
     /* The category keeps its highlight while you move down into the list */
@@ -206,7 +206,7 @@
     .nav-group.open > .nav-btn {
       color: var(--text-primary);
       background: radial-gradient(closest-side,
-        rgba(60, 52, 44, 0.13) 0%, rgba(60, 52, 44, 0.07) 55%, rgba(60, 52, 44, 0) 100%);
+        rgba(40, 40, 40, 0.13) 0%, rgba(40, 40, 40, 0.07) 55%, rgba(40, 40, 40, 0) 100%);
       border-radius: 999px;
     }
     .nav-group:hover > .nav-btn.active,
@@ -255,7 +255,7 @@
     /* The add-a-piece modal borrows the museum modal's shell */
     #culturalModalOverlay {
       position: fixed; inset: 0;
-      background: rgba(44,38,32,0.3);
+      background: rgba(30,30,30,0.3);
       display: flex; align-items: center; justify-content: center;
       z-index: 220;
     }
@@ -263,7 +263,7 @@
     #culturalModalBox {
       background: var(--bg-modal);
       border-radius: var(--radius-lg);
-      box-shadow: 0 20px 60px rgba(44,38,32,0.15);
+      box-shadow: 0 20px 60px rgba(30,30,30,0.15);
       width: 460px; max-width: 92vw; max-height: 86vh;
       overflow-y: auto; padding: 28px;
     }
@@ -288,9 +288,9 @@
     #homenav .nav-btn:hover {
       color: var(--text-primary);
       background: radial-gradient(closest-side,
-        rgba(60, 52, 44, 0.13) 0%,
-        rgba(60, 52, 44, 0.07) 55%,
-        rgba(60, 52, 44, 0) 100%);
+        rgba(40, 40, 40, 0.13) 0%,
+        rgba(40, 40, 40, 0.07) 55%,
+        rgba(40, 40, 40, 0) 100%);
       border-radius: 999px;
     }
 
@@ -412,9 +412,9 @@
       z-index: 8;
       transition: opacity 0.25s ease;
       background: radial-gradient(closest-side,
-        rgba(60, 52, 44, 0.16) 0%,
-        rgba(60, 52, 44, 0.08) 55%,
-        rgba(60, 52, 44, 0) 100%);
+        rgba(40, 40, 40, 0.16) 0%,
+        rgba(40, 40, 40, 0.08) 55%,
+        rgba(40, 40, 40, 0) 100%);
     }
     #clusterCursor {
       position: absolute;
@@ -427,9 +427,9 @@
       z-index: 8;
       transition: opacity 0.25s ease;
       background: radial-gradient(closest-side,
-        rgba(60, 52, 44, 0.16) 0%,
-        rgba(60, 52, 44, 0.08) 55%,
-        rgba(60, 52, 44, 0) 100%);
+        rgba(40, 40, 40, 0.16) 0%,
+        rgba(40, 40, 40, 0.08) 55%,
+        rgba(40, 40, 40, 0) 100%);
     }
     #clusterArea.soft-cursor { cursor: none; }
     #clusterArea.soft-cursor #clusterSvg { cursor: none; }
@@ -477,9 +477,19 @@
       fill: var(--text-secondary, #5a5048);
       pointer-events: none;
     }
-    .tl-centre { stroke: var(--accent); stroke-width: 1.2; stroke-dasharray: 3 4; opacity: 0.7; }
-    .tl-guide line { stroke: var(--accent); stroke-width: 1; opacity: 0.55; }
-    .tl-guide text { font-family: 'Inter', sans-serif; font-size: 10.5px; fill: var(--accent); }
+    .tl-centre { stroke: #2b2b2b; stroke-width: 1.1; stroke-dasharray: 3 4; opacity: 0.55; }
+    .tl-guide line { stroke: #2b2b2b; stroke-width: 1; opacity: 0.35; }
+    .tl-guide text { font-family: 'Inter', sans-serif; font-size: 10.5px; fill: #444; }
+    #timelineView .tl-year-label { fill: #8a8a8a; }
+    .tl-lane-name text { fill: #4a4a4a; }
+    .tl-pt-label { fill: #333; }
+    .tl-chip { background: #f0f0f0; color: #222; }
+    .tl-d-lane h3, .tl-d-year { color: #8a8a8a; }
+    .tl-d-name { color: #1f1f1f; }
+    .tl-d-btn:hover .tl-d-name { color: #000; }
+    .tl-d-btn { border-bottom-color: #e8e8e8; }
+    .tl-jump { background: #f0f0f0; color: #222; }
+    #tlRange { color: #1a1a1a; }
     #tlFocusBar {
       display: flex;
       align-items: center;
@@ -489,6 +499,24 @@
       flex-wrap: wrap;
     }
     #tlFocusBar.hidden { display: none; }
+    /* Stays in reach while scrolling the list on a phone */
+    #tlFocusBar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg-main);
+    }
+    /* Vertical scrolling stays with the page; sideways swipes step through time */
+    #timelineView #timelineArea { touch-action: pan-y pinch-zoom; }
+    .tl-list-link { display: none; }
+    /* On a phone the page itself scrolls, so the bar pins itself to the top */
+    #tlFocusBar.pinned {
+      position: fixed;
+      left: 0;
+      right: 0;
+      top: env(safe-area-inset-top, 0px);
+      box-shadow: 0 6px 16px rgba(30,30,30,0.08);
+    }
     .tl-bar-step { display: flex; align-items: center; gap: 6px; }
     #tlRange {
       font-family: 'Playfair Display', Georgia, serif;
@@ -511,7 +539,7 @@
     .tl-bar-btn:hover {
       color: var(--text-primary);
       background: radial-gradient(closest-side,
-        rgba(60, 52, 44, 0.13) 0%, rgba(60, 52, 44, 0.07) 55%, rgba(60, 52, 44, 0) 100%);
+        rgba(40, 40, 40, 0.13) 0%, rgba(40, 40, 40, 0.07) 55%, rgba(40, 40, 40, 0) 100%);
     }
     #tlDetails { padding: 6px 28px 48px; max-width: 920px; }
     #tlDetails.hidden { display: none; }
@@ -584,7 +612,11 @@
       cursor: pointer;
     }
     @media (max-width: 700px) {
-      #tlFocusBar { padding: 0 12px 6px; }
+      #tlFocusBar { padding: 6px 12px 6px; justify-content: center; }
+      .tl-list-link { display: inline-block; }
+      #tlBack { order: 1; }
+      .tl-list-link { order: 2; }
+      .tl-bar-step { order: 3; width: 100%; justify-content: space-between; }
       #tlRange { font-size: 17px; min-width: 112px; }
       .tl-bar-btn { padding: 8px 8px; font-size: 13px; }
       #tlDetails { padding: 4px 16px 40px; }
@@ -969,7 +1001,7 @@
       height: auto;
       display: block;
       background: var(--bg-input);
-      box-shadow: 0 10px 28px rgba(44,38,32,0.12);
+      box-shadow: 0 10px 28px rgba(30,30,30,0.12);
     }
     .sc-item .sc-none {
       aspect-ratio: 4 / 5;
@@ -1009,7 +1041,7 @@
     }
     .gallery-mode button:hover {
       background: radial-gradient(closest-side,
-        rgba(60, 52, 44, 0.13) 0%, rgba(60, 52, 44, 0.07) 55%, rgba(60, 52, 44, 0) 100%);
+        rgba(40, 40, 40, 0.13) 0%, rgba(40, 40, 40, 0.07) 55%, rgba(40, 40, 40, 0) 100%);
     }
     .gallery-mode button.active { color: var(--accent); }
     @media (prefers-reduced-motion: reduce) {
@@ -1151,7 +1183,7 @@
       border-left: 1px solid var(--border);
       overflow-y: auto;
       z-index: 50;
-      box-shadow: -4px 0 16px rgba(44,38,32,0.06);
+      box-shadow: -4px 0 16px rgba(30,30,30,0.06);
     }
     #detailPanel.hidden { display: none; }
     .panel-close {
@@ -1296,7 +1328,7 @@
     #modalOverlay {
       position: fixed;
       inset: 0;
-      background: rgba(44,38,32,0.3);
+      background: rgba(30,30,30,0.3);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1306,7 +1338,7 @@
     #modalBox {
       background: var(--bg-modal);
       border-radius: var(--radius-lg);
-      box-shadow: 0 20px 60px rgba(44,38,32,0.15);
+      box-shadow: 0 20px 60px rgba(30,30,30,0.15);
       width: 580px;
       max-height: 85vh;
       overflow-y: auto;
@@ -1665,7 +1697,7 @@
     #museumModalOverlay {
       position: fixed;
       inset: 0;
-      background: rgba(44,38,32,0.3);
+      background: rgba(30,30,30,0.3);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1675,7 +1707,7 @@
     #museumModalBox {
       background: var(--bg-modal);
       border-radius: var(--radius-lg);
-      box-shadow: 0 20px 60px rgba(44,38,32,0.15);
+      box-shadow: 0 20px 60px rgba(30,30,30,0.15);
       width: 460px;
       max-height: 80vh;
       overflow-y: auto;
@@ -1699,7 +1731,7 @@
       font-size: 19px;
       line-height: 1;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(44,38,32,0.10);
+      box-shadow: 0 6px 18px rgba(30,30,30,0.10);
       z-index: 160;
       opacity: 0;
       pointer-events: none;
@@ -1868,7 +1900,7 @@
       height: var(--puzzle-img);
       overflow: hidden;
       background: var(--bg-input);
-      box-shadow: 0 8px 24px rgba(44,38,32,0.10);
+      box-shadow: 0 8px 24px rgba(30,30,30,0.10);
       margin: 0;
     }
     .puzzle-item[data-side="left"]  { left: var(--puzzle-cap); top: 0; }
@@ -2262,7 +2294,7 @@
       <div class="view-header">
         <div>
           <h1>Timeline</h1>
-          <p id="timelineCount">All of history · tap anywhere to look closer</p>
+          <p id="timelineCount">Click to see a 50-year block of history</p>
         </div>
         <div class="header-controls">
           <select class="filter-select" id="eraJump">
@@ -2280,6 +2312,7 @@
           </select>
         </div>
       </div>
+      <div id="tlBarSentinel" aria-hidden="true"></div>
       <div id="tlFocusBar" class="hidden">
         <button type="button" class="tl-bar-btn" id="tlBack">&larr; all of history</button>
         <div class="tl-bar-step">
@@ -2287,6 +2320,7 @@
           <div id="tlRange"></div>
           <button type="button" class="tl-bar-btn" id="tlNext" aria-label="25 years later">later &rsaquo;</button>
         </div>
+        <button type="button" class="tl-bar-btn tl-list-link" id="tlToList">the list &darr;</button>
       </div>
       <div id="timelineArea">
         <svg id="timelineSvg"></svg>
@@ -3617,7 +3651,7 @@ function getArtworksForMuseum(museum) {
    SECTION 3: DEMO DATA
 ================================================================ */
 function seedDemoData() {
-  const SEED_VERSION = 33;
+  const SEED_VERSION = 35;
   const meta = getMeta();
   if (meta.seeded && meta.seedVersion >= SEED_VERSION) return;
 
@@ -3631,7 +3665,7 @@ function seedDemoData() {
       movement: 'Ancient',
       location: 'Louvre, Paris',
       coordinates: { lat: 48.8606, lng: 2.3376 },
-      imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Front_views_of_the_Venus_de_Milo.jpg/800px-Front_views_of_the_Venus_de_Milo.jpg',
+      imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Front_views_of_the_Venus_de_Milo.jpg/500px-Front_views_of_the_Venus_de_Milo.jpg',
       thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Front_views_of_the_Venus_de_Milo.jpg/500px-Front_views_of_the_Venus_de_Milo.jpg',
       description: 'Ancient Greek sculpture depicting the goddess Aphrodite, famous for its missing arms.',
       tags: ['sculpture', 'greek', 'iconic'],
@@ -3663,8 +3697,8 @@ function seedDemoData() {
       movement: 'Renaissance',
       location: 'Louvre, Paris',
       coordinates: { lat: 48.8606, lng: 2.3376 },
-      imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/400px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg',
-      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/200px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg',
+      imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/500px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg',
+      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/500px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg',
       description: 'Half-length portrait of a woman, widely considered the most famous painting in the world.',
       tags: ['portrait', 'iconic', 'da vinci'],
       notes: '',
@@ -3679,8 +3713,8 @@ function seedDemoData() {
       movement: 'Baroque',
       location: 'Mauritshuis, The Hague',
       coordinates: { lat: 52.0805, lng: 4.3142 },
-      imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/1665_Girl_with_a_Pearl_Earring.jpg/400px-1665_Girl_with_a_Pearl_Earring.jpg',
-      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/1665_Girl_with_a_Pearl_Earring.jpg/200px-1665_Girl_with_a_Pearl_Earring.jpg',
+      imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/1665_Girl_with_a_Pearl_Earring.jpg/500px-1665_Girl_with_a_Pearl_Earring.jpg',
+      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/1665_Girl_with_a_Pearl_Earring.jpg/500px-1665_Girl_with_a_Pearl_Earring.jpg',
       description: 'A tronie of a girl wearing an exotic dress and a large pearl earring.',
       tags: ['portrait', 'dutch golden age', 'iconic'],
       notes: '',
@@ -3727,8 +3761,8 @@ function seedDemoData() {
       movement: 'Baroque',
       location: 'Museo del Prado, Madrid',
       coordinates: { lat: 40.4138, lng: -3.6921 },
-      imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg/450px-Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg',
-      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg/220px-Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg',
+      imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg/500px-Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg',
+      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg/500px-Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg',
       description: 'A complex composition depicting the Infanta Margarita surrounded by attendants, with Velázquez himself painting at a large canvas.',
       tags: ['baroque', 'spanish golden age', 'velazquez'],
       notes: '',
@@ -3744,7 +3778,7 @@ function seedDemoData() {
       location: 'Museo del Prado, Madrid',
       coordinates: { lat: 40.4138, lng: -3.6921 },
       imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/The_Garden_of_earthly_delights.jpg/500px-The_Garden_of_earthly_delights.jpg',
-      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/The_Garden_of_earthly_delights.jpg/220px-The_Garden_of_earthly_delights.jpg',
+      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/The_Garden_of_earthly_delights.jpg/500px-The_Garden_of_earthly_delights.jpg',
       description: 'A triptych depicting Paradise, earthly pleasures, and Hell, filled with fantastical imagery and surreal creatures.',
       tags: ['triptych', 'surreal', 'bosch'],
       notes: '',
@@ -3791,8 +3825,8 @@ function seedDemoData() {
       movement: 'High Renaissance',
       location: 'Vatican Museums, Vatican City',
       coordinates: { lat: 41.9029, lng: 12.4545 },
-      imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Creaci%C3%B3n_de_Ad%C3%A1m.jpg/500px-Creaci%C3%B3n_de_Ad%C3%A1m.jpg',
-      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Creaci%C3%B3n_de_Ad%C3%A1m.jpg/220px-Creaci%C3%B3n_de_Ad%C3%A1m.jpg',
+      imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Creaci%C3%B3n_de_Ad%C3%A1m.jpg/500px-Creaci%C3%B3n_de_Ad%C3%A1m.jpg',
+      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Creaci%C3%B3n_de_Ad%C3%A1m.jpg/500px-Creaci%C3%B3n_de_Ad%C3%A1m.jpg',
       description: 'The ceiling of the Sistine Chapel, featuring the iconic Creation of Adam and scenes from Genesis.',
       tags: ['fresco', 'michelangelo', 'renaissance'],
       notes: '',
@@ -3808,7 +3842,7 @@ function seedDemoData() {
       location: 'Vatican Museums, Vatican City',
       coordinates: { lat: 41.9029, lng: 12.4545 },
       imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg/500px-%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg',
-      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg/220px-%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg',
+      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg/500px-%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg',
       description: 'A fresco depicting ancient Greek philosophers gathered in a grand classical hall, with Plato and Aristotle at center.',
       tags: ['fresco', 'raphael', 'philosophy'],
       notes: '',
@@ -4353,7 +4387,7 @@ function seedDemoData() {
     { name: 'Uffizi Gallery', city: 'Florence', country: 'Italy', dateVisited: '', rating: '', imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Florence%2C_Italy_-_panoramio_%28125%29.jpg/500px-Florence%2C_Italy_-_panoramio_%28125%29.jpg', notes: 'One of the world\'s oldest galleries, holding an unrivalled collection of Italian Renaissance painting in the heart of Florence.' },
     { name: 'Vatican Museums', city: 'Vatican City', country: 'Vatican City', dateVisited: '', rating: '', imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Vatican_Museums_Spiral_Staircase_2012.jpg/500px-Vatican_Museums_Spiral_Staircase_2012.jpg', notes: 'The papal museums of Vatican City, displaying centuries of art amassed by the Church and crowned by the Sistine Chapel.' },
     { name: 'Museo de Arte Moderno', city: 'Mexico City', country: 'Mexico', dateVisited: '', rating: '', imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Museo_de_Arte_Moderno_Chapultepec.jpg/500px-Museo_de_Arte_Moderno_Chapultepec.jpg', notes: 'Home of Frida Kahlo\'s The Two Fridas.' },
-    { name: 'Palacio de Bellas Artes', city: 'Mexico City', country: 'Mexico', dateVisited: '', rating: '', imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Palacio_de_Bellas_Artes%2C_M%C3%A9xico%2C_2013-10-11%2C_DD_01.jpg/500px-Palacio_de_Bellas_Artes%2C_M%C3%A9xico%2C_2013-10-11%2C_DD_01.jpg', notes: 'Houses murals by Rivera, Orozco, and Siqueiros.' },
+    { name: 'Palacio de Bellas Artes', city: 'Mexico City', country: 'Mexico', dateVisited: '', rating: '', imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Bellas_Artes_01.jpg/500px-Bellas_Artes_01.jpg', notes: 'Houses murals by Rivera, Orozco, and Siqueiros.' },
     { name: 'Museo Nacional de Antropología', city: 'Mexico City', country: 'Mexico', dateVisited: '', rating: '', imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Museo_Nacional_de_Antropolog%C3%ADa_%28El_Paragua%29_%288263441535%29.jpg/500px-Museo_Nacional_de_Antropolog%C3%ADa_%28El_Paragua%29_%288263441535%29.jpg', notes: 'Houses the Aztec Sun Stone and one of the world\'s great pre-Columbian collections.' },
     { name: 'Musée d\'Orsay', city: 'Paris', country: 'France', dateVisited: '', rating: '', imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/MuseeDOrsay.jpg/500px-MuseeDOrsay.jpg', notes: 'Housed in a Beaux-Arts railway station; world\'s largest collection of Impressionist and Post-Impressionist masterpieces.' },
     { name: 'Centre Pompidou', city: 'Paris', country: 'France', dateVisited: '', rating: '', imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Centre_Pompidou_%40_Beaubourg_%40_Paris_%2815448205062%29.jpg/500px-Centre_Pompidou_%40_Beaubourg_%40_Paris_%2815448205062%29.jpg', notes: 'High-tech architecture by Piano and Rogers; home to Europe\'s largest collection of modern and contemporary art.' },
@@ -4363,7 +4397,7 @@ function seedDemoData() {
     { name: 'Art Omi', city: 'Ghent', country: 'United States', dateVisited: '', rating: '', imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Art_Omi_%289236813787%29.jpg/500px-Art_Omi_%289236813787%29.jpg', notes: '120-acre international arts center with an outdoor sculpture field and artist residency programs in the Hudson Valley.' },
     { name: 'Dia Beacon', city: 'Beacon', country: 'United States', dateVisited: '', rating: '', imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Diabeacon_2006.jpg/500px-Diabeacon_2006.jpg', notes: 'Dia Art Foundation\'s riverfront museum in a converted Nabisco factory; major works by Serra, Judd, and Heizer.' },
     { name: 'Peggy Guggenheim Collection', city: 'Venice', country: 'Italy', dateVisited: '', rating: '', imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Palazzo_Venier_dei_Leoni_a_Dorsoduro_Venezia.jpg/500px-Palazzo_Venier_dei_Leoni_a_Dorsoduro_Venezia.jpg', notes: 'Peggy Guggenheim\'s former home on the Grand Canal; one of Europe\'s most important modern art museums.' },
-    { name: 'Guggenheim Museum Bilbao', city: 'Bilbao', country: 'Spain', dateVisited: '', rating: '', imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/GuggenheimBilbao.jpg/500px-GuggenheimBilbao.jpg', notes: 'Frank Gehry\'s titanium-clad masterpiece; credited with transforming Bilbao\'s economy and global profile.' },
+    { name: 'Guggenheim Museum Bilbao', city: 'Bilbao', country: 'Spain', dateVisited: '', rating: '', imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/GuggenheimBilbao.jpg/500px-GuggenheimBilbao.jpg', notes: 'Frank Gehry\'s titanium-clad masterpiece; credited with transforming Bilbao\'s economy and global profile.' },
     { name: 'Summer Palace', city: 'Beijing', country: 'China', dateVisited: '', rating: '', imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Long_Corridor%2C_Summer_Palace.jpg/500px-Long_Corridor%2C_Summer_Palace.jpg', notes: 'Imperial garden palace and UNESCO World Heritage Site; ensemble of lakes, gardens, and palaces on the outskirts of Beijing.' },
     { name: 'The Frick Collection', city: 'New York', country: 'United States', dateVisited: '', rating: '', imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Frick_Collection_New_York_entr%C3%A9e.jpg/500px-Frick_Collection_New_York_entr%C3%A9e.jpg', notes: 'Industrialist Henry Clay Frick\'s Gilded Age mansion on Fifth Avenue, displaying his intimate collection of Old Master paintings, sculpture, and decorative arts.' },
     { name: 'Neue Galerie', city: 'New York', country: 'United States', dateVisited: '', rating: '', imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Neue_Gallery_%2848059179353%29.jpg/500px-Neue_Gallery_%2848059179353%29.jpg', notes: 'A museum of early-20th-century German and Austrian art set in a Fifth Avenue mansion; home to Klimt\'s golden portrait of Adele Bloch-Bauer.' },
@@ -4432,6 +4466,30 @@ function seedDemoData() {
     const newArtworks = demos.filter(d => !existingTitles.has(d.title.toLowerCase())).map(stamp);
     if (newArtworks.length > 0) saveArtworks([...existingArtworks, ...newArtworks]);
 
+    // Pictures live in the file: re-sync stored artworks to the seed's image links
+    {
+      const byTitle = new Map(demos.map(d => [d.title.toLowerCase(), d]));
+      const all = getArtworks();
+      let changed = false;
+      for (const a of all) {
+        const d = byTitle.get((a.title || '').toLowerCase());
+        if (!d) continue;
+        if (d.imageUrl && a.imageUrl !== d.imageUrl) { a.imageUrl = d.imageUrl; changed = true; }
+        if (d.thumbnailUrl && a.thumbnailUrl !== d.thumbnailUrl) { a.thumbnailUrl = d.thumbnailUrl; changed = true; }
+      }
+      if (changed) saveArtworks(all);
+
+      // and museum photos the same way
+      const mByName = new Map(demoMuseums.map(d => [d.name.toLowerCase(), d]));
+      const ms = getMuseums();
+      let mChanged = false;
+      for (const m of ms) {
+        const d = mByName.get((m.name || '').toLowerCase());
+        if (d && d.imageUrl && m.imageUrl !== d.imageUrl) { m.imageUrl = d.imageUrl; mChanged = true; }
+      }
+      if (mChanged) saveMuseums(ms);
+    }
+
     const existingMuseums = getMuseums();
     const existingMuseumNames = new Set(existingMuseums.map(m => m.name.toLowerCase()));
     const newMuseums = demoMuseums.filter(m => !existingMuseumNames.has(m.name.toLowerCase())).map(stamp);
@@ -4452,7 +4510,7 @@ function seedDemoData() {
         }
         // Venus de Milo: per-image minimum is ~500px; old seed had 300px/150px which return HTTP 400
         if (a.title === 'Venus de Milo') {
-          a.imageUrl = 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Front_views_of_the_Venus_de_Milo.jpg/800px-Front_views_of_the_Venus_de_Milo.jpg';
+          a.imageUrl = 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Front_views_of_the_Venus_de_Milo.jpg/500px-Front_views_of_the_Venus_de_Milo.jpg';
           a.thumbnailUrl = 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Front_views_of_the_Venus_de_Milo.jpg/500px-Front_views_of_the_Venus_de_Milo.jpg';
           changed = true;
         }
@@ -4976,6 +5034,24 @@ const TL_HALF = 25;
 const TL_LOGK = 50;    // how hard the deep past is folded up so the recent centuries get room
 const TL_LOGL = Math.log(1 + (TL_NOW - TL_MIN) / TL_LOGK);
 let tlFocus = null;    // the centre year while zoomed in; null shows all of history
+
+// Each strand gets a muted, warm jewel tone; the chart around them stays black, white and grey
+const TL_COLORS = {
+  movement: '#8b3a4a',      // garnet
+  architecture: '#8a6a44',  // smoky topaz
+  art: '#b25f3c',           // carnelian
+  ballet: '#b37d8a',        // rose quartz
+  kingdom: '#9c8040',       // old gold
+  music: '#74568a',         // amethyst
+  opera: '#96466e',         // tourmaline
+  philosophy: '#5c8a6d',    // jade
+  politics: '#4d6489',      // sapphire
+  religion: '#c49243',      // amber
+  science: '#3f8481',       // aquamarine
+  invention: '#7f8a45',     // peridot
+  theatre: '#a8484a',       // ruby
+  war: '#6e2f35'            // oxblood
+};
 let tlApi = null;      // the controls the last render built
 
 function tlOverX(year, left, width) {
@@ -4999,17 +5075,20 @@ function tlClampCentre(c) {
 
 function tlLanes() {
   const lanes = [
-    { key: 'movement', label: 'Movements', span: true, color: '#b8976a' },
-    { key: 'art', label: 'Artworks', color: '#8c7355' },
-    { key: 'kingdom', label: 'Kingdoms & empires', short: 'Kingdoms', span: true, color: EVENT_COLORS.kingdom }
+    { key: 'movement', label: 'Artistic Movements', short: 'Movements', span: true, color: TL_COLORS.movement },
+    { key: 'art', label: 'Artworks', color: TL_COLORS.art },
+    { key: 'kingdom', label: 'Kingdoms & empires', short: 'Kingdoms', span: true, color: TL_COLORS.kingdom }
   ];
   ['war', 'politics', 'science', 'invention', 'religion', 'philosophy',
    'architecture', 'music', 'opera', 'ballet', 'theatre'].forEach(k => {
     const l = EVENT_LANES.find(x => x.key === k);
-    if (l) lanes.push({ key: k, label: l.label, color: EVENT_COLORS[k] || '#9e9890' });
+    if (l) lanes.push({ key: k, label: l.label, color: TL_COLORS[k] || '#777' });
   });
-  // Strands run in alphabetical order, top to bottom
-  return lanes.sort((x, y) => x.label.localeCompare(y.label));
+  // Artistic movements lead, kingdoms close, the rest run alphabetically between
+  const first = lanes.filter(l => l.key === 'movement');
+  const last = lanes.filter(l => l.key === 'kingdom');
+  const rest = lanes.filter(l => l.key !== 'movement' && l.key !== 'kingdom').sort((x, y) => x.label.localeCompare(y.label));
+  return first.concat(rest, last);
 }
 
 function tlItems() {
@@ -5017,18 +5096,17 @@ function tlItems() {
   const items = [];
   Object.entries(MOVEMENTS).forEach(([name, m]) => {
     if (name === 'Other') return;
-    items.push({ lane: 'movement', label: name, start: m.start, end: m.end, color: m.color, span: true });
+    items.push({ lane: 'movement', label: name, start: m.start, end: m.end, color: TL_COLORS.movement, span: true });
   });
   getArtworks().forEach(a => {
     if (a.year == null) return;
-    items.push({ lane: 'art', label: a.title, year: a.year, sub: a.artist || '', artwork: a,
-      color: (MOVEMENTS[a.movement] && MOVEMENTS[a.movement].color) || '#8c7355' });
+    items.push({ lane: 'art', label: a.title, year: a.year, sub: a.artist || '', artwork: a, color: TL_COLORS.art });
   });
   HISTORY_SPANS.forEach(s => items.push({ lane: 'kingdom', label: s.label, start: s.start,
     end: s.end == null ? thisYear : s.end, open: s.end == null, wiki: s.wiki, span: true,
-    color: EVENT_COLORS.kingdom }));
+    color: TL_COLORS.kingdom }));
   HISTORY_EVENTS.forEach(e => items.push({ lane: e.category, label: e.label, year: e.year,
-    wiki: e.wiki, color: EVENT_COLORS[e.category] || '#9e9890' }));
+    wiki: e.wiki, color: TL_COLORS[e.category] || '#777' }));
   return items;
 }
 
@@ -5094,20 +5172,27 @@ function renderTimeline() {
   lanes.forEach(l => {
     gLanes.append('rect')
       .attr('x', left).attr('y', l.y + 2).attr('width', plotW).attr('height', l.h - 4)
-      .attr('rx', 7).attr('fill', l.color).attr('fill-opacity', 0.06);
+      .attr('rx', 7).attr('fill', '#1a1a1a').attr('fill-opacity', 0.035);
     if (!l.span) {
       const cy = l.y + Math.round(POINT_ROW * 0.64);
       gLanes.append('line')
         .attr('x1', left + 4).attr('x2', left + plotW - 4).attr('y1', cy).attr('y2', cy)
-        .attr('stroke', l.color).attr('stroke-opacity', 0.42).attr('stroke-width', 1.6)
+        .attr('stroke', '#bdbdbd').attr('stroke-opacity', 0.9).attr('stroke-width', 1.2)
         .attr('stroke-linecap', 'round');
     }
     const lg = gLanes.append('g').attr('class', 'tl-lane-name');
     lg.append('circle').attr('cx', left - 10).attr('cy', l.y + l.h / 2).attr('r', 3.2).attr('fill', l.color);
-    lg.append('text')
+    const name = lg.append('text')
       .attr('x', left - 19).attr('y', l.y + l.h / 2).attr('dy', '0.35em')
-      .attr('text-anchor', 'end')
-      .text(phone && l.short ? l.short : l.label);
+      .attr('text-anchor', 'end');
+    if (l.key === 'movement') {
+      // Two lines, so the full name fits even in a phone's narrow margin
+      name.attr('dy', null);
+      name.append('tspan').attr('x', left - 19).attr('dy', '-0.25em').text('Artistic');
+      name.append('tspan').attr('x', left - 19).attr('dy', '1.15em').text('Movements');
+    } else {
+      name.text(phone && l.short ? l.short : l.label);
+    }
   });
 
   const centreLine = gPlot.append('line').attr('class', 'tl-centre')
@@ -5117,7 +5202,7 @@ function renderTimeline() {
     .data(items.filter(i => i.span)).join('g').attr('class', 'tl-span');
   spanSel.append('rect')
     .attr('y', d => d._y).attr('height', SPAN_ROW - 3).attr('rx', (SPAN_ROW - 3) / 2)
-    .attr('fill', d => d.color).attr('fill-opacity', d => d.lane === 'movement' ? 0.62 : 0.5);
+    .attr('fill', d => d.color).attr('fill-opacity', 0.82);
   spanSel.append('text').attr('class', 'tl-span-label')
     .attr('y', d => d._y + (SPAN_ROW - 3) / 2).attr('dy', '0.35em')
     .text(d => d.label).style('display', 'none');
@@ -5125,7 +5210,7 @@ function renderTimeline() {
   const ptSel = gPlot.selectAll('g.tl-pt')
     .data(items.filter(i => !i.span)).join('g').attr('class', 'tl-pt');
   ptSel.append('circle').attr('r', d => d.lane === 'art' ? 8 : 6.5)
-    .attr('fill', d => d.color).attr('opacity', 0.4).attr('filter', 'url(#tlGlow)');
+    .attr('fill', d => d.color).attr('opacity', 0.28).attr('filter', 'url(#tlGlow)');
   ptSel.append('circle').attr('class', 'tl-dot').attr('r', d => d.lane === 'art' ? 4.6 : 3.7)
     .attr('fill', d => d.color).attr('stroke', '#fffdf8').attr('stroke-width', 1.2);
   ptSel.append('text').attr('class', 'tl-pt-label').attr('text-anchor', 'middle')
@@ -5169,7 +5254,7 @@ function renderTimeline() {
       if (x < left - 1 || x > left + plotW + 1 || x - last < gap) return;
       last = x;
       gAxis.append('line').attr('x1', x).attr('x2', x).attr('y1', TOP - 6).attr('y2', H - 8)
-        .attr('stroke', '#e8dfd2').attr('stroke-width', 1);
+        .attr('stroke', '#e6e6e6').attr('stroke-width', 1);
       gAxis.append('text').attr('class', 'tl-year-label').attr('x', x).attr('y', TOP - 14)
         .attr('text-anchor', 'middle').text(tlTickLabel(t));
     });
@@ -5260,6 +5345,7 @@ function renderTimeline() {
   // Tap anywhere: on a point, centre on it; anywhere else, centre on that year.
   // Once zoomed in, tapping a point opens it instead.
   svg.on('click.tl', ev => {
+    if (area.dataset.swiped) return;
     const [mx, my] = d3.pointer(ev);
     if (mx < left - 4 || mx > left + plotW + 4) return;
     const lane = lanes.find(l => my >= l.y && my < l.y + l.h);
@@ -5317,12 +5403,15 @@ function tlUpdateChrome(items, lanes) {
   const count = document.getElementById('timelineCount');
   if (tlFocus == null) {
     bar.classList.add('hidden');
-    count.textContent = 'All of history · tap anywhere to look closer';
+    count.textContent = 'Click to see a 50-year block of history';
   } else {
     bar.classList.remove('hidden');
     document.getElementById('tlRange').textContent =
       formatYear(tlFocus - TL_HALF) + ' – ' + formatYear(tlFocus + TL_HALF);
-    count.textContent = 'Fifty years around ' + formatYear(tlFocus) + ' · tap a point to read about it';
+    count.textContent = 'Fifty years around ' + formatYear(tlFocus) + ' · tap a point, or swipe for earlier and later';
+    const lo = tlFocus - TL_HALF, hi = tlFocus + TL_HALF;
+    const n = items.filter(it => !it.span && it.year >= lo && it.year <= hi).length;
+    document.getElementById('tlToList').innerHTML = (n ? n + (n === 1 ? ' thing' : ' things') : 'the list') + ' &darr;';
   }
   tlRenderDetails(items, lanes);
 }
@@ -5347,7 +5436,7 @@ function tlRenderDetails(items, lanes) {
     if (!rows.length) return;
     html += '<section class="tl-d-lane"><h3><i style="background:' + esc(l.color) + '"></i>' + esc(l.label) + '</h3>' +
       rows.map(r => {
-        const src = r.artwork ? (r.artwork.thumbnailUrl || r.artwork.imageUrl) : '';
+        const src = r.artwork ? (r.artwork.imageUrl || r.artwork.thumbnailUrl) : '';
         const thumb = src ? '<img src="' + safeUrl(src) + '" alt="" loading="lazy">' : '';
         return '<div class="tl-d-row" data-i="' + items.indexOf(r) + '">' +
           '<button type="button" class="tl-d-btn">' + thumb +
@@ -5533,7 +5622,7 @@ function renderPlaySelection() {
     '</div>' +
     rows.map(r =>
       '<div class="sel-row">' +
-        '<span class="sel-thread" style="color:' + (THEME_KIND_COLOR[r.kind] || '#8c7355') + '">' + esc(r.label) + '</span>' +
+        '<span class="sel-thread" style="color:' + (THEME_KIND_COLOR[r.kind] || '#3d3d3d') + '">' + esc(r.label) + '</span>' +
         '<span class="sel-others">' +
           r.others.map(o => '<button class="sel-link" data-sel-go="' + esc(o.id) + '">' + esc(o.title) + '</button>').join('') +
         '</span>' +
@@ -5557,7 +5646,7 @@ function renderPlaySelection() {
    ("point of hue"), plus artist / place / movement / technique.
    Only a theme shared by two or more pieces becomes a thread. */
 const THEME_KIND_COLOR = {
-  word:     '#8c7355',
+  word:     '#3d3d3d',
   tag:      '#7a8aaa',
   movement: '#8a5a5a',
   artist:   '#6a8a7a',
@@ -5892,7 +5981,7 @@ function renderCluster() {
   // Threads (links)
   const linkSel = clusterSvgG.append('g').selectAll('line')
     .data(links).join('line')
-    .attr('stroke', '#d8cfc2')
+    .attr('stroke', '#d0d0d0')
     .attr('stroke-width', 1);
 
   // Theme nodes
@@ -5904,7 +5993,7 @@ function renderCluster() {
 
   themeSel.append('circle')
     .attr('r', d => 4 + Math.min(d.degree, 8))
-    .attr('fill', d => THEME_KIND_COLOR[d.kind] || '#8c7355')
+    .attr('fill', d => THEME_KIND_COLOR[d.kind] || '#3d3d3d')
     .attr('fill-opacity', 0.85);
   themeSel.append('text')
     .text(d => d.label)
@@ -5912,7 +6001,7 @@ function renderCluster() {
     .attr('text-anchor', 'middle')
     .attr('font-size', '10px')
     .attr('font-family', "'Inter', sans-serif")
-    .attr('fill', '#6f6558');
+    .attr('fill', '#555555');
 
   // Artwork nodes
   const nodeR = 22;
@@ -5936,7 +6025,7 @@ function renderCluster() {
         .attr('clip-path', 'url(#' + clipId + ')')
         .attr('preserveAspectRatio', 'xMidYMid slice');
     } else {
-      g.append('circle').attr('r', nodeR).attr('fill', '#ede8e0');
+      g.append('circle').attr('r', nodeR).attr('fill', '#ececec');
       g.append('text')
         .text(d.artwork.title.slice(0, 2).toUpperCase())
         .attr('text-anchor', 'middle').attr('dominant-baseline', 'central')
@@ -5947,7 +6036,7 @@ function renderCluster() {
       .attr('fill', 'none').attr('stroke', d.color).attr('stroke-width', 1.5);
     g.append('text')
       .attr('y', nodeR + 13).attr('text-anchor', 'middle')
-      .attr('font-size', '9px').attr('fill', '#9c8e7e')
+      .attr('font-size', '9px').attr('fill', '#8a8a8a')
       .attr('font-family', "'Inter', sans-serif")
       .text(d.artwork.title.length > 14 ? d.artwork.title.slice(0, 12) + '...' : d.artwork.title);
   });
@@ -5983,7 +6072,7 @@ function renderCluster() {
     if (!id) {
       nodeSel.attr('opacity', 1);
       themeSel.attr('opacity', 1);
-      linkSel.attr('stroke-opacity', 1).attr('stroke', '#d8cfc2');
+      linkSel.attr('stroke-opacity', 1).attr('stroke', '#d0d0d0');
       return;
     }
     const myThreads = new Set(themes.filter(t => t.works.includes(id)).map(t => t.id));
@@ -5992,7 +6081,7 @@ function renderCluster() {
     nodeSel.attr('opacity', n => reached.has(n.id) ? 1 : 0.12);
     themeSel.attr('opacity', n => myThreads.has(n.id) ? 1 : 0.12);
     linkSel
-      .attr('stroke', l => myThreads.has(l.source.id || l.source) ? '#b9a68c' : '#d8cfc2')
+      .attr('stroke', l => myThreads.has(l.source.id || l.source) ? '#b9a68c' : '#d0d0d0')
       .attr('stroke-opacity', l => myThreads.has(l.source.id || l.source) ? 1 : 0.06);
   }
   playSpotlightFn = spotlightArtwork;
@@ -6020,7 +6109,7 @@ function renderCluster() {
     '<div class="legend-title">Threads</div>' +
     top.map(t =>
       '<div class="legend-item">' +
-        '<div class="legend-dot" style="background:' + (THEME_KIND_COLOR[t.kind] || '#8c7355') + '"></div>' +
+        '<div class="legend-dot" style="background:' + (THEME_KIND_COLOR[t.kind] || '#3d3d3d') + '"></div>' +
         '<span class="legend-label">' + esc(t.label) + ' (' + t.works.length + ')</span>' +
       '</div>'
     ).join('') +
@@ -7529,6 +7618,51 @@ function init() {
   document.getElementById('tlBack').addEventListener('click', () => tlShowAll());
   document.getElementById('tlPrev').addEventListener('click', () => { if (tlFocus != null) tlFocusOn(tlFocus - TL_HALF); });
   document.getElementById('tlNext').addEventListener('click', () => { if (tlFocus != null) tlFocusOn(tlFocus + TL_HALF); });
+  document.getElementById('tlToList').addEventListener('click', () => {
+    const d = document.getElementById('tlDetails');
+    const bar = document.getElementById('tlFocusBar');
+    const y = d.getBoundingClientRect().top + window.scrollY - bar.offsetHeight - 6;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+    const v = document.getElementById('timelineView');
+    if (v.scrollHeight > v.clientHeight + 4) v.scrollTo({ top: d.offsetTop - bar.offsetHeight - 6, behavior: 'smooth' });
+  });
+  // Phones: pin the bar to the top once it would scroll away
+  (() => {
+    const bar = document.getElementById('tlFocusBar');
+    const sentinel = document.getElementById('tlBarSentinel');
+    const phoneMQ = window.matchMedia('(max-width: 700px)');
+    const check = () => {
+      const on = phoneMQ.matches && currentView === 'timeline' && !bar.classList.contains('hidden') &&
+        sentinel.getBoundingClientRect().top < 0;
+      if (on === bar.classList.contains('pinned')) return;
+      bar.classList.toggle('pinned', on);
+      sentinel.style.height = on ? bar.offsetHeight + 'px' : '';
+    };
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    document.addEventListener('scroll', check, { passive: true, capture: true });
+  })();
+
+  // Swipe sideways on the chart, once zoomed in, to step 25 years
+  (() => {
+    const area = document.getElementById('timelineArea');
+    let sx = 0, sy = 0, st = 0, track = false;
+    area.addEventListener('touchstart', e => {
+      if (tlFocus == null || e.touches.length !== 1) { track = false; return; }
+      track = true; sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now();
+    }, { passive: true });
+    area.addEventListener('touchend', e => {
+      if (!track) return;
+      track = false;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - sx, dy = t.clientY - sy;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.6 && Date.now() - st < 700) {
+        area.dataset.swiped = '1';
+        setTimeout(() => { delete area.dataset.swiped; }, 400);
+        tlFocusOn(tlFocus + (dx < 0 ? TL_HALF : -TL_HALF));
+      }
+    }, { passive: true });
+  })();
 
   // Zoom controls - Cluster
   document.getElementById('clZoomIn').addEventListener('click', () => {

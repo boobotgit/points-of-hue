@@ -1537,7 +1537,7 @@
        MUSEUMS VIEW (also used by ARTISTS VIEW)
     ============================================================ */
     #museumsView, #artistsView, #patronsView, #sitesView,
-    #songsView, #playsView, #balletsView, #operasView, #buildingsView { flex-direction: column; }
+    #playsView, #balletsView, #operasView, #buildingsView { flex-direction: column; }
     #museumsScroll, #artistsScroll, #patronsScroll, #sitesScroll {
       flex: 1;
       overflow-y: auto;
@@ -2475,28 +2475,7 @@
       <div id="artistsScroll"><div id="artistsGrid"></div></div>
     </section>
 
-    <!-- SITES VIEW (places, as distinct from institutions) -->
-    <section id="sitesView" class="view hidden">
-      <div class="view-header">
-        <div>
-          <h1>Sites</h1>
-          <p id="sitesCount">Places, rather than institutions</p>
-        </div>
-        <div class="header-controls">
-          <button class="btn-add" id="addSiteBtn">+ Add Site</button>
-        </div>
-      </div>
-      <div id="sitesScroll"><div id="sitesGrid"></div></div>
-    </section>
-
-    <!-- SONGS / PLAYS / BALLETS / OPERAS / BUILDINGS -->
-    <section id="songsView" class="view hidden">
-      <div class="view-header">
-        <div><h1>Songs</h1><p id="songsCount"></p></div>
-        <div class="header-controls"><button class="btn-add" data-add-cultural="song">+ Add Song</button></div>
-      </div>
-      <div class="cultural-scroll"><div id="songsGrid" class="cultural-grid"></div></div>
-    </section>
+    <!-- PLAYS / BALLETS / OPERAS / STRUCTURES -->
     <section id="playsView" class="view hidden">
       <div class="view-header">
         <div><h1>Plays</h1><p id="playsCount"></p></div>
@@ -4769,8 +4748,6 @@ function switchView(name) {
   if (name === 'gallery') renderGallery();
   if (name === 'artists') renderArtists();
   if (name === 'patrons') renderPatrons();
-  if (name === 'sites') renderSites();
-  if (name === 'songs') renderCultural('song');
   if (name === 'plays') renderCultural('theatre');
   if (name === 'ballets') renderCultural('ballet');
   if (name === 'operas') renderCultural('opera');
@@ -6803,14 +6780,10 @@ const NAV_TREE = [
     { view: 'ballets',   label: 'ballets' },
     { view: 'operas',    label: 'operas' },
     { view: 'plays',     label: 'plays' },
-    { view: 'songs',     label: 'songs' },
     { view: 'buildings', label: 'structures' }
   ]},
   { key: 'when',  label: 'when',  items: [ { view: 'timeline', label: 'timeline' } ]},
-  { key: 'where', label: 'where', items: [
-    { view: 'museums',   label: 'museums' },
-    { view: 'sites',     label: 'sites' }
-  ]},
+  { key: 'where', label: 'where', items: [ { view: 'museums', label: 'museums' } ]},
   { key: 'why',   label: 'why',   items: [ { view: 'cluster', label: 'play' } ]}
 ];
 
@@ -6882,7 +6855,6 @@ function markNavActive(view) {
 ================================================================ */
 const CULTURAL_KEY = 'artatlas_cultural';
 const CULTURAL_KINDS = {
-  song:         { view: 'songs',     grid: 'songsGrid',     count: 'songsCount',     noun: 'song',     plural: 'songs' },
   theatre:      { view: 'plays',     grid: 'playsGrid',     count: 'playsCount',     noun: 'play',     plural: 'plays' },
   ballet:       { view: 'ballets',   grid: 'balletsGrid',   count: 'balletsCount',   noun: 'ballet',   plural: 'ballets' },
   opera:        { view: 'operas',    grid: 'operasGrid',    count: 'operasCount',    noun: 'opera',    plural: 'operas' },
@@ -6899,6 +6871,18 @@ function getCulturalItems(kind) { return getCultural()[kind] || []; }
 // Operas and plays written into the site itself, so they travel with it.
 // Anything added in the browser sits alongside these untouched.
 const SEED_CULTURAL = {
+  architecture: [
+    { title: "Palace of Versailles", creator: "Louis Le Vau & Jules Hardouin-Mansart, for Louis XIV", year: 1682, aside: "Versailles, France", wiki: "Palace of Versailles" },
+    { title: "Ghost Ranch", creator: "Georgia O’Keeffe’s home and studio", year: 1940, aside: "Abiquiú, New Mexico", wiki: "Ghost Ranch" },
+    { title: "Art Omi", creator: "Francis Greenburger", year: 1992, aside: "Ghent, New York · sculpture and architecture park", wiki: "Art Omi" },
+    { title: "Teotihuacán", creator: "Teotihuacan civilisation", year: -100, aside: "near Mexico City · c. 100 BCE–550 CE", wiki: "Teotihuacan" },
+    { title: "Chichén Itzá", creator: "Maya", year: 600, aside: "Yucatán, Mexico · El Castillo c. 1000", wiki: "Chichen Itza" },
+    { title: "Forbidden City", creator: "Yongle Emperor, Ming dynasty", year: 1420, aside: "Beijing", wiki: "Forbidden City" },
+    { title: "Temple of Heaven", creator: "Yongle Emperor, Ming dynasty", year: 1420, aside: "Beijing", wiki: "Temple of Heaven" },
+    { title: "Summer Palace", creator: "Qianlong Emperor; rebuilt by Empress Dowager Cixi", year: 1750, aside: "Beijing · rebuilt 1888", wiki: "Summer Palace" },
+    { title: "Big Ben (Elizabeth Tower)", creator: "Augustus Pugin & Charles Barry", year: 1859, aside: "London", wiki: "Big Ben" },
+    { title: "Eiffel Tower", creator: "Gustave Eiffel", year: 1889, aside: "Paris", wiki: "Eiffel Tower" }
+  ],
   ballet: [
     { title: 'Firebird', creator: 'George Balanchine & Jerome Robbins', year: 1949, aside: 'New York City Ballet',
       pointOfHue: 'Saw this in 2026. Loved the costumes and set by Chagall. Wished the performances were 10 times as long so I could soak in the colors.' },
@@ -6957,7 +6941,7 @@ function ensureCulturalSeeds() {
         creator: seed.creator,
         year: seed.year,
         aside: seed.aside,
-        wiki: '',
+        wiki: seed.wiki || '',
         pointOfHue: seed.pointOfHue || '',
         createdAt: new Date().toISOString()
       });
@@ -6967,7 +6951,7 @@ function ensureCulturalSeeds() {
   saveCultural(store);
   localStorage.setItem(CULTURAL_SEED_KEY, SEED_CULTURAL_VERSION);
 }
-const SEED_CULTURAL_VERSION = '14';
+const SEED_CULTURAL_VERSION = '16';
 
 // These lists start empty on purpose — they are yours to fill.
 // This clears the old auto-seeded entries once, then never touches your own.
@@ -7170,7 +7154,6 @@ function renderPatrons() {
 }
 
 function renderMuseums() { renderPlaces('museum'); }
-function renderSites() { renderPlaces('site'); }
 
 // Museums and sites share a card; only the filter and the target grid differ.
 function renderPlaces(kind) {
@@ -7337,9 +7320,8 @@ function handleMuseumFormSubmit(e) {
     addMuseum(data);
   }
 
-  const wasSite = pendingPlaceType === 'site';
   closeMuseumModal();
-  if (wasSite || currentView === 'sites') renderSites(); else renderMuseums();
+  renderMuseums();
 }
 
 function handleDeleteMuseum(id) {
@@ -7540,8 +7522,6 @@ function init() {
   document.getElementById('culturalModalOverlay').addEventListener('click', (e) => {
     if (e.target.id === 'culturalModalOverlay') closeCulturalModal();
   });
-  // Adding a site uses the museum form; it is saved with type 'site'
-  document.getElementById('addSiteBtn').addEventListener('click', () => openMuseumModal(null, 'site'));
 
   // Soft grey circle instead of a pointer, on the timeline and on Play
   function attachSoftCursor(areaId, cursorId) {
@@ -7594,11 +7574,13 @@ function init() {
     // Lewis Carroll, Alice's Adventures in Wonderland (1865), split where a reader breathes
     const PHRASES = [
       'In another moment',
-      'down went Alice after it,',
-      'never once considering',
+      'down went Alice',
+      'after it, never',
+      'once considering',
       'how in the world',
-      'she was to get',
-      'out again.'
+      'she was to',
+      'get out',
+      'again.'
     ];
     const NS = 'http://www.w3.org/2000/svg';
     const layer = document.createElement('div');
@@ -7642,28 +7624,50 @@ function init() {
     });
 
     let H = 0, W = 0;
+    // The empty spaces: beside each picture there is a white space the size of half
+    // a picture, top right of each pair and bottom left. One phrase sits in each.
+    const gaps = () => {
+      const out = [];
+      puzzle.querySelectorAll('.puzzle-pair').forEach(pair => {
+        const l = pair.querySelector('.puzzle-item[data-side="left"]');
+        const r = pair.querySelector('.puzzle-item[data-side="right"]');
+        if (!l || !r) return;
+        const size = l.offsetWidth;
+        const top = pair.offsetTop;
+        out.push({ x: r.offsetLeft, w: size, y: top + size * 0.25 });
+        out.push({ x: l.offsetLeft, w: size, y: top + size * 1.25 });
+      });
+      return out;
+    };
     const layout = () => {
       H = puzzle.offsetHeight;
       W = puzzle.offsetWidth;
       if (!H || !W) return;
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-      const top = 90, bottom = H - 110;
+      const spots = gaps();
+      const baseSize = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
       lines.forEach((ln, i) => {
+        const g = spots[i];
+        if (!g) { ln.t.style.display = 'none'; ln.y = 1e9; return; }
         ln.t.style.display = 'none';
-        // measure the phrase, then give it a gentle curve a little longer than itself
+        ln.t.style.fontSize = '';
+        // measure the phrase, and shrink it if it would not fit its white space
         const probe = document.createElementNS(NS, 'text');
         probe.setAttribute('class', 'alice-line');
         probe.textContent = ln.text;
         svg.appendChild(probe);
-        const tw = probe.getComputedTextLength();
+        const natural = parseFloat(getComputedStyle(probe).fontSize) || baseSize;
+        let tw = probe.getComputedTextLength();
         svg.removeChild(probe);
-        const len = Math.min(W * 0.94, tw * 1.12 + 16);
-        const y = top + (bottom - top) * (i / (lines.length - 1));
-        // lines drift left and right as they descend, like a meandering stream
-        const cx = W * (i % 2 ? 0.58 : 0.42);
-        const x0 = Math.max(W * 0.04, Math.min(W * 0.96 - len, cx - len / 2));
+        const room = g.w * 0.86;
+        let size = natural;
+        if (tw * 1.1 > room) { size = Math.max(13, natural * room / (tw * 1.1)); tw = tw * size / natural; }
+        ln.t.style.fontSize = size + 'px';
+        const len = Math.min(g.w * 0.94, tw * 1.12 + 12);
+        const y = g.y;
+        const x0 = g.x + (g.w - len) / 2;
         const x1 = x0 + len;
-        const a = (i % 2 ? -1 : 1) * Math.min(16, len * 0.06);
+        const a = (i % 2 ? -1 : 1) * Math.min(10, len * 0.05);
         ln.path.setAttribute('d', 'M' + x0 + ',' + y + ' C' + (x0 + len / 3) + ',' + (y - a) + ' ' + (x0 + 2 * len / 3) + ',' + (y + a) + ' ' + x1 + ',' + y);
         ln.grad.setAttribute('x1', x0); ln.grad.setAttribute('x2', x1);
         ln.grad.setAttribute('y1', 0); ln.grad.setAttribute('y2', 0);

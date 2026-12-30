@@ -1979,8 +1979,8 @@
       .alice-shadow { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
     }
 
-    /* Chalk: a line traced on the left picture draws itself, then the same line
-       draws over the right one, to show where one artist echoes the other. */
+    /* Paintbrush: a shape painted in white over one picture, then the same shape
+       painted over its partner, to show where one artist echoes the other. */
     .chalk-layer {
       position: absolute;
       inset: 0;
@@ -1990,29 +1990,21 @@
       z-index: 3;
       overflow: visible;
     }
-    .chalk-line {
+    .chalk-line, .chalk-shade, .brush-bristle {
       fill: none;
-      stroke: #ffffff;
-      stroke-width: 2.6px;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      vector-effect: non-scaling-stroke;
-      stroke-dasharray: 1;
-      stroke-dashoffset: 1;
-      opacity: 0.92;
-    }
-    .chalk-shade {
-      fill: none;
-      stroke: rgba(20, 20, 20, 0.35);
-      stroke-width: 5px;
       stroke-linecap: round;
       stroke-linejoin: round;
       vector-effect: non-scaling-stroke;
       stroke-dasharray: 1;
       stroke-dashoffset: 1;
     }
-    .chalk-on .chalk-line, .chalk-on .chalk-shade {
-      transition: stroke-dashoffset 2.2s cubic-bezier(.45,.05,.35,1);
+    /* a faint dark edge keeps white paint visible over white marble */
+    .chalk-shade { stroke: rgba(20, 20, 20, 0.22); stroke-width: 10px; }
+    .chalk-line { stroke: #ffffff; stroke-width: 7px; opacity: 0.86; }
+    /* a thinner, brighter stroke inside the first, like the loaded middle of a brush */
+    .brush-bristle { stroke: #ffffff; stroke-width: 2.6px; opacity: 0.95; }
+    .chalk-on .chalk-line, .chalk-on .chalk-shade, .chalk-on .brush-bristle {
+      transition: stroke-dashoffset 2.6s cubic-bezier(.45,.05,.35,1);
       stroke-dashoffset: 0;
     }
     .chalk-caption {
@@ -2026,11 +2018,10 @@
       text-shadow: 0 0 3px rgba(20,20,20,0.55), 0 1px 1px rgba(20,20,20,0.4);
       opacity: 0;
       transition: opacity 1.2s ease 0.6s;
-      filter: url(#chalkRough);
     }
     .chalk-on .chalk-caption { opacity: 0.95; }
     @media (prefers-reduced-motion: reduce) {
-      .chalk-line, .chalk-shade { stroke-dashoffset: 0; }
+      .chalk-line, .chalk-shade, .brush-bristle { stroke-dashoffset: 0; }
       .chalk-caption { opacity: 0.95; }
     }
 
@@ -7378,36 +7369,30 @@ function init() {
   (() => {
     const pairs = [...document.querySelectorAll('#landing-puzzle .puzzle-pair')];
     if (!pairs.length) return;
-    // Each tracing: a line drawn on the left picture (in % of the square), the box it
-    // fills there, and the box the same line fills on the right picture.
+    // One pair at a time. A shape is traced on its native picture (in % of the square)
+    // and painted first over its partner, then over itself.
     const TRACINGS = [
-      { // the Madonna's veiled head and shoulders, laid over the urinal's outline
-        d: 'M30,46 C33,39 37,35 39,29 C39,20 43,13 48,12 C53,12 57,18 57,26 C58,32 61,37 66,44 M44,17 C42,24 44,32 48,34 C52,33 55,27 54,20',
-        from: [30, 12, 66, 46], to: [13, 1, 87, 60] },
-      { // Titian's sleeping nude, arm behind her head; Matisse lays her down the other way
-        d: 'M97,70 C95,74 92,77 89,80 C85,83 80,85 75,87 C69,89 63,92 57,95 M88,86 C80,91 70,94 60,97',
-        from: [57, 70, 97, 97], to: [66, 50, 96, 70], flip: true },
-      { // the doorway at the left of Delacroix's room, and the framed doorway in Picasso's
-        d: 'M26,17 L40,17 L40,53 L26,53 Z M28.5,21 L37.5,21 L37.5,49 L28.5,49 Z',
-        from: [26, 17, 40, 53], to: [16, 10, 47, 66] },
-      { // Ernst's round face and its two eyes, and a painted eye
-        d: 'M30,45 A20,20.5 0 1,1 70,45 A20,20.5 0 1,1 30,45 M37.4,44 A2.6,2.6 0 1,1 42.6,44 A2.6,2.6 0 1,1 37.4,44 M56.6,42 A3.4,3.4 0 1,1 63.4,42 A3.4,3.4 0 1,1 56.6,42',
-        from: [30, 24.5, 70, 65.5], to: [29, 9.8, 69, 41.8],
-        captions: [
-          { text: 'how my husband sees me :P', style: 'left:6%;right:6%;bottom:4%;text-align:center' },
-          { text: 'how I see me', style: 'right:6%;bottom:6%;text-align:right' }
-        ] }
+      { // the outline of Duchamp's Fountain and its basin, painted over the Madonna, then on the urinal
+        d: 'M38,3 C30,10 22,22 18,36 C15,46 14,52 15,59 L85,59 C86,52 85,46 82,36 C78,22 70,10 62,3 C55,0 45,0 38,3 Z ' +
+           'M43,7 C35,15 28,28 24,46 L76,46 C72,28 65,15 57,7 C53,5 47,5 43,7 Z',
+        native: 'right', box: [14, 0.8, 86, 59], other: [24, 11, 77, 90] }
     ];
+    // Words written on pictures, independent of any tracing
+    const CAPTIONS = {
+      3: [
+        { side: 'left', text: 'how my husband sees me :P', style: 'left:6%;right:6%;bottom:4%;text-align:center' },
+        { side: 'right', text: 'how I see me', style: 'right:6%;bottom:6%;text-align:right' }
+      ]
+    };
     const NS = 'http://www.w3.org/2000/svg';
-    // one shared roughening filter makes every line look like dragged chalk
+    // one shared filter gives the paint a slightly uneven, hand-made edge
     const defsSvg = document.createElementNS(NS, 'svg');
     defsSvg.setAttribute('width', '0'); defsSvg.setAttribute('height', '0');
     defsSvg.style.position = 'absolute';
-    defsSvg.innerHTML = '<defs><filter id="chalkRough" x="-10%" y="-10%" width="120%" height="120%">' +
-      '<feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" seed="7" result="n"/>' +
-      '<feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="d"/>' +
-      '<feComposite in="d" in2="n" operator="out" result="speck"/>' +
-      '<feMerge><feMergeNode in="d"/></feMerge></filter></defs>';
+    defsSvg.innerHTML = '<defs><filter id="brushEdge" x="-10%" y="-10%" width="120%" height="120%">' +
+      '<feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="3" result="n"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="n" scale="0.9" xChannelSelector="R" yChannelSelector="G"/>' +
+      '</filter></defs>';
     document.body.appendChild(defsSvg);
 
     const layer = (item, d, transform) => {
@@ -7418,12 +7403,12 @@ function init() {
       svg.setAttribute('aria-hidden', 'true');
       const g = document.createElementNS(NS, 'g');
       if (transform) g.setAttribute('transform', transform);
-      ['chalk-shade', 'chalk-line'].forEach(cls => {
+      ['chalk-shade', 'chalk-line', 'brush-bristle'].forEach(cls => {
         const p = document.createElementNS(NS, 'path');
         p.setAttribute('d', d);
         p.setAttribute('class', cls);
         p.setAttribute('pathLength', '1');
-        if (cls === 'chalk-line') p.setAttribute('filter', 'url(#chalkRough)');
+        if (cls !== 'chalk-shade') p.setAttribute('filter', 'url(#brushEdge)');
         g.appendChild(p);
       });
       svg.appendChild(g);
@@ -7432,37 +7417,41 @@ function init() {
     };
 
     pairs.forEach((pair, i) => {
-      const t = TRACINGS[i];
-      if (!t) return;
       const L = pair.querySelector('.puzzle-item[data-side="left"]');
       const R = pair.querySelector('.puzzle-item[data-side="right"]');
       if (!L || !R) return;
-      const [fx0, fy0, fx1, fy1] = t.from, [tx0, ty0, tx1, ty1] = t.to;
-      const sx = (tx1 - tx0) / (fx1 - fx0), sy = (ty1 - ty0) / (fy1 - fy0);
-      // map the left box onto the right box (mirrored when the pose turns round)
-      const m = t.flip
-        ? 'matrix(' + (-sx) + ',0,0,' + sy + ',' + (tx1 + fx0 * sx) + ',' + (ty0 - fy0 * sy) + ')'
-        : 'matrix(' + sx + ',0,0,' + sy + ',' + (tx0 - fx0 * sx) + ',' + (ty0 - fy0 * sy) + ')';
-      const a = layer(L, t.d, null);
-      const b = layer(R, t.d, m);
-      (t.captions || []).forEach((c, k) => {
+      (CAPTIONS[i] || []).forEach(c => {
         const div = document.createElement('div');
         div.className = 'chalk-caption';
         div.setAttribute('style', c.style);
         div.textContent = c.text;
-        (k === 0 ? L : R).appendChild(div);
+        (c.side === 'left' ? L : R).appendChild(div);
       });
-      // draw the left line, then the same line on the right, when the pair comes into view
+    });
+
+    pairs.forEach((pair, i) => {
+      const t = TRACINGS[i];
+      const L = pair.querySelector('.puzzle-item[data-side="left"]');
+      const R = pair.querySelector('.puzzle-item[data-side="right"]');
+      if (!t || !L || !R) return;
+      const nativeEl = t.native === 'right' ? R : L;
+      const otherEl = t.native === 'right' ? L : R;
+      // map the shape's box on its own picture onto the box it fills on the partner
+      const [a0, b0, a1, b1] = t.box, [c0, d0, c1, d1] = t.other;
+      const sx = (c1 - c0) / (a1 - a0), sy = (d1 - d0) / (b1 - b0);
+      const m = 'matrix(' + sx + ',0,0,' + sy + ',' + (c0 - a0 * sx) + ',' + (d0 - b0 * sy) + ')';
+      layer(otherEl, t.d, m);
+      layer(nativeEl, t.d, null);
+      // when the pair comes into view: paint the partner first, then the original
       let done = false;
       const io = new IntersectionObserver(entries => {
         if (done || !entries.some(e => e.isIntersecting)) return;
         done = true;
         io.disconnect();
-        L.classList.add('chalk-on');
-        setTimeout(() => R.classList.add('chalk-on'), 1700);
+        otherEl.classList.add('chalk-on');
+        setTimeout(() => nativeEl.classList.add('chalk-on'), 2200);
       }, { threshold: 0.55 });
       io.observe(pair);
-      void a; void b;
     });
   })();
 

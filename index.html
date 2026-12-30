@@ -1879,7 +1879,55 @@
        image's bottom-right corner touches the right image's top-left
        corner at their shared midpoint. Between pairs, a small connection
        note explains the surprising link. */
+    /* Down the rabbit hole: a white rabbit runs down the home page as you scroll,
+       and the words of the story trail behind him along a wandering line,
+       fading as he leaves them behind. */
+    #aliceTrail {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 6;
+      overflow: visible;
+    }
+    .alice-word {
+      position: absolute;
+      left: 0;
+      top: 0;
+      white-space: nowrap;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 24px;
+      font-weight: 500;
+      color: #141414;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      /* a soft cream glow so each word reads clearly over a painting */
+      background: radial-gradient(closest-side, rgba(249,246,241,0.92), rgba(249,246,241,0.75) 60%, rgba(249,246,241,0));
+      padding: 6px 16px;
+      text-shadow: 0 0 4px #f9f6f1, 0 0 8px #f9f6f1, 0 0 14px #f9f6f1;
+      will-change: opacity;
+    }
+    .alice-rabbit {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 84px;
+      height: 84px;
+      margin: -66px 0 0 -42px;
+      transition: opacity 0.4s ease;
+      border-radius: 50%;
+      /* a pale halo keeps him visible as he runs across the pictures */
+      background: radial-gradient(closest-side, rgba(249,246,241,0.95), rgba(249,246,241,0.85) 65%, rgba(249,246,241,0));
+      filter: drop-shadow(0 3px 5px rgba(30,30,30,0.22));
+    }
+    .alice-rabbit svg { width: 100%; height: 100%; display: block; }
+    @media (max-width: 700px) {
+      .alice-word { font-size: 20px; padding: 5px 12px; }
+      .alice-rabbit { width: 72px; height: 72px; margin: -56px 0 0 -36px; }
+    }
+
     #landing-puzzle {
+      position: relative;
       --puzzle-cap: 22px;
       --puzzle-img: min(calc(50vw - var(--puzzle-cap)), 320px);
       --puzzle-w: calc(var(--puzzle-img) * 2 + var(--puzzle-cap) * 2);
@@ -7542,6 +7590,89 @@ function init() {
   document.getElementById('museumCancelBtn').addEventListener('click', closeMuseumModal);
   document.getElementById('museumForm').addEventListener('submit', handleMuseumFormSubmit);
 
+
+  // Home: the white rabbit, and the words of the story trailing behind him
+  (() => {
+    const puzzle = document.getElementById('landing-puzzle');
+    if (!puzzle) return;
+    const QUOTE = 'In another moment down went Alice after it, never once considering how in the world she was to get out again.';
+    const words = QUOTE.split(' ');
+    const layer = document.createElement('div');
+    layer.id = 'aliceTrail';
+    layer.setAttribute('aria-hidden', 'true');
+    // An original little white rabbit in waistcoat with a pocket watch, drawn in pencil grey
+    layer.innerHTML =
+      '<div class="alice-rabbit"><svg viewBox="0 0 64 64" fill="none" stroke="#2b2b2b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
+        '<path d="M24 8c-3 6-3 14 0 20M31 6c-1 7 0 15 3 21" fill="#fffdf8"/>' +
+        '<path d="M26 10c-1 4-1 9 0 13M31.5 9c0 4 .5 8 1.5 12" stroke="#d9a9a9" stroke-width="1.2"/>' +
+        '<ellipse cx="29" cy="31" rx="9" ry="8" fill="#fffdf8"/>' +
+        '<circle cx="32" cy="29.5" r="1.1" fill="#2b2b2b" stroke="none"/>' +
+        '<path d="M37.5 32.5l1.5.5" />' +
+        '<path d="M22 38c-4 4-5 11-2 16 3 4 12 4 17 1 4-3 5-9 2-14" fill="#fffdf8"/>' +
+        '<path d="M23 40c3 3 11 3 15 0l-1 7c-4 2-10 2-13 0z" fill="#8b3a4a" stroke="#2b2b2b"/>' +
+        '<circle cx="40.5" cy="46" r="3.4" fill="#e7c873"/>' +
+        '<path d="M40.5 44.2v1.9l1.2.8" stroke-width="1"/>' +
+        '<path d="M37 45c1-.6 1.9-.8 2-.6" stroke-width="1"/>' +
+        '<path d="M20 55c-3 0-5 1-6 3M34 56c3 0 6 1 7 3" />' +
+        '<circle cx="17" cy="49" r="3.2" fill="#fffdf8"/>' +
+      '</svg></div>' +
+      words.map(w => '<span class="alice-word">' + esc(w) + '</span>').join('');
+    puzzle.appendChild(layer);
+    const rabbit = layer.querySelector('.alice-rabbit');
+    const wordEls = [...layer.querySelectorAll('.alice-word')];
+
+    let H = 0, W = 0, pos = [];
+    // The wandering line: a slow wave from side to side down the whole page of pictures
+    const wave = (y) => {
+      const period = Math.max(520, W * 1.15);
+      return W / 2 + W * 0.3 * Math.sin((y / period) * Math.PI * 2);
+    };
+    const layout = () => {
+      H = puzzle.offsetHeight;
+      W = puzzle.offsetWidth;
+      const top = 70, bottom = H - 90;
+      pos = words.map((w, i) => {
+        const y = top + (bottom - top) * (i / Math.max(1, words.length - 1));
+        const x = wave(y);
+        const slope = (wave(y + 4) - wave(y - 4)) / 8;
+        return { x, y, tilt: Math.max(-14, Math.min(14, slope * 18)) };
+      });
+      wordEls.forEach((el, i) => {
+        const p = pos[i];
+        el.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px) translate(-50%,-50%) rotate(' + p.tilt.toFixed(1) + 'deg)';
+      });
+      update();
+    };
+
+    let last = null, tick = false;
+    function update() {
+      tick = false;
+      if (!H) return;
+      const r = puzzle.getBoundingClientRect();
+      // The rabbit runs just ahead of the middle of the screen
+      let y = window.innerHeight * 0.46 - r.top;
+      y = Math.max(20, Math.min(H - 40, y));
+      const x = wave(y);
+      const dir = last == null ? 1 : Math.sign(wave(y + 6) - wave(y - 6)) || 1;
+      const hop = Math.abs(Math.sin(y / 22)) * 6;
+      rabbit.style.transform = 'translate(' + x + 'px,' + (y - hop) + 'px) scaleX(' + (dir < 0 ? -1 : 1) + ')';
+      last = y;
+      // Words appear once he has passed them, then fade as he runs on
+      const fade = Math.max(360, window.innerHeight * 0.7);
+      wordEls.forEach((el, i) => {
+        const behind = y - pos[i].y;
+        let o = 0;
+        if (behind > 10) o = Math.max(0, Math.min(1, 1.25 - behind / fade));
+        el.style.opacity = o.toFixed(2);
+      });
+    }
+    const request = () => { if (!tick) { tick = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', request, { passive: true });
+    document.addEventListener('scroll', request, { passive: true, capture: true });
+    window.addEventListener('resize', layout);
+    window.addEventListener('load', layout);
+    layout();
+  })();
 
   // Back-to-top arrow
   const toTopBtn = document.getElementById('toTopBtn');

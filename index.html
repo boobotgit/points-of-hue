@@ -7371,12 +7371,8 @@ function init() {
     if (!pairs.length) return;
     // One pair at a time. A shape is traced on its native picture (in % of the square)
     // and painted first over its partner, then over itself.
-    const TRACINGS = [
-      { // the outline of Duchamp's Fountain and its basin, painted over the Madonna, then on the urinal
-        d: 'M38,3 C30,10 22,22 18,36 C15,46 14,52 15,59 L85,59 C86,52 85,46 82,36 C78,22 70,10 62,3 C55,0 45,0 38,3 Z ' +
-           'M43,7 C35,15 28,28 24,46 L76,46 C72,28 65,15 57,7 C53,5 47,5 43,7 Z',
-        native: 'right', box: [14, 0.8, 86, 59], other: [24, 11, 77, 90] }
-    ];
+    // Tracings are being redrawn by hand; none for now.
+    const TRACINGS = [    ];
     // Words written on pictures, independent of any tracing
     const CAPTIONS = {
       3: [

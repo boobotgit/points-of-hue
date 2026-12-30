@@ -444,6 +444,154 @@
       #timelineCursor { display: none; }
     }
 
+    /* ---- All-of-history timeline ---- */
+    #timelineView { overflow-y: auto; }
+    #timelineView #timelineArea {
+      flex: 0 0 auto;
+      min-height: 0;
+      overflow: hidden;
+      margin: 0 0 8px;
+    }
+    #timelineView #timelineSvg {
+      position: relative;
+      inset: auto;
+      display: block;
+      width: 100%;
+      cursor: pointer;
+    }
+    #timelineView #timelineSvg:active { cursor: pointer; }
+    .tl-lane-name text {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 12.5px;
+      fill: var(--text-muted);
+    }
+    .tl-span-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      fill: #fffdf8;
+      pointer-events: none;
+    }
+    .tl-pt-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      fill: var(--text-secondary, #5a5048);
+      pointer-events: none;
+    }
+    .tl-centre { stroke: var(--accent); stroke-width: 1.2; stroke-dasharray: 3 4; opacity: 0.7; }
+    .tl-guide line { stroke: var(--accent); stroke-width: 1; opacity: 0.55; }
+    .tl-guide text { font-family: 'Inter', sans-serif; font-size: 10.5px; fill: var(--accent); }
+    #tlFocusBar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 28px 8px;
+      flex-wrap: wrap;
+    }
+    #tlFocusBar.hidden { display: none; }
+    .tl-bar-step { display: flex; align-items: center; gap: 6px; }
+    #tlRange {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 20px;
+      color: var(--text-primary);
+      min-width: 130px;
+      text-align: center;
+    }
+    .tl-bar-btn {
+      background: none;
+      border: none;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 14px;
+      text-transform: lowercase;
+      color: var(--text-muted);
+      padding: 8px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .tl-bar-btn:hover {
+      color: var(--text-primary);
+      background: radial-gradient(closest-side,
+        rgba(60, 52, 44, 0.13) 0%, rgba(60, 52, 44, 0.07) 55%, rgba(60, 52, 44, 0) 100%);
+    }
+    #tlDetails { padding: 6px 28px 48px; max-width: 920px; }
+    #tlDetails.hidden { display: none; }
+    .tl-d-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 400;
+      font-size: 22px;
+      margin: 8px 0 12px;
+      color: var(--text-primary);
+    }
+    .tl-d-context { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+    .tl-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-primary);
+      background: var(--bg-input);
+      border-radius: 999px;
+      padding: 5px 11px;
+    }
+    .tl-chip em { font-style: normal; color: var(--text-dim); }
+    .tl-chip i, .tl-d-lane h3 i {
+      width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none;
+    }
+    .tl-d-lane { margin: 0 0 16px; }
+    .tl-d-lane h3 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin: 0 0 4px;
+    }
+    .tl-d-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: none;
+      border: none;
+      border-bottom: 1px solid var(--border-light);
+      padding: 9px 2px;
+      text-align: left;
+      cursor: pointer;
+      font: inherit;
+      color: var(--text-primary);
+    }
+    .tl-d-btn:hover .tl-d-name { color: var(--accent); }
+    .tl-d-btn img { width: 40px; height: 40px; object-fit: cover; border-radius: 4px; flex: none; }
+    .tl-d-year { font-size: 12px; color: var(--text-dim); min-width: 62px; flex: none; }
+    .tl-d-name { font-family: 'Playfair Display', Georgia, serif; font-size: 15px; line-height: 1.3; }
+    .tl-d-name em { font-family: 'Inter', sans-serif; font-style: normal; font-size: 12px; color: var(--text-muted); }
+    .tl-d-more { font-size: 13px; line-height: 1.55; color: var(--text-muted); padding: 0 2px; }
+    .tl-d-row.open .tl-d-more { padding: 8px 2px 12px; }
+    .tl-d-empty { color: var(--text-muted); font-style: italic; }
+    .tl-d-jumps { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tl-jump {
+      background: var(--bg-input);
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font: inherit;
+      font-size: 13px;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+    @media (max-width: 700px) {
+      #tlFocusBar { padding: 0 12px 6px; }
+      #tlRange { font-size: 17px; min-width: 112px; }
+      .tl-bar-btn { padding: 8px 8px; font-size: 13px; }
+      #tlDetails { padding: 4px 16px 40px; }
+      .tl-lane-name text { font-size: 10.5px; }
+      .tl-span-label, .tl-pt-label { font-size: 9.5px; }
+    }
+
     /* Which line is which — the strand names sit far off to the left once
        you pan, so keep a key pinned in the corner. */
     #timelineLegend {
@@ -2114,38 +2262,37 @@
       <div class="view-header">
         <div>
           <h1>Timeline</h1>
-          <p id="timelineCount">Artworks through the ages</p>
+          <p id="timelineCount">All of history · tap anywhere to look closer</p>
         </div>
         <div class="header-controls">
           <select class="filter-select" id="eraJump">
-            <option value="">Jump to era...</option>
-            <option value="-3000">Ancient</option>
-            <option value="500">Medieval</option>
-            <option value="1400">Renaissance</option>
-            <option value="1600">Baroque</option>
-            <option value="1780">Romanticism</option>
-            <option value="1860">Impressionism</option>
-            <option value="1900">Modern</option>
-            <option value="1970">Contemporary</option>
+            <option value="">Go to a moment...</option>
+            <option value="-430">Classical Athens</option>
+            <option value="476">Fall of Rome</option>
+            <option value="1490">Renaissance Florence</option>
+            <option value="1650">Dutch Golden Age</option>
+            <option value="1770">Enlightenment</option>
+            <option value="1820">Romanticism</option>
+            <option value="1875">Impressionism</option>
+            <option value="1915">Modernism</option>
+            <option value="1950">Abstract Expressionism</option>
+            <option value="2000">Contemporary</option>
           </select>
+        </div>
+      </div>
+      <div id="tlFocusBar" class="hidden">
+        <button type="button" class="tl-bar-btn" id="tlBack">&larr; all of history</button>
+        <div class="tl-bar-step">
+          <button type="button" class="tl-bar-btn" id="tlPrev" aria-label="25 years earlier">&lsaquo; earlier</button>
+          <div id="tlRange"></div>
+          <button type="button" class="tl-bar-btn" id="tlNext" aria-label="25 years later">later &rsaquo;</button>
         </div>
       </div>
       <div id="timelineArea">
         <svg id="timelineSvg"></svg>
         <div id="timelineCursor" aria-hidden="true"></div>
-        <div id="timelineLegend"></div>
-        <div class="zoom-controls" id="tlZoomControls">
-          <button class="zoom-btn" id="tlZoomIn">+</button>
-          <button class="zoom-btn" id="tlZoomOut">&minus;</button>
-          <button class="zoom-btn" id="tlFit" title="Fit to view">&#9634;</button>
-        </div>
-        <div id="timelineEmpty" class="hidden" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div class="empty-state">
-            <div class="empty-state-icon">&#9697;</div>
-            <div class="empty-state-text">No artworks yet. Add your first artwork to see the timeline.</div>
-          </div>
-        </div>
       </div>
+      <div id="tlDetails" class="hidden"></div>
     </section>
 
     <!-- CLUSTER VIEW -->
@@ -2699,11 +2846,87 @@ const HISTORY_EVENTS = [
   { year: 2003,  label: 'Hadid, Rosenthal Center, Cincinnati', category: 'architecture' },
   { year: 2005,  label: 'Hadid, Phaeno Science Centre', category: 'architecture' },
   { year: 2010,  label: 'Hadid, MAXXI, Rome', category: 'architecture' },
+  // Added with the all-of-history timeline
+  {"year":-300,"label":"Euclid, Elements","category":"science","wiki":"Euclid's Elements"},
+  {"year":-250,"label":"Archimedes, the principle of buoyancy","category":"science","wiki":"Archimedes' principle"},
+  {"year":-240,"label":"Eratosthenes measures the Earth","category":"science","wiki":"Eratosthenes"},
+  {"year":150,"label":"Ptolemy, Almagest","category":"science","wiki":"Almagest"},
+  {"year":820,"label":"al-Khwarizmi founds algebra","category":"science","wiki":"Muhammad ibn Musa al-Khwarizmi"},
+  {"year":1021,"label":"Ibn al-Haytham, Book of Optics","category":"science","wiki":"Book of Optics"},
+  {"year":1543,"label":"Copernicus puts the Sun at the centre","category":"science","wiki":"Copernican heliocentrism"},
+  {"year":1543,"label":"Vesalius maps the human body","category":"science","wiki":"De humani corporis fabrica"},
+  {"year":1610,"label":"Galileo sees the moons of Jupiter","category":"science","wiki":"Sidereus Nuncius"},
+  {"year":1628,"label":"Harvey, circulation of the blood","category":"science","wiki":"William Harvey"},
+  {"year":1687,"label":"Newton, Principia","category":"science","wiki":"Philosophiæ Naturalis Principia Mathematica"},
+  {"year":1735,"label":"Linnaeus names the living world","category":"science","wiki":"Systema Naturae"},
+  {"year":1789,"label":"Lavoisier founds modern chemistry","category":"science","wiki":"Antoine Lavoisier"},
+  {"year":1796,"label":"Jenner, the first vaccine","category":"science","wiki":"Edward Jenner"},
+  {"year":1865,"label":"Mendel, laws of heredity","category":"science","wiki":"Mendelian inheritance"},
+  {"year":1869,"label":"Mendeleev, the periodic table","category":"science","wiki":"Periodic table"},
+  {"year":1895,"label":"Röntgen discovers X-rays","category":"science","wiki":"X-ray"},
+  {"year":1898,"label":"The Curies discover radium","category":"science","wiki":"Radium"},
+  {"year":1905,"label":"Einstein, special relativity","category":"science","wiki":"Special relativity"},
+  {"year":1928,"label":"Fleming discovers penicillin","category":"science","wiki":"Penicillin"},
+  {"year":1953,"label":"The double helix of DNA","category":"science","wiki":"Nucleic acid double helix"},
+  {"year":1990,"label":"Hubble Space Telescope","category":"science","wiki":"Hubble Space Telescope"},
+  {"year":2003,"label":"The human genome mapped","category":"science","wiki":"Human Genome Project"},
+  {"year":2012,"label":"The Higgs boson found","category":"science","wiki":"Higgs boson"},
+  {"year":-490,"label":"Battle of Marathon","category":"war","wiki":"Battle of Marathon"},
+  {"year":-334,"label":"Conquests of Alexander the Great","category":"war","wiki":"Wars of Alexander the Great"},
+  {"year":-264,"label":"Punic Wars","category":"war","wiki":"Punic Wars"},
+  {"year":1066,"label":"Norman Conquest of England","category":"war","wiki":"Norman Conquest"},
+  {"year":1337,"label":"Hundred Years’ War","category":"war","wiki":"Hundred Years' War"},
+  {"year":1453,"label":"Fall of Constantinople","category":"war","wiki":"Fall of Constantinople"},
+  {"year":1588,"label":"Spanish Armada","category":"war","wiki":"Spanish Armada"},
+  {"year":1618,"label":"Thirty Years’ War","category":"war","wiki":"Thirty Years' War"},
+  {"year":1756,"label":"Seven Years’ War","category":"war","wiki":"Seven Years' War"},
+  {"year":1861,"label":"American Civil War","category":"war","wiki":"American Civil War"},
+  {"year":1936,"label":"Spanish Civil War","category":"war","wiki":"Spanish Civil War"},
+  {"year":1950,"label":"Korean War","category":"war","wiki":"Korean War"},
+  {"year":1955,"label":"Vietnam War","category":"war","wiki":"Vietnam War"},
+  {"year":-753,"label":"Founding of Rome (legend)","category":"politics","wiki":"Founding of Rome"},
+  {"year":-44,"label":"Julius Caesar assassinated","category":"politics","wiki":"Assassination of Julius Caesar"},
+  {"year":800,"label":"Charlemagne crowned emperor","category":"politics","wiki":"Charlemagne"},
+  {"year":1648,"label":"Peace of Westphalia","category":"politics","wiki":"Peace of Westphalia"},
+  {"year":1688,"label":"Glorious Revolution","category":"politics","wiki":"Glorious Revolution"},
+  {"year":1815,"label":"Congress of Vienna","category":"politics","wiki":"Congress of Vienna"},
+  {"year":1848,"label":"Revolutions of 1848","category":"politics","wiki":"Revolutions of 1848"},
+  {"year":1861,"label":"Kingdom of Italy unified","category":"politics","wiki":"Italian unification"},
+  {"year":1868,"label":"Meiji Restoration","category":"politics","wiki":"Meiji Restoration"},
+  {"year":1920,"label":"Women win the vote in the US","category":"politics","wiki":"Nineteenth Amendment to the United States Constitution"},
+  {"year":1947,"label":"Indian independence","category":"politics","wiki":"Indian Independence Act 1947"},
+  {"year":1989,"label":"Fall of the Berlin Wall","category":"politics","wiki":"Fall of the Berlin Wall"},
+  {"year":325,"label":"Council of Nicaea","category":"religion","wiki":"First Council of Nicaea"},
+  {"year":650,"label":"The Quran compiled","category":"religion","wiki":"History of the Quran"},
+  {"year":726,"label":"Byzantine Iconoclasm","category":"religion","wiki":"Byzantine Iconoclasm"},
+  {"year":1095,"label":"Crusade preached at Clermont","category":"religion","wiki":"Council of Clermont"},
+  {"year":1536,"label":"Dissolution of the Monasteries","category":"religion","wiki":"Dissolution of the monasteries"},
+  {"year":1598,"label":"Edict of Nantes","category":"religion","wiki":"Edict of Nantes"},
+  {"year":1633,"label":"Galileo tried by the Inquisition","category":"religion","wiki":"Galileo affair"},
+  {"year":1734,"label":"First Great Awakening","category":"religion","wiki":"First Great Awakening"},
+  {"year":-340,"label":"Aristotle, Nicomachean Ethics","category":"philosophy","wiki":"Nicomachean Ethics"},
+  {"year":170,"label":"Marcus Aurelius, Meditations","category":"philosophy","wiki":"Meditations"},
+  {"year":400,"label":"Augustine, Confessions","category":"philosophy","wiki":"Confessions (Augustine)"},
+  {"year":1265,"label":"Aquinas, Summa Theologica","category":"philosophy","wiki":"Summa Theologica"},
+  {"year":1513,"label":"Machiavelli, The Prince","category":"philosophy","wiki":"The Prince"},
+  {"year":1689,"label":"Locke, Two Treatises of Government","category":"philosophy","wiki":"Two Treatises of Government"},
+  {"year":1759,"label":"Voltaire, Candide","category":"philosophy","wiki":"Candide"},
+  {"year":1792,"label":"Wollstonecraft, Rights of Woman","category":"philosophy","wiki":"A Vindication of the Rights of Woman"},
+  {"year":850,"label":"Gunpowder (China)","category":"invention","wiki":"Gunpowder"},
+  {"year":1088,"label":"Magnetic compass (China)","category":"invention","wiki":"Compass"},
+  {"year":1286,"label":"Eyeglasses (Italy)","category":"invention","wiki":"Glasses"},
+  {"year":1590,"label":"Microscope","category":"invention","wiki":"Microscope"},
+  {"year":1800,"label":"Electric battery","category":"invention","wiki":"Voltaic pile"},
+  {"year":1825,"label":"Passenger railway","category":"invention","wiki":"Stockton and Darlington Railway"},
+  {"year":1841,"label":"Paint in a tube","category":"invention","wiki":"John Goffe Rand"},
+  {"year":1886,"label":"Automobile","category":"invention","wiki":"Benz Patent-Motorwagen"},
+  {"year":1955,"label":"Acrylic artists’ paint","category":"invention","wiki":"Acrylic paint"},
 ];
 
 // One line per strand of history, drawn in this order under the artworks.
 const EVENT_LANES = [
   { key: 'invention',  label: 'Technology' },
+  { key: 'science',    label: 'Science' },
   { key: 'politics',   label: 'Political' },
   { key: 'war',        label: 'War' },
   { key: 'philosophy', label: 'Philosophy' },
@@ -2717,6 +2940,8 @@ const EVENT_LANES = [
 
 const EVENT_COLORS = {
   invention:  '#7a8aaa',
+  science:    '#4f8a8b',
+  kingdom:    '#9a7f4f',
   war:        '#aa6a5a',
   politics:   '#8a7a9a',
   philosophy: '#6a8a7a',
@@ -2727,6 +2952,41 @@ const EVENT_COLORS = {
   architecture: '#8a7a6a',
   theatre:      '#9a6a6a'
 };
+
+// Kingdoms and empires, drawn as spans on their own strand of the timeline.
+// end: null means it is still going.
+const HISTORY_SPANS = [
+  {"start":-2686,"end":-2181,"label":"Old Kingdom of Egypt"},
+  {"start":-1550,"end":-1070,"label":"New Kingdom of Egypt"},
+  {"start":-911,"end":-609,"label":"Neo-Assyrian Empire"},
+  {"start":-550,"end":-330,"label":"Achaemenid Persian Empire"},
+  {"start":-509,"end":-27,"label":"Roman Republic"},
+  {"start":-206,"end":220,"label":"Han dynasty"},
+  {"start":-27,"end":476,"label":"Roman Empire"},
+  {"start":330,"end":1453,"label":"Byzantine Empire"},
+  {"start":618,"end":907,"label":"Tang dynasty"},
+  {"start":750,"end":1258,"label":"Abbasid Caliphate"},
+  {"start":800,"end":1806,"label":"Holy Roman Empire"},
+  {"start":960,"end":1279,"label":"Song dynasty"},
+  {"start":1206,"end":1368,"label":"Mongol Empire"},
+  {"start":1299,"end":1922,"label":"Ottoman Empire"},
+  {"start":1368,"end":1644,"label":"Ming dynasty"},
+  {"start":1428,"end":1521,"label":"Aztec Empire"},
+  {"start":1434,"end":1737,"label":"Medici Florence","wiki":"House of Medici"},
+  {"start":1438,"end":1533,"label":"Inca Empire"},
+  {"start":1516,"end":1700,"label":"Habsburg Spain"},
+  {"start":1526,"end":1857,"label":"Mughal Empire"},
+  {"start":1588,"end":1795,"label":"Dutch Republic"},
+  {"start":1589,"end":1792,"label":"Bourbon France","wiki":"House of Bourbon"},
+  {"start":1603,"end":1868,"label":"Tokugawa Japan","wiki":"Tokugawa shogunate"},
+  {"start":1644,"end":1912,"label":"Qing dynasty"},
+  {"start":1721,"end":1917,"label":"Russian Empire"},
+  {"start":1776,"end":null,"label":"United States"},
+  {"start":1804,"end":1815,"label":"First French Empire"},
+  {"start":1837,"end":1901,"label":"Victorian Britain","wiki":"Victorian era"},
+  {"start":1871,"end":1918,"label":"German Empire"},
+  {"start":1922,"end":1991,"label":"Soviet Union"}
+];
 
 /* ================================================================
    SECTION 2: DATA CRUD
@@ -4703,362 +4963,432 @@ function assignNodePositions(sorted, xScale, baseY) {
   return positions;
 }
 
-function renderTimeline() {
-  const artworks = getArtworks();
-  const svgEl = document.getElementById('timelineSvg');
-  const emptyEl = document.getElementById('timelineEmpty');
+/* ================================================================
+   TIMELINE
+   All of history in one view, every strand a coloured line running
+   left to right. Tap anything and the view swoops in to 25 years
+   either side of it, with everything from those fifty years listed
+   underneath.
+================================================================ */
+const TL_NOW = 2030;
+const TL_MIN = -3600;
+const TL_HALF = 25;
+const TL_LOGK = 50;    // how hard the deep past is folded up so the recent centuries get room
+const TL_LOGL = Math.log(1 + (TL_NOW - TL_MIN) / TL_LOGK);
+let tlFocus = null;    // the centre year while zoomed in; null shows all of history
+let tlApi = null;      // the controls the last render built
 
-  d3.select(svgEl).selectAll('*').remove();
-
-  const withYear = artworks.filter(a => a.year != null);
-  if (withYear.length === 0) {
-    emptyEl.classList.remove('hidden');
-    document.getElementById('timelineCount').textContent = 'No artworks with dates';
-    return;
-  }
-  emptyEl.classList.add('hidden');
-  document.getElementById('timelineCount').textContent = `${withYear.length} artwork${withYear.length !== 1 ? 's' : ''} through the ages`;
-
-  const width = svgEl.clientWidth || 1200;
-  const height = svgEl.clientHeight || 600;
-  const margin = { top: 30, right: 60, bottom: 40, left: 60 };
-
-  const years = withYear.map(a => a.year);
-  const minYear = Math.min(...years) - 100;
-  const maxYear = Math.max(...years) + 100;
-
-  // Use a hybrid scale: position artworks with proportional spacing, then scale to fit viewport.
-  // This compresses huge time gaps (like -15000 to 1485) using sqrt, keeping things readable.
-  const sortedUniqueYears = [...new Set(years)].sort((a, b) => a - b);
-  // First pass: compute raw spacings using sqrt compression
-  const rawSpacings = [];
-  for (let i = 1; i < sortedUniqueYears.length; i++) {
-    const gap = Math.abs(sortedUniqueYears[i] - sortedUniqueYears[i - 1]);
-    rawSpacings.push(Math.sqrt(gap));
-  }
-  // Target total width: enough to be scrollable but readable
-  const targetWidth = Math.max(width * 1.5, sortedUniqueYears.length * 100);
-  const usableWidth = targetWidth - margin.left - margin.right;
-  const rawTotal = rawSpacings.reduce((a, b) => a + b, 0) || 1;
-  const minNodeSpacing = 80; // minimum px between nodes
-  // Scale raw spacings to fit target width, with minimum per gap
-  const scaledSpacings = rawSpacings.map(r => Math.max(minNodeSpacing, (r / rawTotal) * usableWidth));
-  const scaledTotal = scaledSpacings.reduce((a, b) => a + b, 0);
-  // If scaled total exceeds target, that's fine (we zoom to fit)
-
-  const yearPositions = {};
-  let currentX = margin.left;
-  sortedUniqueYears.forEach((yr, i) => {
-    if (i === 0) {
-      yearPositions[yr] = currentX;
-    } else {
-      currentX += scaledSpacings[i - 1];
-      yearPositions[yr] = currentX;
-    }
-  });
-  const contentWidth = currentX + margin.right;
-  const xScale = (year) => {
-    // Interpolate between nearest known years
-    if (yearPositions[year] != null) return yearPositions[year];
-    // For movement bands / axis ticks, find bracketing years
-    let lower = sortedUniqueYears[0], upper = sortedUniqueYears[sortedUniqueYears.length - 1];
-    for (let i = 0; i < sortedUniqueYears.length - 1; i++) {
-      if (sortedUniqueYears[i] <= year && sortedUniqueYears[i + 1] >= year) {
-        lower = sortedUniqueYears[i];
-        upper = sortedUniqueYears[i + 1];
-        break;
-      }
-    }
-    if (lower === upper) return yearPositions[lower];
-    const t = (year - lower) / (upper - lower);
-    return yearPositions[lower] + t * (yearPositions[upper] - yearPositions[lower]);
-  };
-  // Extend scale for values outside data range
-  const xScaleExt = (year) => {
-    if (year <= sortedUniqueYears[0]) {
-      const ratio = (sortedUniqueYears[0] - year) / Math.max(1, Math.abs(sortedUniqueYears[0]));
-      return yearPositions[sortedUniqueYears[0]] - ratio * 100;
-    }
-    if (year >= sortedUniqueYears[sortedUniqueYears.length - 1]) {
-      const last = sortedUniqueYears[sortedUniqueYears.length - 1];
-      const ratio = (year - last) / Math.max(1, 100);
-      return yearPositions[last] + ratio * 100;
-    }
-    return xScale(year);
-  };
-
-  const svg = d3.select(svgEl);
-
-  timelineZoom = d3.zoom()
-    .scaleExtent([0.05, 8])
-    .on('zoom', e => { timelineSvgG.attr('transform', e.transform); });
-  svg.call(timelineZoom);
-
-  timelineSvgG = svg.append('g');
-
-  // Movement bands
-  const activeMovements = getActiveMovements(artworks);
-  const bandHeight = 22;
-  const bandGap = 3;
-  const bandY = margin.top;
-
-  activeMovements.forEach((mv, i) => {
-    const y = bandY + i * (bandHeight + bandGap);
-    const x1 = xScaleExt(mv.start);
-    const x2 = xScaleExt(mv.end);
-    timelineSvgG.append('rect')
-      .attr('x', x1)
-      .attr('y', y)
-      .attr('width', Math.max(60, x2 - x1))
-      .attr('height', bandHeight)
-      .attr('fill', mv.color)
-      .attr('opacity', 0.15)
-      .attr('rx', 3);
-    timelineSvgG.append('text')
-      .attr('x', x1 + 6)
-      .attr('y', y + bandHeight / 2 + 3.5)
-      .text(mv.name)
-      .attr('class', 'tl-movement-label')
-      .attr('fill', mv.color)
-      .attr('fill-opacity', 0.8);
-  });
-
-  // Axis
-  const axisY = bandY + activeMovements.length * (bandHeight + bandGap) + 20;
-  const axisX1 = xScaleExt(minYear);
-  const axisX2 = xScaleExt(maxYear);
-  timelineSvgG.append('line')
-    .attr('x1', axisX1).attr('x2', axisX2)
-    .attr('y1', axisY).attr('y2', axisY)
-    .attr('stroke', '#e5ddd0').attr('stroke-width', 1);
-
-  // Year labels at each artwork position
-  sortedUniqueYears.forEach(yr => {
-    const x = xScale(yr);
-    timelineSvgG.append('line')
-      .attr('x1', x).attr('x2', x)
-      .attr('y1', axisY - 6).attr('y2', axisY + 6)
-      .attr('stroke', '#e5ddd0').attr('stroke-width', 1);
-    timelineSvgG.append('text')
-      .attr('x', x).attr('y', axisY + 18)
-      .attr('text-anchor', 'middle')
-      .attr('class', 'tl-year-label')
-      .text(formatYear(yr));
-  });
-
-  // Artwork nodes
-  const nodeBaseY = axisY + 40;
-  const sorted = [...withYear].sort((a, b) => a.year - b.year);
-  const positions = assignNodePositions(sorted, yr => xScale(yr), nodeBaseY);
-
-  const nodes = timelineSvgG.selectAll('.tl-node')
-    .data(positions)
-    .join('g')
-    .attr('class', 'tl-node')
-    .attr('transform', d => `translate(${d.x}, ${d.y})`)
-    .on('click', (e, d) => { e.stopPropagation(); openDetailPanel(d.artwork); })
-    .on('mouseenter', (e, d) => showTooltip(e, d.artwork))
-    .on('mouseleave', hideTooltip);
-
-  // Lollipop stem
-  nodes.append('line')
-    .attr('x1', 0).attr('x2', 0)
-    .attr('y1', d => -(d.y - axisY)).attr('y2', -24)
-    .attr('stroke', '#e5ddd0').attr('stroke-width', 1)
-    .attr('stroke-dasharray', '2 2');
-
-  // Thumbnail or fallback circle
-  const nodeR = 22;
-  nodes.each(function(d) {
-    const g = d3.select(this);
-    const mvColor = MOVEMENTS[d.artwork.movement]?.color || '#9e9890';
-    if (d.artwork.thumbnailUrl) {
-      const clipId = 'tl-clip-' + d.artwork.id;
-      g.append('clipPath').attr('id', clipId)
-        .append('circle').attr('r', nodeR);
-      g.append('image')
-        .attr('href', d.artwork.thumbnailUrl)
-        .attr('x', -nodeR).attr('y', -nodeR)
-        .attr('width', nodeR * 2).attr('height', nodeR * 2)
-        .attr('clip-path', `url(#${clipId})`)
-        .attr('preserveAspectRatio', 'xMidYMid slice');
-    } else {
-      g.append('circle').attr('r', nodeR)
-        .attr('fill', '#ede8e0')
-        .attr('stroke', mvColor).attr('stroke-width', 1.5);
-      g.append('text')
-        .text(d.artwork.title.slice(0, 2).toUpperCase())
-        .attr('text-anchor', 'middle').attr('dominant-baseline', 'central')
-        .attr('font-size', '11px').attr('fill', mvColor)
-        .attr('font-family', "'Playfair Display', serif");
-    }
-    // Ring border
-    g.append('circle').attr('r', nodeR)
-      .attr('fill', 'none')
-      .attr('stroke', mvColor).attr('stroke-width', 1.5)
-      .attr('class', 'tl-ring');
-    // Title label
-    const title = d.artwork.title;
-    g.append('text')
-      .text(title.length > 16 ? title.slice(0, 14) + '...' : title)
-      .attr('y', nodeR + 14).attr('text-anchor', 'middle')
-      .attr('class', 'tl-title-label');
-    // Year label
-    g.append('text')
-      .text(formatYear(d.artwork.year))
-      .attr('y', nodeR + 26).attr('text-anchor', 'middle')
-      .attr('class', 'tl-date-label');
-  });
-
-  // ── Historical context events ──
-  timelineArtworkY = positions.length ? positions.reduce((t, p) => t + p.y, 0) / positions.length : 0;
-  const maxNodeY = positions.length > 0 ? Math.max(...positions.map(p => p.y)) : nodeBaseY;
-  const eventsGap = 50;
-  const eventsAxisY = maxNodeY + 80 + eventsGap;
-
-  // Separator line
-  timelineSvgG.append('line')
-    .attr('x1', axisX1).attr('x2', axisX2)
-    .attr('y1', eventsAxisY).attr('y2', eventsAxisY)
-    .attr('stroke', '#e5ddd0').attr('stroke-width', 0.5)
-    .attr('stroke-dasharray', '4 4');
-
-  // Section label
-  timelineSvgG.append('text')
-    .attr('x', axisX1 + 4).attr('y', eventsAxisY - 8)
-    .attr('class', 'tl-context-label')
-    .text('HISTORICAL CONTEXT');
-
-  // Key to the strands, pinned in the corner
-  const tlLegend = document.getElementById('timelineLegend');
-  if (tlLegend) {
-    tlLegend.innerHTML =
-      '<div class="legend-title">Strands</div>' +
-      EVENT_LANES.map(l =>
-        '<div class="legend-item">' +
-          '<div class="legend-dot" style="background:' + (EVENT_COLORS[l.key] || '#9e9890') + '"></div>' +
-          '<span class="legend-label">' + esc(l.label) + '</span>' +
-        '</div>'
-      ).join('');
-  }
-
-  // ── One line per strand of history ──
-  const laneGap = 34;
-  const laneTop = eventsAxisY + 30;
-
-  EVENT_LANES.forEach((lane, li) => {
-    const laneY = laneTop + li * laneGap;
-    const colour = EVENT_COLORS[lane.key] || '#9e9890';
-    const events = HISTORY_EVENTS
-      .filter(ev => ev.category === lane.key && ev.year >= minYear && ev.year <= maxYear)
-      .sort((a, b) => a.year - b.year);
-
-    // The line itself
-    timelineSvgG.append('line')
-      .attr('x1', axisX1).attr('x2', axisX2)
-      .attr('y1', laneY).attr('y2', laneY)
-      .attr('stroke', colour)
-      .attr('stroke-width', 1)
-      .attr('stroke-opacity', 0.28);
-
-    // Name of the strand, sitting just above its left end
-    timelineSvgG.append('text')
-      .attr('x', axisX1).attr('y', laneY - 7)
-      .attr('class', 'tl-context-label')
-      .attr('font-size', '9px')
-      .attr('fill', colour)
-      .text(lane.label.toUpperCase());
-
-    if (events.length === 0) return;
-
-    // Two tracks per line, above and below. A label is only drawn where it
-    // genuinely fits; otherwise the marker stays and the label is dropped,
-    // which is what keeps a phone screen readable.
-    const charW = 4.6;
-    let aboveRight = -Infinity, belowRight = -Infinity;
-    const placed = events.map(ev => {
-      const x = xScale(ev.year);
-      const w = 10 + ev.label.length * charW;
-      let row = null;
-      if (x > aboveRight + 6) { row = 'above'; aboveRight = x + w; }
-      else if (x > belowRight + 6) { row = 'below'; belowRight = x + w; }
-      return { x, ev, row };
-    });
-
-    const laneG = timelineSvgG.append('g').selectAll('.tl-lane-event')
-      .data(placed).join('g')
-      .attr('class', 'tl-lane-event')
-      .attr('transform', d => `translate(${d.x}, ${laneY})`)
-      .on('mouseenter', (e, d) => showEventTooltip(e, d.ev, lane.label))
-      .on('mousemove', (e) => positionTooltip(e))
-      .on('mouseleave', hideTooltip)
-      // A finger has no hover, so a tap opens the same context
-      .on('click', (e, d) => { e.stopPropagation(); showEventTooltip(e, d.ev, lane.label); });
-
-    laneG.append('circle')
-      .attr('class', 'tl-event-marker')
-      .attr('r', 3.5)
-      .attr('fill', colour);
-
-    laneG.filter(d => d.row)
-      .append('text')
-      .attr('class', 'tl-event-label')
-      .attr('x', 6)
-      .attr('y', d => d.row === 'above' ? -6 : 14)
-      .attr('fill', colour)
-      .attr('fill-opacity', 0.9)
-      .text(d => d.ev.label);
-  });
-
-  // Initial fit-to-view
-  fitTimeline();
+function tlOverX(year, left, width) {
+  const t = Math.max(0, TL_NOW - year);
+  return left + width * (1 - Math.log(1 + t / TL_LOGK) / TL_LOGL);
+}
+function tlOverYear(x, left, width) {
+  const u = Math.min(1, Math.max(0, (x - left) / width));
+  return TL_NOW - TL_LOGK * (Math.exp((1 - u) * TL_LOGL) - 1);
+}
+function tlFocusX(year, centre, left, width) {
+  return left + ((year - (centre - TL_HALF)) / (2 * TL_HALF)) * width;
+}
+function tlTickLabel(t) {
+  if (t < 0) return Math.abs(t) + ' BCE';
+  return t === 1 ? '1 CE' : String(t);
+}
+function tlClampCentre(c) {
+  return Math.round(Math.max(TL_MIN + TL_HALF, Math.min(new Date().getFullYear() - 5, c)));
 }
 
-function fitTimeline(forceAll) {
-  const svg = d3.select('#timelineSvg');
-  const g = timelineSvgG;
-  if (!g) return;
+function tlLanes() {
+  const lanes = [
+    { key: 'movement', label: 'Movements', span: true, color: '#b8976a' },
+    { key: 'art', label: 'Artworks', color: '#8c7355' },
+    { key: 'kingdom', label: 'Kingdoms & empires', short: 'Kingdoms', span: true, color: EVENT_COLORS.kingdom }
+  ];
+  ['war', 'politics', 'science', 'invention', 'religion', 'philosophy',
+   'architecture', 'music', 'opera', 'ballet', 'theatre'].forEach(k => {
+    const l = EVENT_LANES.find(x => x.key === k);
+    if (l) lanes.push({ key: k, label: l.label, color: EVENT_COLORS[k] || '#9e9890' });
+  });
+  return lanes;
+}
+
+function tlItems() {
+  const thisYear = new Date().getFullYear();
+  const items = [];
+  Object.entries(MOVEMENTS).forEach(([name, m]) => {
+    if (name === 'Other') return;
+    items.push({ lane: 'movement', label: name, start: m.start, end: m.end, color: m.color, span: true });
+  });
+  getArtworks().forEach(a => {
+    if (a.year == null) return;
+    items.push({ lane: 'art', label: a.title, year: a.year, sub: a.artist || '', artwork: a,
+      color: (MOVEMENTS[a.movement] && MOVEMENTS[a.movement].color) || '#8c7355' });
+  });
+  HISTORY_SPANS.forEach(s => items.push({ lane: 'kingdom', label: s.label, start: s.start,
+    end: s.end == null ? thisYear : s.end, open: s.end == null, wiki: s.wiki, span: true,
+    color: EVENT_COLORS.kingdom }));
+  HISTORY_EVENTS.forEach(e => items.push({ lane: e.category, label: e.label, year: e.year,
+    wiki: e.wiki, color: EVENT_COLORS[e.category] || '#9e9890' }));
+  return items;
+}
+
+function renderTimeline() {
+  const area = document.getElementById('timelineArea');
   const svgEl = document.getElementById('timelineSvg');
-  const width = svgEl.clientWidth;
-  const height = svgEl.clientHeight;
+  const coarse = window.matchMedia('(pointer: coarse)').matches;
+  const W = area.clientWidth || 1000;
+  const phone = W < 700;
+  const left = phone ? 78 : 140;
+  const right = phone ? 10 : 30;
+  const plotW = Math.max(120, W - left - right);
+  const lanes = tlLanes();
+  const laneByKey = Object.fromEntries(lanes.map(l => [l.key, l]));
+  const items = tlItems().filter(it => laneByKey[it.lane]);
 
-  const bounds = g.node().getBBox();
-  if (bounds.width === 0 || bounds.height === 0) return;
+  // Lane heights. Spans that overlap in time stack into thin rows of their own.
+  const SPAN_ROW = phone ? 14 : 16;
+  const POINT_ROW = phone ? 30 : 36;
+  const TOP = 34;
+  let y = TOP;
+  lanes.forEach(l => {
+    if (l.span) {
+      const rowEnds = [];
+      items.filter(it => it.lane === l.key)
+        .sort((a, b) => a.start - b.start)
+        .forEach(it => {
+          let r = rowEnds.findIndex(e => e < it.start);
+          if (r === -1) { r = rowEnds.length; rowEnds.push(it.end); } else rowEnds[r] = it.end;
+          it.row = r;
+        });
+      l.h = Math.max(1, rowEnds.length) * SPAN_ROW + 10;
+    } else {
+      l.h = POINT_ROW;
+    }
+    l.y = y;
+    y += l.h;
+  });
+  const H = y + 14;
+  items.forEach(it => {
+    const l = laneByKey[it.lane];
+    if (it.span) it._y = l.y + 5 + it.row * SPAN_ROW;
+    else it._cy = l.y + Math.round(POINT_ROW * 0.64);
+  });
 
-  if (forceAll) {
-    // Fit everything
-    const padding = 20;
-    const scale = Math.min(
-      (width - padding * 2) / bounds.width,
-      (height - padding * 2) / bounds.height,
-      2
-    );
-    const tx = width / 2 - (bounds.x + bounds.width / 2) * scale;
-    const ty = height / 2 - (bounds.y + bounds.height / 2) * scale;
-    svg.transition().duration(500).call(
-      timelineZoom.transform,
-      d3.zoomIdentity.translate(tx, ty).scale(scale)
-    );
-  } else {
-    // On a phone, fitting nine strands into a short screen would shrink the
-    // text to a few pixels. Hold a legible zoom instead and open on the
-    // artworks, letting the reader pan down through the strands.
-    const narrow = window.innerWidth < 768;
-    const fitScale = (height - 24) / bounds.height;
-    const scale = narrow
-      ? Math.max(0.85, Math.min(fitScale, 1.0))
-      : Math.max(0.4, Math.min(fitScale, 1.0));
-    // Show the densest stretch horizontally
-    const focusX = bounds.x + bounds.width * 0.55;
-    const tx = width / 2 - focusX * scale;
-    const ty = narrow
-      ? Math.min(24 - bounds.y * scale, height * 0.42 - timelineArtworkY * scale)
-      : height / 2 - (bounds.y + bounds.height / 2) * scale;
-    svg.transition().duration(500).call(
-      timelineZoom.transform,
-      d3.zoomIdentity.translate(tx, ty).scale(scale)
-    );
+  const svg = d3.select(svgEl);
+  svg.selectAll('*').remove();
+  svg.on('.tl', null);
+  svg.attr('width', W).attr('height', H).style('height', H + 'px');
+
+  const defs = svg.append('defs');
+  defs.append('clipPath').attr('id', 'tlClip')
+    .append('rect').attr('x', left).attr('y', 0).attr('width', plotW).attr('height', H);
+  const glow = defs.append('filter').attr('id', 'tlGlow')
+    .attr('x', '-100%').attr('y', '-100%').attr('width', '300%').attr('height', '300%');
+  glow.append('feGaussianBlur').attr('stdDeviation', 2.6);
+
+  const gAxis = svg.append('g').attr('class', 'tl-axis');
+  const gLanes = svg.append('g');
+  const gPlot = svg.append('g').attr('clip-path', 'url(#tlClip)');
+
+  // Each strand is a soft coloured band with its own line running through time
+  lanes.forEach(l => {
+    gLanes.append('rect')
+      .attr('x', left).attr('y', l.y + 2).attr('width', plotW).attr('height', l.h - 4)
+      .attr('rx', 7).attr('fill', l.color).attr('fill-opacity', 0.06);
+    if (!l.span) {
+      const cy = l.y + Math.round(POINT_ROW * 0.64);
+      gLanes.append('line')
+        .attr('x1', left + 4).attr('x2', left + plotW - 4).attr('y1', cy).attr('y2', cy)
+        .attr('stroke', l.color).attr('stroke-opacity', 0.42).attr('stroke-width', 1.6)
+        .attr('stroke-linecap', 'round');
+    }
+    const lg = gLanes.append('g').attr('class', 'tl-lane-name');
+    lg.append('circle').attr('cx', left - 10).attr('cy', l.y + l.h / 2).attr('r', 3.2).attr('fill', l.color);
+    lg.append('text')
+      .attr('x', left - 19).attr('y', l.y + l.h / 2).attr('dy', '0.35em')
+      .attr('text-anchor', 'end')
+      .text(phone && l.short ? l.short : l.label);
+  });
+
+  const centreLine = gPlot.append('line').attr('class', 'tl-centre')
+    .attr('y1', TOP - 4).attr('y2', H - 8).style('display', 'none');
+
+  const spanSel = gPlot.selectAll('g.tl-span')
+    .data(items.filter(i => i.span)).join('g').attr('class', 'tl-span');
+  spanSel.append('rect')
+    .attr('y', d => d._y).attr('height', SPAN_ROW - 3).attr('rx', (SPAN_ROW - 3) / 2)
+    .attr('fill', d => d.color).attr('fill-opacity', d => d.lane === 'movement' ? 0.62 : 0.5);
+  spanSel.append('text').attr('class', 'tl-span-label')
+    .attr('y', d => d._y + (SPAN_ROW - 3) / 2).attr('dy', '0.35em')
+    .text(d => d.label).style('display', 'none');
+
+  const ptSel = gPlot.selectAll('g.tl-pt')
+    .data(items.filter(i => !i.span)).join('g').attr('class', 'tl-pt');
+  ptSel.append('circle').attr('r', d => d.lane === 'art' ? 8 : 6.5)
+    .attr('fill', d => d.color).attr('opacity', 0.4).attr('filter', 'url(#tlGlow)');
+  ptSel.append('circle').attr('class', 'tl-dot').attr('r', d => d.lane === 'art' ? 4.6 : 3.7)
+    .attr('fill', d => d.color).attr('stroke', '#fffdf8').attr('stroke-width', 1.2);
+  ptSel.append('text').attr('class', 'tl-pt-label').attr('text-anchor', 'middle')
+    .attr('y', -9).text(d => d.label).style('display', 'none');
+
+  const guide = svg.append('g').attr('class', 'tl-guide').style('display', 'none');
+  guide.append('line').attr('y1', TOP - 4).attr('y2', H - 8);
+  const guideText = guide.append('text').attr('y', TOP - 16).attr('text-anchor', 'middle');
+
+  const overX = yr => tlOverX(yr, left, plotW);
+  const focX = c => yr => tlFocusX(yr, c, left, plotW);
+  const currentX = () => (tlFocus == null ? overX : focX(tlFocus));
+  const clampX = v => Math.max(-4000, Math.min(W + 4000, v));
+
+  function place(xf) {
+    spanSel.each(function (d) {
+      d._x1 = clampX(xf(d.start));
+      d._x2 = clampX(xf(d.end));
+      d3.select(this).select('rect').attr('x', d._x1).attr('width', Math.max(2, d._x2 - d._x1));
+    });
+    ptSel.attr('transform', d => {
+      d._x = clampX(xf(d.year));
+      return 'translate(' + d._x + ',' + d._cy + ')';
+    });
   }
+
+  function drawTicks(xf) {
+    gAxis.selectAll('*').remove();
+    let ticks;
+    if (tlFocus == null) {
+      ticks = [-3000, -2000, -1000, -500, 1, 500, 1000, 1300, 1500, 1600, 1700, 1800, 1900, 1950, 2000];
+    } else {
+      const step = phone ? 10 : 5;
+      ticks = [];
+      for (let t = Math.ceil((tlFocus - TL_HALF) / step) * step; t <= tlFocus + TL_HALF; t += step) ticks.push(t);
+    }
+    const gap = phone ? 48 : 56;
+    let last = -1e9;
+    ticks.forEach(t => {
+      const x = xf(t);
+      if (x < left - 1 || x > left + plotW + 1 || x - last < gap) return;
+      last = x;
+      gAxis.append('line').attr('x1', x).attr('x2', x).attr('y1', TOP - 6).attr('y2', H - 8)
+        .attr('stroke', '#e8dfd2').attr('stroke-width', 1);
+      gAxis.append('text').attr('class', 'tl-year-label').attr('x', x).attr('y', TOP - 14)
+        .attr('text-anchor', 'middle').text(tlTickLabel(t));
+    });
+  }
+
+  // Names go inside a span only where they fit
+  function labelSpans() {
+    const charW = phone ? 5.4 : 6.1;
+    spanSel.select('text').each(function (d) {
+      const a = Math.max(d._x1, left), b = Math.min(d._x2, left + plotW);
+      const fits = b - a - 10 > d.label.length * charW;
+      d3.select(this).attr('x', a + 6).style('display', fits ? null : 'none');
+    });
+  }
+
+  // In close-up, each point gets its name above it unless it would crowd a neighbour
+  function labelPoints(show) {
+    const lbl = ptSel.select('text');
+    if (!show) { lbl.style('display', 'none'); return; }
+    const charW = phone ? 5.2 : 6;
+    const byLane = {};
+    ptSel.data().forEach(d => { d._show = false; (byLane[d.lane] = byLane[d.lane] || []).push(d); });
+    Object.values(byLane).forEach(arr => {
+      arr.sort((a, b) => a._x - b._x);
+      let edge = -1e9;
+      arr.forEach(d => {
+        if (d._x < left || d._x > left + plotW) return;
+        const text = d.label.length > 26 ? d.label.slice(0, 24) + '…' : d.label;
+        const w = text.length * charW;
+        let a = d._x - w / 2;
+        a = Math.max(left + 2, Math.min(left + plotW - 2 - w, a));
+        if (a < edge + 6) return;
+        d._show = true; d._lx = a + w / 2 - d._x; d._text = text;
+        edge = a + w;
+      });
+    });
+    lbl.each(function (d) {
+      d3.select(this).style('display', d._show ? null : 'none').attr('x', d._lx || 0).text(d._text || d.label);
+    });
+  }
+
+  function finish() {
+    const xf = currentX();
+    place(xf);
+    drawTicks(xf);
+    labelSpans();
+    labelPoints(tlFocus != null);
+    if (tlFocus != null) {
+      const cx = xf(tlFocus);
+      centreLine.attr('x1', cx).attr('x2', cx).style('display', null);
+    } else {
+      centreLine.style('display', 'none');
+    }
+    tlUpdateChrome(items, lanes);
+  }
+
+  let timer = null;
+  function animateTo(fromXf, toXf) {
+    if (timer) timer.stop();
+    gAxis.selectAll('*').remove();
+    spanSel.select('text').style('display', 'none');
+    labelPoints(false);
+    centreLine.style('display', 'none');
+    guide.style('display', 'none');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { finish(); return; }
+    const t0 = performance.now();
+    const D = 800;
+    timer = d3.timer(() => {
+      const k = Math.min(1, (performance.now() - t0) / D);
+      const e = d3.easeCubicInOut(k);
+      place(yr => fromXf(yr) + (toXf(yr) - fromXf(yr)) * e);
+      if (k >= 1) { timer.stop(); timer = null; finish(); }
+    });
+  }
+
+  function focusOn(centre) {
+    const from = currentX();
+    tlFocus = tlClampCentre(centre);
+    animateTo(from, focX(tlFocus));
+  }
+  function showAll() {
+    if (tlFocus == null) return;
+    const from = currentX();
+    tlFocus = null;
+    animateTo(from, overX);
+  }
+
+  // Tap anywhere: on a point, centre on it; anywhere else, centre on that year.
+  // Once zoomed in, tapping a point opens it instead.
+  svg.on('click.tl', ev => {
+    const [mx, my] = d3.pointer(ev);
+    if (mx < left - 4 || mx > left + plotW + 4) return;
+    const lane = lanes.find(l => my >= l.y && my < l.y + l.h);
+    const xf = currentX();
+    let hit = null;
+    if (lane && !lane.span) {
+      let best = coarse ? 16 : 11;
+      ptSel.data().forEach(d => {
+        if (d.lane !== lane.key) return;
+        const dx = Math.abs(xf(d.year) - mx);
+        if (dx < best) { best = dx; hit = d; }
+      });
+    }
+    if (tlFocus != null && hit) { tlOpenItem(hit, items); return; }
+    let yr;
+    if (hit) yr = hit.year;
+    else if (tlFocus == null) yr = tlOverYear(mx, left, plotW);
+    else yr = tlFocus - TL_HALF + ((mx - left) / plotW) * 2 * TL_HALF;
+    focusOn(yr);
+  });
+
+  // Desktop: a guide follows the pointer across all of history
+  if (!coarse) {
+    svg.on('mousemove.tl', ev => {
+      const [mx] = d3.pointer(ev);
+      if (timer || tlFocus != null || mx < left || mx > left + plotW) { guide.style('display', 'none'); return; }
+      const yr = Math.round(tlOverYear(mx, left, plotW));
+      guide.style('display', null);
+      guide.select('line').attr('x1', mx).attr('x2', mx);
+      guideText.attr('x', Math.max(left + 40, Math.min(left + plotW - 40, mx)))
+        .text(tlTickLabel(yr) + ' · tap to look closer');
+    });
+    svg.on('mouseleave.tl', () => guide.style('display', 'none'));
+    ptSel.on('mouseenter', (ev, d) => {
+      if (d.artwork) showTooltip(ev, d.artwork);
+      else showEventTooltip(ev, { label: d.label, year: d.year, wiki: d.wiki }, laneByKey[d.lane].label);
+    }).on('mouseleave', hideTooltip);
+  }
+
+  tlApi = { focusOn, showAll };
+  finish();
+}
+
+function tlFocusOn(year) {
+  if (!tlApi) { tlFocus = tlClampCentre(year); renderTimeline(); return; }
+  tlApi.focusOn(year);
+}
+function tlShowAll() {
+  if (tlApi) tlApi.showAll();
+}
+
+// The bar above the chart, the subtitle, and the list below follow the view
+function tlUpdateChrome(items, lanes) {
+  const bar = document.getElementById('tlFocusBar');
+  const count = document.getElementById('timelineCount');
+  if (tlFocus == null) {
+    bar.classList.add('hidden');
+    count.textContent = 'All of history · tap anywhere to look closer';
+  } else {
+    bar.classList.remove('hidden');
+    document.getElementById('tlRange').textContent =
+      formatYear(tlFocus - TL_HALF) + ' – ' + formatYear(tlFocus + TL_HALF);
+    count.textContent = 'Fifty years around ' + formatYear(tlFocus) + ' · tap a point to read about it';
+  }
+  tlRenderDetails(items, lanes);
+}
+
+function tlRenderDetails(items, lanes) {
+  const box = document.getElementById('tlDetails');
+  if (tlFocus == null) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+  const lo = tlFocus - TL_HALF, hi = tlFocus + TL_HALF;
+  const inWin = items.filter(it => it.span ? (it.start <= hi && it.end >= lo) : (it.year >= lo && it.year <= hi));
+  const points = inWin.filter(i => !i.span);
+  const spans = inWin.filter(i => i.span);
+
+  let html = '<h2 class="tl-d-title">What was happening, ' + esc(formatYear(lo)) + ' – ' + esc(formatYear(hi)) + '</h2>';
+  if (spans.length) {
+    html += '<div class="tl-d-context">' + spans.map(s =>
+      '<span class="tl-chip"><i style="background:' + esc(s.color) + '"></i>' + esc(s.label) +
+      ' <em>' + esc(formatYear(s.start)) + '–' + esc(s.open ? 'today' : formatYear(s.end)) + '</em></span>'
+    ).join('') + '</div>';
+  }
+  lanes.filter(l => !l.span).forEach(l => {
+    const rows = points.filter(p => p.lane === l.key).sort((a, b) => a.year - b.year);
+    if (!rows.length) return;
+    html += '<section class="tl-d-lane"><h3><i style="background:' + esc(l.color) + '"></i>' + esc(l.label) + '</h3>' +
+      rows.map(r => {
+        const src = r.artwork ? (r.artwork.thumbnailUrl || r.artwork.imageUrl) : '';
+        const thumb = src ? '<img src="' + safeUrl(src) + '" alt="" loading="lazy">' : '';
+        return '<div class="tl-d-row" data-i="' + items.indexOf(r) + '">' +
+          '<button type="button" class="tl-d-btn">' + thumb +
+            '<span class="tl-d-year">' + esc(formatYear(r.year)) + '</span>' +
+            '<span class="tl-d-name">' + esc(r.label) + (r.sub ? ' <em>' + esc(r.sub) + '</em>' : '') + '</span>' +
+          '</button><div class="tl-d-more"></div></div>';
+      }).join('') + '</section>';
+  });
+  if (!points.length) {
+    const before = items.filter(i => !i.span && i.year < lo).sort((a, b) => b.year - a.year)[0];
+    const after = items.filter(i => !i.span && i.year > hi).sort((a, b) => a.year - b.year)[0];
+    html += '<p class="tl-d-empty">Nothing recorded in these fifty years yet.</p><div class="tl-d-jumps">' +
+      (before ? '<button type="button" class="tl-jump" data-y="' + before.year + '">&larr; ' + esc(before.label) + ', ' + esc(formatYear(before.year)) + '</button>' : '') +
+      (after ? '<button type="button" class="tl-jump" data-y="' + after.year + '">' + esc(after.label) + ', ' + esc(formatYear(after.year)) + ' &rarr;</button>' : '') +
+      '</div>';
+  }
+  box.innerHTML = html;
+  box.classList.remove('hidden');
+
+  box.querySelectorAll('.tl-d-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const row = btn.closest('.tl-d-row');
+      tlOpenItem(items[+row.dataset.i], items, row);
+    });
+  });
+  box.querySelectorAll('.tl-jump').forEach(b => b.addEventListener('click', () => tlFocusOn(+b.dataset.y)));
+}
+
+// An artwork opens its panel; anything else unfolds its Wikipedia summary in the list
+async function tlOpenItem(item, items, rowEl) {
+  if (!item) return;
+  if (item.artwork) { openDetailPanel(item.artwork); return; }
+  const row = rowEl || document.querySelector('#tlDetails .tl-d-row[data-i="' + items.indexOf(item) + '"]');
+  if (!row) return;
+  if (!rowEl) row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const more = row.querySelector('.tl-d-more');
+  if (rowEl && more.textContent) { more.textContent = ''; row.classList.remove('open'); return; }
+  row.classList.add('open');
+  if (more.textContent) return;
+  more.textContent = 'Looking it up…';
+  const text = await fetchWikiExtract(wikiTitleFor(item.label, item.wiki));
+  more.textContent = text || 'No summary found for this one.';
 }
 
 /* ================================================================
@@ -7189,47 +7519,15 @@ function init() {
     renderCluster();
   });
 
-  // Era jump - find the nearest artwork to the target year and center on it
+  // Timeline: go to a moment, step 25 years, or return to all of history
   document.getElementById('eraJump').addEventListener('change', (e) => {
-    const targetYear = parseInt(e.target.value);
-    if (isNaN(targetYear) || !timelineZoom || !timelineSvgG) return;
-    const svgEl = document.getElementById('timelineSvg');
-    const width = svgEl.clientWidth;
-    const height = svgEl.clientHeight;
-    // Find the nearest artwork node in the SVG
-    const artworks = getArtworks().filter(a => a.year != null);
-    if (artworks.length === 0) return;
-    // Find artwork closest to target year
-    let closest = artworks[0];
-    artworks.forEach(a => {
-      if (Math.abs(a.year - targetYear) < Math.abs(closest.year - targetYear)) closest = a;
-    });
-    // Get the node's position from the SVG group bbox
-    const bounds = timelineSvgG.node().getBBox();
-    const scale = 1.2;
-    // Estimate target x as proportion of the bounding box
-    const sorted = [...artworks].sort((a, b) => a.year - b.year);
-    const idx = sorted.findIndex(a => a.id === closest.id);
-    const ratio = sorted.length > 1 ? idx / (sorted.length - 1) : 0.5;
-    const targetX = bounds.x + ratio * bounds.width;
-    const targetCenterY = bounds.y + bounds.height / 2;
-    const tx = width / 2 - targetX * scale;
-    const ty = height / 2 - targetCenterY * scale;
-    d3.select('#timelineSvg').transition().duration(600).call(
-      timelineZoom.transform,
-      d3.zoomIdentity.translate(tx, ty).scale(scale)
-    );
+    const v = e.target.value;
+    if (v === '') tlShowAll(); else tlFocusOn(parseInt(v, 10));
     e.target.value = '';
   });
-
-  // Zoom controls - Timeline
-  document.getElementById('tlZoomIn').addEventListener('click', () => {
-    d3.select('#timelineSvg').transition().duration(300).call(timelineZoom.scaleBy, 1.5);
-  });
-  document.getElementById('tlZoomOut').addEventListener('click', () => {
-    d3.select('#timelineSvg').transition().duration(300).call(timelineZoom.scaleBy, 0.67);
-  });
-  document.getElementById('tlFit').addEventListener('click', () => fitTimeline(true));
+  document.getElementById('tlBack').addEventListener('click', () => tlShowAll());
+  document.getElementById('tlPrev').addEventListener('click', () => { if (tlFocus != null) tlFocusOn(tlFocus - TL_HALF); });
+  document.getElementById('tlNext').addEventListener('click', () => { if (tlFocus != null) tlFocusOn(tlFocus + TL_HALF); });
 
   // Zoom controls - Cluster
   document.getElementById('clZoomIn').addEventListener('click', () => {

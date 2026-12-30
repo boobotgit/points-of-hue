@@ -7265,8 +7265,9 @@ function init() {
     const puzzle = document.getElementById('landing-puzzle');
     if (!puzzle) return;
     // One word for each white space beside a picture: the opening line of T. S. Eliot's
-    // Little Gidding (1942), a pause, then his name. Only the one line is quoted.
-    const PHRASES = ['We', 'shall', 'not', 'cease', 'from', 'exploration', null, '— T. S. Eliot'];
+    // Little Gidding (1942), then his name in the space above the last picture.
+    // Only the one line is quoted.
+    const PHRASES = ['We', 'shall', 'not', 'cease', 'from', 'exploration', '— T. S. Eliot', null];
     const NS = 'http://www.w3.org/2000/svg';
     const layer = document.createElement('div');
     layer.id = 'aliceTrail';

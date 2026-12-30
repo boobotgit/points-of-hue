@@ -687,7 +687,51 @@
     /* ============================================================
        CLUSTER VIEW
     ============================================================ */
-    #clusterView { flex-direction: column; }
+    #clusterView { flex-direction: column; overflow-y: auto; }
+    #whyScroll { padding: 0 28px 60px; max-width: 980px; }
+    #whyFocus { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 8px 34px; align-items: start; }
+    .why-head { grid-column: 1 / -1; }
+    .why-head h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 28px; margin: 4px 0 2px; color: #1a1a1a; }
+    .why-head p { margin: 0; font-size: 13px; color: var(--text-muted); }
+    .why-web { grid-column: 1; }
+    .why-web svg { display: block; width: 100%; height: auto; }
+    .why-node-label { font-family: 'Inter', sans-serif; font-size: 10.5px; fill: #333; paint-order: stroke fill; stroke: #f9f6f1; stroke-width: 3px; }
+    .why-node:hover .why-node-label { fill: #000; }
+    .why-centre-label { font-family: 'Playfair Display', Georgia, serif; font-size: 13px; }
+    .why-legend { grid-column: 1; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; color: var(--text-muted); margin: 0 0 6px; }
+    .why-legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+    .why-more { grid-column: 1; font-size: 12px; color: var(--text-dim); margin: 0; }
+    .why-lists { grid-column: 2; grid-row: 2 / span 3; }
+    .why-list { margin: 0 0 18px; }
+    .why-list h3 { font-family: 'Inter', sans-serif; font-size: 10.5px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-dim); margin: 0 0 4px; }
+    .why-row { display: block; width: 100%; text-align: left; background: none; border: none; border-bottom: 1px solid var(--border-light); padding: 9px 2px; cursor: pointer; font: inherit; }
+    .why-row-name { display: block; font-family: 'Playfair Display', Georgia, serif; font-size: 15.5px; color: #1f1f1f; }
+    .why-row-detail { display: block; font-size: 12px; color: var(--text-muted); margin-top: 2px; line-height: 1.4; }
+    .why-row:hover .why-row-name { color: #000; text-decoration: underline; text-underline-offset: 3px; }
+    .why-none { color: var(--text-muted); font-style: italic; }
+    #whyPick { margin-top: 34px; border-top: 1px solid var(--border-light); padding-top: 18px; }
+    .why-pick-title { font-family: 'Inter', sans-serif; font-size: 10.5px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-dim); margin: 14px 0 10px; }
+    .why-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .why-chip { background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 13px; color: #222; cursor: pointer; }
+    .why-chip:hover { border-color: #8b3a4a; color: #8b3a4a; }
+    .why-chip.on { background: #8b3a4a; border-color: #8b3a4a; color: #fffdf8; }
+    .why-people { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 14px 10px; }
+    .why-person { background: none; border: none; padding: 4px; cursor: pointer; text-align: center; font: inherit; border-radius: 10px; }
+    .why-person img, .why-initials { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto 6px; background: #ececec; }
+    .why-initials { line-height: 64px; font-family: 'Playfair Display', Georgia, serif; color: #888; }
+    .why-person-name { display: block; font-family: 'Playfair Display', Georgia, serif; font-size: 13.5px; color: #1f1f1f; line-height: 1.25; }
+    .why-person-life { display: block; font-size: 11px; color: var(--text-dim); margin-top: 2px; }
+    .why-person:hover img { box-shadow: 0 0 0 2px #b25f3c; }
+    .why-person.on img, .why-person.on .why-initials { box-shadow: 0 0 0 3px #1f1f1f; }
+    @media (max-width: 760px) {
+      #whyScroll { padding: 0 16px 50px; }
+      #whyFocus { grid-template-columns: 1fr; }
+      .why-lists { grid-column: 1; grid-row: auto; }
+      .why-head h2 { font-size: 24px; }
+      .why-people { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
+      .why-person img, .why-initials { width: 56px; height: 56px; }
+      .why-initials { line-height: 56px; }
+    }
     #clusterFilters {
       padding: 0 28px 10px;
       display: flex;
@@ -2378,58 +2422,16 @@
       <div class="view-header">
         <div>
           <h1>Play</h1>
-          <p id="clusterSubtitle">Explore connections between artworks</p>
-        </div>
-        <div class="header-controls">
-          <select class="filter-select" id="groupBySelect">
-            <option value="all">Connect by everything</option>
-            <option value="word">Words in notes &amp; descriptions</option>
-            <option value="tag">Wikipedia tags</option>
-            <option value="movement">Movement</option>
-            <option value="artist">Artist</option>
-            <option value="place">Museum</option>
-            <option value="medium">Technique</option>
-          </select>
-          <button class="btn-add" id="clResetLayout" title="Put every piece back in its group">Reset layout</button>
+          <p id="whySubtitle">Tap an artist or a movement to see who they knew, what they belonged to, and who was working at the same time</p>
         </div>
       </div>
-      <div id="clusterFilters">
-        <input id="clusterSearch" type="text" placeholder="Search artworks..." />
-        <select class="cl-filter-select" id="clFilterMovement"><option value="">All movements</option></select>
-        <select class="cl-filter-select" id="clFilterMedium"><option value="">All mediums</option></select>
-        <select class="cl-filter-select" id="clFilterArtist"><option value="">All artists</option></select>
-        <select class="cl-filter-select" id="clFilterMuseum"><option value="">All museums</option></select>
-        <select class="cl-filter-select" id="clFilterCentury"><option value="">All centuries</option></select>
-        <button id="clClearFilters">Clear</button>
-      </div>
-      <div id="clusterArea">
-        <svg id="clusterSvg"></svg>
-        <div id="clusterCursor" aria-hidden="true"></div>
-        <div id="clusterLegend"></div>
-        <div class="zoom-controls" id="clZoomControls">
-          <button class="zoom-btn" id="clZoomIn">+</button>
-          <button class="zoom-btn" id="clZoomOut">&minus;</button>
-          <button class="zoom-btn" id="clFit" title="Fit to view">&#9634;</button>
-        </div>
-        <div id="clusterEmpty" class="hidden" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div class="empty-state">
-            <div class="empty-state-icon">&#9678;</div>
-            <div class="empty-state-text">No artworks yet. Add artworks to explore clusters.</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Light table: drag pieces in here to see what connects them -->
-      <div id="playTray">
-        <div id="playTrayHead">
-          <span id="playTrayTitle">the light table</span>
-          <button class="btn-add" id="playTrayClear">Clear</button>
-        </div>
-        <div id="playTrayBody">
-          <div id="playSelection"></div>
-          <div id="playTrayHint">Tap a piece to see what it connects to, or drag two down here to compare.</div>
-          <div id="playTrayItems"></div>
-          <div id="playTrayFindings"></div>
+      <div id="whyScroll">
+        <div id="whyFocus"></div>
+        <div id="whyPick">
+          <h2 class="why-pick-title">Movements</h2>
+          <div id="whyMovements" class="why-chips"></div>
+          <h2 class="why-pick-title">Artists</h2>
+          <div id="whyArtists" class="why-people"></div>
         </div>
       </div>
     </section>
@@ -4744,7 +4746,7 @@ function switchView(name) {
   if (name === 'home') document.body.classList.remove('has-scrolled');
 
   if (name === 'timeline') renderTimeline();
-  if (name === 'cluster') { renderCluster(); renderPlayTray(); }
+  if (name === 'cluster') renderWhy();
   if (name === 'gallery') renderGallery();
   if (name === 'artists') renderArtists();
   if (name === 'patrons') renderPatrons();
@@ -5505,638 +5507,330 @@ async function tlOpenItem(item, items, rowEl) {
 /* ================================================================
    SECTION 7: CLUSTER VIEW
 ================================================================ */
-function populateClusterFilters(allArtworks) {
-  const museums = getMuseums();
-  const movements = [...new Set(allArtworks.map(a => a.movement).filter(Boolean))].sort();
-  const mediums = [...new Set(allArtworks.map(a => a.medium).filter(Boolean))].sort();
-  const artists = [...new Set(allArtworks.map(a => a.artist).filter(Boolean))].sort();
-  const museumNames = museums.map(m => m.name).sort();
-
-  // Century options
-  const centuries = [];
-  const hasAncient = allArtworks.some(a => a.year != null && a.year < 0);
-  if (hasAncient) centuries.push({ value: 'ancient', label: 'Ancient (BCE)' });
-  const centuryNums = new Set();
-  allArtworks.forEach(a => {
-    if (a.year != null && a.year >= 0) centuryNums.add(Math.floor(a.year / 100) + 1);
-  });
-  [...centuryNums].sort((a, b) => a - b).forEach(c => {
-    const suffix = c === 1 ? 'st' : c === 2 ? 'nd' : c === 3 ? 'rd' : 'th';
-    centuries.push({ value: String(c), label: c + suffix + ' century' });
-  });
-
-  function fillSelect(id, items, allLabel) {
-    const sel = document.getElementById(id);
-    const cur = sel.value;
-    sel.innerHTML = `<option value="">${allLabel}</option>` +
-      items.map(item => {
-        const val = typeof item === 'string' ? item : item.value;
-        const label = typeof item === 'string' ? item : item.label;
-        return `<option value="${esc(val)}"${val === cur ? ' selected' : ''}>${esc(label)}</option>`;
-      }).join('');
-  }
-  fillSelect('clFilterMovement', movements, 'All movements');
-  fillSelect('clFilterMedium', mediums, 'All mediums');
-  fillSelect('clFilterArtist', artists, 'All artists');
-  fillSelect('clFilterMuseum', museumNames, 'All museums');
-  fillSelect('clFilterCentury', centuries, 'All centuries');
-}
-
-function getClusterFiltered(allArtworks) {
-  const search = document.getElementById('clusterSearch').value.toLowerCase().trim();
-  const fMovement = document.getElementById('clFilterMovement').value;
-  const fMedium = document.getElementById('clFilterMedium').value;
-  const fArtist = document.getElementById('clFilterArtist').value;
-  const fMuseum = document.getElementById('clFilterMuseum').value;
-  const fCentury = document.getElementById('clFilterCentury').value;
-
-  // Show/hide clear button
-  const hasFilter = search || fMovement || fMedium || fArtist || fMuseum || fCentury;
-  document.getElementById('clClearFilters').style.display = hasFilter ? 'inline-block' : 'none';
-
-  return allArtworks.filter(a => {
-    if (fMovement && a.movement !== fMovement) return false;
-    if (fMedium && a.medium !== fMedium) return false;
-    if (fArtist && a.artist !== fArtist) return false;
-    if (fMuseum) {
-      const loc = (a.location || '').toLowerCase();
-      const mName = fMuseum.toLowerCase();
-      if (!loc.includes(mName) && !mName.includes(loc.split(',')[0].trim())) return false;
-    }
-    if (fCentury) {
-      if (fCentury === 'ancient') {
-        if (a.year == null || a.year >= 0) return false;
-      } else {
-        const c = parseInt(fCentury);
-        if (a.year == null || a.year < 0) return false;
-        const artCentury = Math.floor(a.year / 100) + 1;
-        if (artCentury !== c) return false;
-      }
-    }
-    if (search) {
-      const hay = [a.title, a.artist, a.movement, a.medium, a.location, a.description, ...(a.tags || [])].join(' ').toLowerCase();
-      if (!hay.includes(search)) return false;
-    }
-    return true;
-  });
-}
-
-/* ================================================================
-   PLAY: free placement + the light table
-   Pieces stay where you drop them; drop two or more into the tray and
-   the app works out what actually links them from the stored data.
-================================================================ */
-const PLAY_POS_KEY = 'artatlas_play_positions';
-let playTray = [];
-// Threads from the last render, plus the piece currently selected on the map.
-let playThemes = [];
-let playSelectedId = null;
-let playSpotlightFn = null;
-
-function selectPlayArtwork(id) {
-  playSelectedId = (playSelectedId === id) ? null : id;
-  if (playSpotlightFn) playSpotlightFn(playSelectedId);
-  renderPlaySelection();
-}
-
-// What does this piece share, and with whom?
-function playConnectionsFor(id) {
-  return playThemes
-    .filter(t => t.works.includes(id))
-    .map(t => ({
-      label: t.label,
-      kind: t.kind,
-      others: t.works.filter(w => w !== id).map(getArtworkById).filter(Boolean)
-    }))
-    .filter(r => r.others.length)
-    .sort((a, b) => b.others.length - a.others.length || a.label.localeCompare(b.label));
-}
-
-function renderPlaySelection() {
-  const el = document.getElementById('playSelection');
-  const hint = document.getElementById('playTrayHint');
-  if (!el) return;
-
-  if (!playSelectedId) {
-    el.innerHTML = '';
-    if (hint && playTray.length === 0) hint.classList.remove('hidden');
-    return;
-  }
-  const a = getArtworkById(playSelectedId);
-  if (!a) { el.innerHTML = ''; return; }
-  if (hint) hint.classList.add('hidden');
-
-  const rows = playConnectionsFor(playSelectedId);
-  const reach = new Set();
-  rows.forEach(r => r.others.forEach(o => reach.add(o.id)));
-
-  el.innerHTML =
-    '<div class="sel-head">' +
-      '<button class="sel-title" data-sel-open="' + esc(a.id) + '" title="Open full details">' + esc(a.title) + '</button>' +
-      '<button class="btn-add" data-sel-clear="1">Clear</button>' +
-    '</div>' +
-    '<div class="sel-sum">' +
-      (rows.length
-        ? 'Connects to ' + reach.size + ' piece' + (reach.size !== 1 ? 's' : '') +
-          ' through ' + rows.length + ' thread' + (rows.length !== 1 ? 's' : '')
-        : 'Nothing shared with anything else yet — a note would change that.') +
-    '</div>' +
-    rows.map(r =>
-      '<div class="sel-row">' +
-        '<span class="sel-thread" style="color:' + (THEME_KIND_COLOR[r.kind] || '#3d3d3d') + '">' + esc(r.label) + '</span>' +
-        '<span class="sel-others">' +
-          r.others.map(o => '<button class="sel-link" data-sel-go="' + esc(o.id) + '">' + esc(o.title) + '</button>').join('') +
-        '</span>' +
-      '</div>'
-    ).join('');
-
-  el.querySelectorAll('[data-sel-go]').forEach(b => {
-    b.addEventListener('click', () => selectPlayArtwork(b.dataset.selGo));
-  });
-  const open = el.querySelector('[data-sel-open]');
-  if (open) open.addEventListener('click', () => {
-    const art = getArtworkById(open.dataset.selOpen);
-    if (art) openDetailPanel(art);
-  });
-  const clear = el.querySelector('[data-sel-clear]');
-  if (clear) clear.addEventListener('click', () => { playSelectedId = null; if (playSpotlightFn) playSpotlightFn(null); renderPlaySelection(); });
-}
-
-/* ---- Threads: the themes that tie pieces together ----
-   Sources: Wikipedia tags, the imported description, your own notes
-   ("point of hue"), plus artist / place / movement / technique.
-   Only a theme shared by two or more pieces becomes a thread. */
-const THEME_KIND_COLOR = {
-  word:     '#3d3d3d',
-  tag:      '#7a8aaa',
-  movement: '#8a5a5a',
-  artist:   '#6a8a7a',
-  place:    '#b8886a',
-  medium:   '#7a7a8a'
-};
-
-const THEME_STOPWORDS = new Set(('about above after again against algo all also among another any are around because ' +
-  'been before being below between both cannot could depicted depicting depicts derived described during each ' +
-  'either every first from further have having here herself himself imagery important include includes including ' +
-  'into itself just known large largest later like made major make makes many more most much must never often ' +
-  'once only other others over own painted painter painters painting paintings particular perhaps piece pieces ' +
-  'rather same seen several shown shows since some still such than that their theirs them themselves then there ' +
-  'these they this those three through thus time times together toward under until upon using various very ' +
-  'were what when where which while whose will with within without work works would year years artwork artist ' +
-  'artists canvas colour color colours colors figure figures image images style styles famous world century ' +
-  'centuries modern early late oil panel one two four five its his her she who has had was are been').split(' '));
-
-function themeWordsOf(a) {
-  const text = ((a.description || '') + ' ' + (a.notes || '')).toLowerCase();
-  const words = text
-    .replace(/[^a-z\s'-]/g, ' ')
-    .split(/\s+/)
-    .map(w => w.replace(/^[-']+|[-']+$/g, ''))
-    .filter(w => w.length >= 5 && !THEME_STOPWORDS.has(w));
-  return [...new Set(words)];
-}
-
-function buildThemes(artworks, mode) {
-  const map = new Map();
-  const add = (kind, key, label, a) => {
-    const id = kind + ':' + key;
-    if (!map.has(id)) map.set(id, { id, kind, label, works: [] });
-    const t = map.get(id);
-    if (!t.works.includes(a.id)) t.works.push(a.id);
-  };
-  const on = kind => mode === 'all' || mode === kind;
-
-  artworks.forEach(a => {
-    if (on('tag')) (a.tags || []).forEach(t => {
-      const k = String(t).toLowerCase().trim();
-      if (k) add('tag', k, k, a);
-    });
-    if (on('word')) themeWordsOf(a).forEach(w => add('word', w, w, a));
-    if (on('movement') && a.movement) add('movement', a.movement, a.movement, a);
-    if (on('artist') && a.artist) add('artist', a.artist, a.artist, a);
-    if (on('medium') && a.medium) add('medium', a.medium, a.medium.toLowerCase(), a);
-    if (on('place')) {
-      const m = museumForArtwork(a);
-      if (m) add('place', m.name, m.name, a);
-    }
-  });
-
-  // A thread needs at least two pieces to tie together.
-  let themes = [...map.values()].filter(t => t.works.length >= 2);
-
-  // "dada" the tag and "Dada" the movement are the same thread — merge any
-  // themes sharing a label, keeping the most meaningful kind.
-  const RANK = { movement: 0, artist: 1, place: 2, medium: 3, tag: 4, word: 5 };
-  const byLabel = new Map();
-  themes.forEach(t => {
-    const key = t.label.toLowerCase();
-    const prev = byLabel.get(key);
-    if (!prev) { byLabel.set(key, { ...t, works: [...t.works] }); return; }
-    prev.works = [...new Set(prev.works.concat(t.works))];
-    if (RANK[t.kind] < RANK[prev.kind]) { prev.kind = t.kind; prev.label = t.label; prev.id = t.id; }
-  });
-  themes = [...byLabel.values()];
-
-  // Free-text words are the noisiest source, so keep only the strongest.
-  const words = themes.filter(t => t.kind === 'word')
-    .sort((x, y) => y.works.length - x.works.length)
-    .slice(0, mode === 'word' ? 24 : 14);
-  themes = themes.filter(t => t.kind !== 'word').concat(words);
-
-  return themes;
-}
-
-function getPlayPositions() {
-  try { return JSON.parse(localStorage.getItem(PLAY_POS_KEY) || '{}'); }
-  catch(e) { return {}; }
-}
-function savePlayPosition(id, x, y) {
-  if (x == null || y == null) return;
-  const p = getPlayPositions();
-  p[id] = { x, y };
-  localStorage.setItem(PLAY_POS_KEY, JSON.stringify(p));
-}
-function clearPlayPositions() { localStorage.removeItem(PLAY_POS_KEY); }
-
 function museumForArtwork(a) {
   const loc = (a.location || '').toLowerCase();
   if (!loc) return null;
   return getMuseums().find(m => m.name && loc.includes(m.name.toLowerCase())) || null;
 }
 
-function haversineKm(p, q) {
-  const R = 6371, rad = d => d * Math.PI / 180;
-  const dLat = rad(q.lat - p.lat), dLng = rad(q.lng - p.lng);
-  const h = Math.sin(dLat / 2) ** 2 +
-            Math.cos(rad(p.lat)) * Math.cos(rad(q.lat)) * Math.sin(dLng / 2) ** 2;
-  return 2 * R * Math.asin(Math.sqrt(h));
+/* ================================================================
+   WHY: who belonged to which movement, and who knew whom
+   Only artists and movements. Tap either and a small web shows
+   everything it connects to; tap anything in the web to follow it.
+================================================================ */
+// People who knew one another, with how
+const ARTIST_LINKS = [
+  ['Jackson Pollock', 'Lee Krasner', 'Married in 1945; each shaped the other’s painting'],
+  ['Thomas Hart Benton', 'Jackson Pollock', 'Benton taught Pollock at the Art Students League and became a father figure'],
+  ['Thomas Hart Benton', 'Grant Wood', 'Fellow Regionalists and friends, two of its three leading painters'],
+  ['Helen Frankenthaler', 'Jackson Pollock', 'She saw his poured paintings in 1951 and took up pouring paint herself'],
+  ['Helen Frankenthaler', 'Lee Krasner', 'Friends in the Abstract Expressionist circle of New York'],
+  ['Salvador Dali', 'Marcel Duchamp', 'Close friends who summered together in Cadaqués and played chess'],
+  ['Pablo Picasso', 'Frida Kahlo', 'Met in Paris in 1939; he gave her earrings shaped like hands'],
+  ['Pablo Picasso', 'Salvador Dali', 'Dalí visited Picasso in Paris in 1926 and looked up to him'],
+  ['Leonardo da Vinci', 'Michelangelo', 'Rivals, set to paint facing battle murals in Florence in 1504'],
+  ['Raphael', 'Michelangelo', 'Rivals in Rome, painting the Vatican at the same time'],
+  ['Raphael', 'Leonardo da Vinci', 'Raphael studied Leonardo’s work in Florence and borrowed from it'],
+  ['Sandro Botticelli', 'Leonardo da Vinci', 'Both painters in Medici Florence; Leonardo names Botticelli in his notes'],
+  ['Sol LeWitt', 'On Kawara', 'Friends in New York’s circle of Conceptual artists']
+];
+
+const WHY_ERAS = new Set(['other', 'ancient', 'medieval']);
+const WHY_COLORS = { movement: '#8b3a4a', knew: '#b25f3c', shared: '#74568a', time: '#9a9a9a' };
+let whySelected = null;   // { type: 'artist' | 'movement', key }
+
+function whyParseLife(text) {
+  if (!text) return null;
+  const bce = /BCE/.test(text);
+  const nums = (text.match(/\d{2,4}/g) || []).map(Number);
+  if (!nums.length) return null;
+  const sign = bce ? -1 : 1;
+  if (/^b\./.test(text.trim())) return { born: nums[0], died: null };
+  if (nums.length === 1) return { born: sign * nums[0], died: sign * nums[0] };
+  return { born: sign * nums[0], died: sign * nums[1] };
 }
 
-// Everything here is derived from data already stored on each artwork.
-function findConnections(works) {
-  const out = [];
-  const dated = works.filter(w => w.year != null);
-  let lo = null, hi = null;
-  if (dated.length >= 2) {
-    lo = Math.min(...dated.map(w => w.year));
-    hi = Math.max(...dated.map(w => w.year));
-    const gap = hi - lo;
-    if (gap === 0) out.push({ label: 'Time', text: `Both made in ${formatYear(lo)} — the very same year.` });
-    else if (gap <= 30) out.push({ label: 'Time', text: `Only ${gap} years apart. These could have hung in the same room, when new.` });
-    else out.push({ label: 'Time', text: `${gap.toLocaleString()} years apart — ${formatYear(lo)} to ${formatYear(hi)}.` });
-
-    const between = HISTORY_EVENTS.filter(e => e.year > lo && e.year < hi);
-    if (between.length) {
-      const inv = between.filter(e => e.category === 'invention');
-      const src = inv.length ? inv : between;
-      const pick = src.slice(0, 4).map(e => `${e.label} (${formatYear(e.year)})`);
-      out.push({
-        label: 'In between',
-        text: `In the gap the world gained ${pick.join(', ')}${src.length > 4 ? `, and ${src.length - 4} more` : ''}.`
-      });
+function whyData() {
+  const thisYear = new Date().getFullYear();
+  const movKeyOf = name => String(name).trim().toLowerCase();
+  const movements = new Map();
+  const movementFor = name => {
+    const k = movKeyOf(name);
+    if (!movements.has(k)) {
+      const mk = Object.keys(MOVEMENTS).find(m => m.toLowerCase() === k);
+      movements.set(k, { type: 'movement', key: k, name: mk || name,
+        start: mk ? MOVEMENTS[mk].start : null, end: mk ? MOVEMENTS[mk].end : null, artists: new Set() });
     }
-  }
+    return movements.get(k);
+  };
 
-  const artists = [...new Set(works.map(w => w.artist).filter(Boolean))];
-  if (artists.length === 1) {
-    out.push({ label: 'Hand', text: `The same hand throughout — ${artists[0]}.` });
-  } else if (artists.length === 2 && hi != null && hi - lo <= 60) {
-    out.push({ label: 'Hand', text: `${artists.join(' and ')} — near enough in time to have known each other's work.` });
-  }
+  const artists = new Map();
+  getArtworks().forEach(a => {
+    const n = (a.artist || '').trim();
+    if (!n || /^unknown/i.test(n)) return;
+    if (!artists.has(n)) artists.set(n, { type: 'artist', key: n, name: n, works: [], movements: new Set() });
+    artists.get(n).works.push(a);
+  });
+  artists.forEach(ar => {
+    const bio = ARTIST_BIO[ar.name];
+    const life = bio && whyParseLife(bio.life);
+    const years = ar.works.map(w => w.year).filter(y => y != null);
+    ar.born = life ? life.born : (years.length ? Math.min(...years) - 30 : null);
+    ar.died = life ? life.died : (years.length ? Math.max(...years) : null);
+    ar.life = bio ? bio.life : '';
+    ar.living = !!(life && life.died == null);
+    const names = new Set();
+    (bio ? bio.movements : []).forEach(m => names.add(m));
+    ar.works.forEach(w => { if (w.movement && !WHY_ERAS.has(movKeyOf(w.movement)) && movKeyOf(w.movement) !== 'contemporary') names.add(w.movement); });
+    if (!names.size) ar.works.forEach(w => { if (w.movement && movKeyOf(w.movement) !== 'other') names.add(w.movement); });
+    names.forEach(m => {
+      const mv = movementFor(m);
+      ar.movements.add(mv.key);
+      mv.artists.add(ar.key);
+    });
+    const w0 = ar.works.find(w => w.imageUrl || w.thumbnailUrl);
+    ar.img = ARTIST_PORTRAITS[ar.name] || (w0 ? (w0.imageUrl || w0.thumbnailUrl) : '');
+  });
+  // movements with no fixed dates take the working lives of their artists
+  movements.forEach(mv => {
+    if (mv.start != null) return;
+    const members = [...mv.artists].map(k => artists.get(k)).filter(a => a && a.born != null);
+    if (!members.length) return;
+    mv.start = Math.min(...members.map(a => a.born + 20));
+    mv.end = Math.max(...members.map(a => (a.died == null ? thisYear : a.died)));
+    mv.approx = true;
+  });
 
-  const venues = [...new Set(works.map(w => w.location).filter(Boolean))];
-  if (venues.length === 1) {
-    out.push({ label: 'Place', text: `Both live at ${venues[0]}. One visit sees them side by side.` });
+  const knew = new Map();
+  ARTIST_LINKS.forEach(([a, b, note]) => {
+    if (!artists.has(a) || !artists.has(b)) return;
+    (knew.get(a) || knew.set(a, []).get(a)).push({ key: b, note });
+    (knew.get(b) || knew.set(b, []).get(b)).push({ key: a, note });
+  });
+  return { artists, movements, knew, thisYear };
+}
+
+function whyConnections(d, sel) {
+  const out = { movements: [], knew: [], shared: [], time: [], members: [], alongside: [] };
+  if (sel.type === 'artist') {
+    const ar = d.artists.get(sel.key);
+    if (!ar) return out;
+    out.movements = [...ar.movements].map(k => d.movements.get(k)).sort((a, b) => (a.start || 0) - (b.start || 0));
+    out.knew = (d.knew.get(ar.key) || []).map(k => ({ node: d.artists.get(k.key), note: k.note }));
+    const knewSet = new Set(out.knew.map(k => k.node.key));
+    d.artists.forEach(o => {
+      if (o.key === ar.key || knewSet.has(o.key)) return;
+      const common = [...o.movements].filter(m => ar.movements.has(m));
+      if (common.length) { out.shared.push({ node: o, via: common.map(k => d.movements.get(k).name) }); return; }
+      if (ar.born == null || o.born == null) return;
+      const a0 = ar.born + 15, a1 = ar.died == null ? d.thisYear : ar.died;
+      const b0 = o.born + 15, b1 = o.died == null ? d.thisYear : o.died;
+      const from = Math.max(a0, b0), to = Math.min(a1, b1);
+      if (to - from >= 5) out.time.push({ node: o, from, to });
+    });
+    out.shared.sort((a, b) => a.node.born - b.node.born);
+    out.time.sort((a, b) => (b.to - b.from) - (a.to - a.from));
   } else {
-    const countries = [...new Set(works.map(museumForArtwork).filter(Boolean).map(m => m.country).filter(Boolean))];
-    if (countries.length === 1) out.push({ label: 'Place', text: `Both are in ${countries[0]}.` });
-    else if (countries.length > 1) out.push({ label: 'Place', text: `Split across ${countries.join(' and ')}.` });
-
-    const geo = works.filter(w => w.coordinates && w.coordinates.lat != null && w.coordinates.lng != null);
-    let far = 0, pair = null;
-    for (let i = 0; i < geo.length; i++) {
-      for (let j = i + 1; j < geo.length; j++) {
-        const d = haversineKm(geo[i].coordinates, geo[j].coordinates);
-        if (d > far) { far = d; pair = [geo[i], geo[j]]; }
-      }
-    }
-    if (pair && far > 1) {
-      out.push({
-        label: 'Distance',
-        text: `${Math.round(far).toLocaleString()} km between them — ${pair[0].location || pair[0].title} to ${pair[1].location || pair[1].title}.`
+    const mv = d.movements.get(sel.key);
+    if (!mv) return out;
+    out.members = [...mv.artists].map(k => d.artists.get(k)).sort((a, b) => (a.born || 0) - (b.born || 0));
+    if (mv.start != null) {
+      d.movements.forEach(o => {
+        if (o.key === mv.key || o.start == null) return;
+        const from = Math.max(mv.start, o.start), to = Math.min(mv.end, o.end);
+        if (to - from >= 10) out.alongside.push({ node: o, from, to });
       });
+      out.alongside.sort((a, b) => a.node.start - b.node.start);
     }
   }
-
-  const movs = [...new Set(works.map(w => w.movement).filter(Boolean))];
-  if (movs.length === 1) out.push({ label: 'Movement', text: `All of it ${movs[0]}.` });
-  else if (movs.length > 1) out.push({ label: 'Movement', text: `${movs.join(' meets ')}.` });
-
-  const meds = [...new Set(works.map(w => w.medium).filter(Boolean))];
-  if (meds.length === 1) out.push({ label: 'Technique', text: `Made the same way — ${meds[0].toLowerCase()}.` });
-  else if (meds.length > 1) out.push({ label: 'Technique', text: `Different means entirely: ${meds.join(', ').toLowerCase()}.` });
-
-  const tagSets = works.map(w => new Set((w.tags || []).map(t => t.toLowerCase())));
-  if (tagSets.length >= 2) {
-    const shared = [...tagSets[0]].filter(t => tagSets.every(s => s.has(t)));
-    if (shared.length) out.push({ label: 'Threads', text: `A thread they share: ${shared.join(', ')}.` });
-  }
-
   return out;
 }
 
-function addToPlayTray(id) {
-  if (playTray.includes(id)) return;
-  playTray.push(id);
-  renderPlayTray();
+function whyLifeText(ar) {
+  if (ar.life) return ar.life;
+  if (ar.born == null) return '';
+  return 'c. ' + formatYear(ar.born) + '–' + formatYear(ar.died);
 }
-function removeFromPlayTray(id) {
-  playTray = playTray.filter(x => x !== id);
-  renderPlayTray();
+function whySpanText(mv) {
+  if (mv.start == null) return '';
+  return (mv.approx ? 'c. ' : '') + formatYear(mv.start) + '–' + (mv.end >= new Date().getFullYear() - 1 ? 'today' : formatYear(mv.end));
 }
-function renderPlayTray() {
-  const itemsEl = document.getElementById('playTrayItems');
-  const findEl = document.getElementById('playTrayFindings');
-  const hintEl = document.getElementById('playTrayHint');
-  if (!itemsEl) return;
 
-  const works = playTray.map(getArtworkById).filter(Boolean);
-  playTray = works.map(w => w.id);
+function renderWhy() {
+  const d = whyData();
+  if (!whySelected || !(whySelected.type === 'artist' ? d.artists.has(whySelected.key) : d.movements.has(whySelected.key))) {
+    whySelected = d.artists.has('Jackson Pollock') ? { type: 'artist', key: 'Jackson Pollock' }
+      : { type: 'artist', key: [...d.artists.keys()][0] };
+  }
+  whyRenderPicker(d);
+  whyRenderFocus(d);
+}
 
-  itemsEl.innerHTML = works.map(w => `
-    <span class="tray-chip">
-      ${w.thumbnailUrl ? `<img src="${safeUrl(w.thumbnailUrl)}" alt="" />` : ''}
-      <span class="tray-chip-name">${esc(w.title)}</span>
-      <button type="button" data-tray-remove="${esc(w.id)}" aria-label="Remove">&times;</button>
-    </span>
-  `).join('');
-  itemsEl.querySelectorAll('[data-tray-remove]').forEach(b => {
-    b.addEventListener('click', () => removeFromPlayTray(b.dataset.trayRemove));
-  });
+function whySelect(type, key, scroll) {
+  whySelected = { type, key };
+  const d = whyData();
+  whyRenderPicker(d);
+  whyRenderFocus(d);
+  if (scroll) {
+    const el = document.getElementById('whyFocus');
+    const top = el.getBoundingClientRect().top + window.scrollY - 70;
+    window.scrollTo({ top, behavior: 'smooth' });
+    const v = document.getElementById('clusterView');
+    if (v.scrollHeight > v.clientHeight + 4) v.scrollTo({ top: el.offsetTop - 10, behavior: 'smooth' });
+  }
+}
 
-  if (works.length === 0) {
-    hintEl.textContent = 'Drag any two pieces down here to see what links them.';
-    hintEl.classList.remove('hidden');
-    findEl.innerHTML = '';
-  } else if (works.length === 1) {
-    hintEl.textContent = 'One more — connections need something to compare against.';
-    hintEl.classList.remove('hidden');
-    findEl.innerHTML = '';
+function whyRenderPicker(d) {
+  const sel = whySelected;
+  const movs = [...d.movements.values()].sort((a, b) => (a.start ?? 1e9) - (b.start ?? 1e9) || a.name.localeCompare(b.name));
+  document.getElementById('whyMovements').innerHTML = movs.map(m =>
+    '<button type="button" class="why-chip' + (sel.type === 'movement' && sel.key === m.key ? ' on' : '') +
+    '" data-mov="' + esc(m.key) + '">' + esc(m.name) + '</button>').join('');
+  const arts = [...d.artists.values()].sort((a, b) => (a.born ?? 1e9) - (b.born ?? 1e9));
+  document.getElementById('whyArtists').innerHTML = arts.map(a =>
+    '<button type="button" class="why-person' + (sel.type === 'artist' && sel.key === a.key ? ' on' : '') +
+    '" data-art="' + esc(a.key) + '">' +
+      (a.img ? '<img src="' + safeUrl(a.img) + '" alt="" loading="lazy">' : '<span class="why-initials">' + esc(a.name.slice(0, 2)) + '</span>') +
+      '<span class="why-person-name">' + esc(a.name) + '</span>' +
+      '<span class="why-person-life">' + esc(whyLifeText(a)) + '</span>' +
+    '</button>').join('');
+  document.querySelectorAll('#whyMovements [data-mov]').forEach(b => b.addEventListener('click', () => whySelect('movement', b.dataset.mov, true)));
+  document.querySelectorAll('#whyArtists [data-art]').forEach(b => b.addEventListener('click', () => whySelect('artist', b.dataset.art, true)));
+}
+
+function whyRenderFocus(d) {
+  const sel = whySelected;
+  const c = whyConnections(d, sel);
+  const box = document.getElementById('whyFocus');
+  const node = sel.type === 'artist' ? d.artists.get(sel.key) : d.movements.get(sel.key);
+
+  // The ring around the centre: the closest ties first
+  let ring = [];
+  if (sel.type === 'artist') {
+    c.knew.forEach(k => ring.push({ n: k.node, rel: 'knew' }));
+    c.movements.forEach(m => ring.push({ n: m, rel: 'movement' }));
+    c.shared.forEach(s => ring.push({ n: s.node, rel: 'shared' }));
+    c.time.forEach(t => ring.push({ n: t.node, rel: 'time' }));
   } else {
-    hintEl.classList.add('hidden');
-    const findings = findConnections(works);
-    findEl.innerHTML = findings.length
-      ? findings.map(f => `<div class="finding"><span class="finding-label">${esc(f.label)}</span><span>${esc(f.text)}</span></div>`).join('')
-      : '<div class="finding"><span>These two share nothing the atlas can see — which is its own kind of answer.</span></div>';
+    c.members.forEach(m => ring.push({ n: m, rel: 'shared' }));
+    c.alongside.forEach(a => ring.push({ n: a.node, rel: 'movement' }));
   }
-}
+  const narrow = (box.clientWidth || 360) < 460;
+  const MAX = narrow ? 10 : 16;
+  const more = Math.max(0, ring.length - MAX);
+  ring = ring.slice(0, MAX);
 
-// Was the drag released over the light table?
-function playPointerClient(e) {
-  const se = e.sourceEvent;
-  if (!se) return null;
-  if (se.changedTouches && se.changedTouches[0]) {
-    return { x: se.changedTouches[0].clientX, y: se.changedTouches[0].clientY };
+  const head =
+    '<div class="why-head">' +
+      (sel.type === 'artist'
+        ? '<h2>' + esc(node.name) + '</h2><p>' + esc(whyLifeText(node)) + (node.living ? ' · living' : '') + '</p>'
+        : '<h2>' + esc(node.name) + '</h2><p>' + esc(whySpanText(node)) + ' · movement</p>') +
+    '</div>';
+
+  const legend = sel.type === 'artist'
+    ? '<div class="why-legend"><span><i style="background:' + WHY_COLORS.knew + '"></i>knew</span><span><i style="background:' + WHY_COLORS.movement + '"></i>movement</span><span><i style="background:' + WHY_COLORS.shared + '"></i>same movement</span><span><i style="background:' + WHY_COLORS.time + '"></i>working at the same time</span></div>'
+    : '<div class="why-legend"><span><i style="background:' + WHY_COLORS.shared + '"></i>artists in it</span><span><i style="background:' + WHY_COLORS.movement + '"></i>movements at the same time</span></div>';
+
+  const section = (title, items) => items.length
+    ? '<section class="why-list"><h3>' + esc(title) + '</h3>' + items.join('') + '</section>' : '';
+  const row = (type, key, name, detail) =>
+    '<button type="button" class="why-row" data-type="' + type + '" data-key="' + esc(key) + '">' +
+      '<span class="why-row-name">' + esc(name) + '</span>' + (detail ? '<span class="why-row-detail">' + esc(detail) + '</span>' : '') +
+    '</button>';
+  let lists = '';
+  if (sel.type === 'artist') {
+    lists += section('Knew', c.knew.map(k => row('artist', k.node.key, k.node.name, k.note)));
+    lists += section('Part of', c.movements.map(m => row('movement', m.key, m.name, whySpanText(m))));
+    lists += section('Shared a movement with', c.shared.map(s => row('artist', s.node.key, s.node.name, s.via.join(', '))));
+    lists += section('Working at the same time as', c.time.map(t => row('artist', t.node.key, t.node.name,
+      'overlapped ' + formatYear(t.from) + '–' + (t.to >= d.thisYear ? 'today' : formatYear(t.to)))));
+    if (!c.knew.length && !c.movements.length && !c.shared.length && !c.time.length) lists = '<p class="why-none">No connections recorded yet.</p>';
+  } else {
+    lists += section('Artists in this movement', c.members.map(m => row('artist', m.key, m.name, whyLifeText(m))));
+    lists += section('Happening at the same time', c.alongside.map(a => row('movement', a.node.key, a.node.name, whySpanText(a.node))));
   }
-  if (se.clientX == null) return null;
-  return { x: se.clientX, y: se.clientY };
-}
-function overPlayTray(e) {
-  const p = playPointerClient(e);
-  const tray = document.getElementById('playTray');
-  if (!p || !tray) return false;
-  const r = tray.getBoundingClientRect();
-  return p.x >= r.left && p.x <= r.right && p.y >= r.top && p.y <= r.bottom;
-}
 
-function renderCluster() {
-  const allArtworks = getArtworks();
-  const svgEl = document.getElementById('clusterSvg');
-  const emptyEl = document.getElementById('clusterEmpty');
-  const legendEl = document.getElementById('clusterLegend');
-  const subtitleEl = document.getElementById('clusterSubtitle');
+  box.innerHTML = head + '<div class="why-web"><svg id="whySvg"></svg></div>' + legend +
+    (more ? '<p class="why-more">and ' + more + ' more below</p>' : '') + '<div class="why-lists">' + lists + '</div>';
 
-  d3.select(svgEl).selectAll('*').remove();
-  if (clusterSimulation) { clusterSimulation.stop(); clusterSimulation = null; }
-
-  populateClusterFilters(allArtworks);
-  const artworks = getClusterFiltered(allArtworks);
-
-  if (artworks.length === 0) {
-    emptyEl.classList.remove('hidden');
-    legendEl.innerHTML = '';
-    subtitleEl.textContent = '0 ARTWORKS';
-    return;
-  }
-  emptyEl.classList.add('hidden');
-
-  const mode = document.getElementById('groupBySelect').value;
-  const themes = buildThemes(artworks, mode);
-  playThemes = themes;
-
-  subtitleEl.textContent = artworks.length + ' ARTWORKS · ' + themes.length +
-    ' SHARED THREAD' + (themes.length === 1 ? '' : 'S');
-
-  const width = svgEl.clientWidth || 800;
-  const height = svgEl.clientHeight || 600;
-  const svg = d3.select(svgEl);
-
-  clusterZoom = d3.zoom()
-    .scaleExtent([0.2, 4])
-    .on('zoom', e => clusterSvgG.attr('transform', e.transform));
-  svg.call(clusterZoom).on('dblclick.zoom', null);
-  clusterSvgG = svg.append('g');
-
-  const savedPos = getPlayPositions();
-  const artNodes = artworks.map(a => {
-    const s = savedPos[a.id];
-    return {
-      id: a.id, type: 'art', artwork: a,
-      color: MOVEMENTS[a.movement]?.color || '#9e9890',
-      x: s ? s.x : width / 2 + (Math.random() - 0.5) * 300,
-      y: s ? s.y : height / 2 + (Math.random() - 0.5) * 300,
-      fx: s ? s.x : null, fy: s ? s.y : null
-    };
+  // The web
+  const svgEl = document.getElementById('whySvg');
+  const W = Math.min(box.clientWidth || 360, 560);
+  const phone = W < 460;
+  const H = phone ? W + 20 : W * 0.86;
+  const cx = W / 2, cy = H / 2;
+  const R = phone ? W * 0.27 : Math.min(W, H) * 0.31;
+  const svg = d3.select(svgEl).attr('viewBox', '0 0 ' + W + ' ' + H).attr('width', W).attr('height', H);
+  const defs = svg.append('defs');
+  const n = ring.length;
+  ring.forEach((r, i) => {
+    const ang = -Math.PI / 2 + (i / Math.max(1, n)) * Math.PI * 2;
+    r.x = cx + R * Math.cos(ang);
+    r.y = cy + R * Math.sin(ang);
   });
-  const themeNodes = themes.map(t => ({
-    id: t.id, type: 'theme', label: t.label, kind: t.kind, degree: t.works.length,
-    x: width / 2 + (Math.random() - 0.5) * 200,
-    y: height / 2 + (Math.random() - 0.5) * 200
-  }));
+  svg.append('g').selectAll('line').data(ring).join('line')
+    .attr('x1', cx).attr('y1', cy).attr('x2', r => r.x).attr('y2', r => r.y)
+    .attr('stroke', r => WHY_COLORS[r.rel]).attr('stroke-width', r => r.rel === 'knew' ? 2.4 : 1.4)
+    .attr('stroke-opacity', r => r.rel === 'time' ? 0.45 : 0.75)
+    .attr('stroke-dasharray', r => r.rel === 'time' ? '3 4' : null);
 
-  const artIds = new Set(artNodes.map(n => n.id));
-  const links = [];
-  themes.forEach(t => t.works.forEach(wid => {
-    if (artIds.has(wid)) links.push({ source: t.id, target: wid });
-  }));
-
-  const nodes = artNodes.concat(themeNodes);
-
-  function dragBehaviour(isArt) {
-    return d3.drag()
-      .on('start', (e, d) => {
-        if (!e.active) clusterSimulation.alphaTarget(0.3).restart();
-        d.fx = d.x; d.fy = d.y; d._ox = d.x; d._oy = d.y; d._moved = false;
-      })
-      .on('drag', (e, d) => {
-        d.fx = e.x; d.fy = e.y; d._moved = true;
-        if (isArt) {
-          const tray = document.getElementById('playTray');
-          if (tray) tray.classList.toggle('drop-active', overPlayTray(e));
-        }
-      })
-      .on('end', (e, d) => {
-        if (!e.active) clusterSimulation.alphaTarget(0);
-        if (isArt) {
-          const tray = document.getElementById('playTray');
-          if (tray) tray.classList.remove('drop-active');
-          if (d._moved && overPlayTray(e)) {
-            addToPlayTray(d.id);
-            d.fx = d._ox; d.fy = d._oy; d.x = d._ox; d.y = d._oy;
-          }
-          savePlayPosition(d.id, d.fx, d.fy);
-        }
-      });
-  }
-
-  // Threads (links)
-  const linkSel = clusterSvgG.append('g').selectAll('line')
-    .data(links).join('line')
-    .attr('stroke', '#d0d0d0')
-    .attr('stroke-width', 1);
-
-  // Theme nodes
-  const themeSel = clusterSvgG.append('g').selectAll('.cl-theme')
-    .data(themeNodes, d => d.id).join('g')
-    .attr('class', 'cl-theme')
-    .call(dragBehaviour(false))
-    .on('click', (e, d) => { e.stopPropagation(); highlightTheme(d.id); });
-
-  themeSel.append('circle')
-    .attr('r', d => 4 + Math.min(d.degree, 8))
-    .attr('fill', d => THEME_KIND_COLOR[d.kind] || '#3d3d3d')
-    .attr('fill-opacity', 0.85);
-  themeSel.append('text')
-    .text(d => d.label)
-    .attr('y', d => -(9 + Math.min(d.degree, 8)))
-    .attr('text-anchor', 'middle')
-    .attr('font-size', '10px')
-    .attr('font-family', "'Inter', sans-serif")
-    .attr('fill', '#555555');
-
-  // Artwork nodes
-  const nodeR = 22;
-  const nodeSel = clusterSvgG.append('g').selectAll('.cl-node')
-    .data(artNodes, d => d.id).join('g')
-    .attr('class', 'cl-node')
-    .call(dragBehaviour(true))
-    .on('click', (e, d) => { e.stopPropagation(); if (!d._moved) selectPlayArtwork(d.id); })
-    .on('mouseenter', (e, d) => showTooltip(e, d.artwork))
-    .on('mouseleave', hideTooltip);
-
-  nodeSel.each(function(d) {
+  const nodeR = phone ? 17 : 21;
+  const gNodes = svg.append('g').selectAll('g').data(ring).join('g')
+    .attr('class', 'why-node').attr('transform', r => 'translate(' + r.x + ',' + r.y + ')')
+    .style('cursor', 'pointer')
+    .on('click', (ev, r) => whySelect(r.n.type, r.n.key, false));
+  gNodes.each(function (r, i) {
     const g = d3.select(this);
-    if (d.artwork.thumbnailUrl) {
-      const clipId = 'cl-clip-' + d.artwork.id;
-      g.append('clipPath').attr('id', clipId).append('circle').attr('r', nodeR);
-      g.append('image')
-        .attr('href', d.artwork.thumbnailUrl)
-        .attr('x', -nodeR).attr('y', -nodeR)
+    if (r.n.type === 'artist' && r.n.img) {
+      const id = 'whyClip' + i;
+      defs.append('clipPath').attr('id', id).append('circle').attr('r', nodeR);
+      g.append('circle').attr('r', nodeR + 2).attr('fill', '#fff');
+      g.append('image').attr('href', r.n.img).attr('x', -nodeR).attr('y', -nodeR)
         .attr('width', nodeR * 2).attr('height', nodeR * 2)
-        .attr('clip-path', 'url(#' + clipId + ')')
-        .attr('preserveAspectRatio', 'xMidYMid slice');
+        .attr('preserveAspectRatio', 'xMidYMid slice').attr('clip-path', 'url(#' + id + ')');
     } else {
-      g.append('circle').attr('r', nodeR).attr('fill', '#ececec');
-      g.append('text')
-        .text(d.artwork.title.slice(0, 2).toUpperCase())
-        .attr('text-anchor', 'middle').attr('dominant-baseline', 'central')
-        .attr('font-size', '11px').attr('fill', d.color)
-        .attr('font-family', "'Playfair Display', serif");
+      g.append('circle').attr('r', r.n.type === 'movement' ? nodeR * 0.62 : nodeR)
+        .attr('fill', r.n.type === 'movement' ? WHY_COLORS.movement : '#ececec');
     }
-    g.append('circle').attr('r', nodeR)
-      .attr('fill', 'none').attr('stroke', d.color).attr('stroke-width', 1.5);
-    g.append('text')
-      .attr('y', nodeR + 13).attr('text-anchor', 'middle')
-      .attr('font-size', '9px').attr('fill', '#8a8a8a')
-      .attr('font-family', "'Inter', sans-serif")
-      .text(d.artwork.title.length > 14 ? d.artwork.title.slice(0, 12) + '...' : d.artwork.title);
+    g.append('circle').attr('r', r.n.type === 'movement' ? nodeR * 0.62 + 2 : nodeR + 2)
+      .attr('fill', 'none').attr('stroke', WHY_COLORS[r.rel]).attr('stroke-width', 2);
+    const rad = r.n.type === 'movement' ? nodeR * 0.62 : nodeR;
+    // on a phone, surnames; on a wide screen, the full name
+    let label = phone && r.n.type === 'artist' ? r.n.name.split(' ').slice(-1)[0] : r.n.name;
+    const dx = r.x - cx, dy = r.y - cy, dist = Math.hypot(dx, dy) || 1;
+    const ux = dx / dist, uy = dy / dist;
+    const side = Math.abs(ux) > 0.45;
+    const maxLen = phone ? (side ? 10 : 14) : 20;
+    if (label.length > maxLen) label = label.slice(0, maxLen - 1) + '…';
+    const t = g.append('text').attr('class', 'why-node-label').text(label);
+    if (side) {
+      // left and right of the circle: the name runs outward beside the picture
+      t.attr('text-anchor', ux > 0 ? 'start' : 'end').attr('x', ux > 0 ? rad + 7 : -rad - 7).attr('y', 4);
+    } else {
+      // top and bottom: centred, above the picture at the top, below it at the bottom
+      // neighbours at the top and bottom take turns sitting a line further out
+      const step = i % 2 ? 13 : 0;
+      t.attr('text-anchor', 'middle').attr('y', uy < 0 ? -rad - 8 - step : rad + 15 + step);
+    }
   });
 
-  // Tap a thread to spotlight everything it joins
-  let spotlit = null;
-  function highlightTheme(themeId) {
-    spotlit = spotlit === themeId ? null : themeId;
-    const joined = new Set();
-    if (spotlit) {
-      links.forEach(l => {
-        const s = l.source.id || l.source;
-        const t = l.target.id || l.target;
-        if (s === spotlit) { joined.add(t); joined.add(s); }
-      });
-    }
-    const dim = n => (spotlit && !joined.has(n.id)) ? 0.15 : 1;
-    nodeSel.attr('opacity', dim);
-    themeSel.attr('opacity', dim);
-    linkSel.attr('stroke-opacity', l => {
-      if (!spotlit) return 1;
-      const s = l.source.id || l.source;
-      return s === spotlit ? 1 : 0.08;
-    });
+  // The centre
+  const cg = svg.append('g').attr('transform', 'translate(' + cx + ',' + cy + ')');
+  const CR = phone ? 38 : 46;
+  if (sel.type === 'artist' && node.img) {
+    defs.append('clipPath').attr('id', 'whyCentre').append('circle').attr('r', CR);
+    cg.append('circle').attr('r', CR + 4).attr('fill', '#fff').attr('stroke', '#1f1f1f').attr('stroke-width', 1.5);
+    cg.append('image').attr('href', node.img).attr('x', -CR).attr('y', -CR).attr('width', CR * 2).attr('height', CR * 2)
+      .attr('preserveAspectRatio', 'xMidYMid slice').attr('clip-path', 'url(#whyCentre)');
+  } else {
+    cg.append('circle').attr('r', CR).attr('fill', sel.type === 'movement' ? WHY_COLORS.movement : '#ececec');
+    const words = node.name.split(' ');
+    const lines = words.length > 2 ? [words.slice(0, Math.ceil(words.length / 2)).join(' '), words.slice(Math.ceil(words.length / 2)).join(' ')] : (words.length === 2 && node.name.length > 12 ? words : [node.name]);
+    lines.forEach((ln, i) => cg.append('text').attr('class', 'why-centre-label').attr('text-anchor', 'middle')
+      .attr('y', (i - (lines.length - 1) / 2) * 15 + 5).attr('fill', sel.type === 'movement' ? '#fffdf8' : '#1f1f1f').text(ln));
   }
-  svg.on('click', () => {
-    if (spotlit) highlightTheme(spotlit);
-    if (playSelectedId) { playSelectedId = null; spotlightArtwork(null); renderPlaySelection(); }
-  });
 
-  // Selecting a piece lights up its threads and everything they reach.
-  function spotlightArtwork(id) {
-    if (!id) {
-      nodeSel.attr('opacity', 1);
-      themeSel.attr('opacity', 1);
-      linkSel.attr('stroke-opacity', 1).attr('stroke', '#d0d0d0');
-      return;
-    }
-    const myThreads = new Set(themes.filter(t => t.works.includes(id)).map(t => t.id));
-    const reached = new Set([id]);
-    themes.forEach(t => { if (myThreads.has(t.id)) t.works.forEach(w => reached.add(w)); });
-    nodeSel.attr('opacity', n => reached.has(n.id) ? 1 : 0.12);
-    themeSel.attr('opacity', n => myThreads.has(n.id) ? 1 : 0.12);
-    linkSel
-      .attr('stroke', l => myThreads.has(l.source.id || l.source) ? '#b9a68c' : '#d0d0d0')
-      .attr('stroke-opacity', l => myThreads.has(l.source.id || l.source) ? 1 : 0.06);
-  }
-  playSpotlightFn = spotlightArtwork;
-  // Keep any existing selection lit through a re-render.
-  if (playSelectedId && artworks.some(a => a.id === playSelectedId)) spotlightArtwork(playSelectedId);
-  else playSelectedId = null;
-  renderPlaySelection();
-
-  clusterSimulation = d3.forceSimulation(nodes)
-    .force('link', d3.forceLink(links).id(d => d.id).distance(76).strength(0.5))
-    .force('charge', d3.forceManyBody().strength(d => d.type === 'art' ? -260 : -90))
-    .force('center', d3.forceCenter(width / 2, height / 2))
-    .force('collide', d3.forceCollide(d => d.type === 'art' ? nodeR + 12 : 16))
-    .on('tick', () => {
-      linkSel
-        .attr('x1', l => l.source.x).attr('y1', l => l.source.y)
-        .attr('x2', l => l.target.x).attr('y2', l => l.target.y);
-      nodeSel.attr('transform', d => 'translate(' + d.x + ',' + d.y + ')');
-      themeSel.attr('transform', d => 'translate(' + d.x + ',' + d.y + ')');
-    });
-
-  // Legend: the strongest threads
-  const top = themes.slice().sort((a, b) => b.works.length - a.works.length).slice(0, 12);
-  legendEl.innerHTML =
-    '<div class="legend-title">Threads</div>' +
-    top.map(t =>
-      '<div class="legend-item">' +
-        '<div class="legend-dot" style="background:' + (THEME_KIND_COLOR[t.kind] || '#3d3d3d') + '"></div>' +
-        '<span class="legend-label">' + esc(t.label) + ' (' + t.works.length + ')</span>' +
-      '</div>'
-    ).join('') +
-    (themes.length === 0
-      ? '<div class="legend-label" style="padding:4px 0">Nothing shared yet — add notes or tags to weave threads.</div>'
-      : '');
+  box.querySelectorAll('.why-row').forEach(b => b.addEventListener('click', () => whySelect(b.dataset.type, b.dataset.key, true)));
 }
 
 /* ================================================================
@@ -7451,7 +7145,7 @@ function hideTooltip() {
 ================================================================ */
 function refreshCurrentView() {
   if (currentView === 'timeline') renderTimeline();
-  if (currentView === 'cluster') renderCluster();
+  if (currentView === 'cluster') renderWhy();
   if (currentView === 'gallery') renderGallery();
   if (currentView === 'artists') renderArtists();
   if (currentView === 'patrons') renderPatrons();
@@ -7537,7 +7231,6 @@ function init() {
     area.addEventListener('pointerleave', () => area.classList.remove('soft-cursor'));
   }
   attachSoftCursor('timelineArea', 'timelineCursor');
-  attachSoftCursor('clusterArea', 'clusterCursor');
 
   // Close detail panel
   document.getElementById('closePanel').addEventListener('click', closeDetailPanel);
@@ -7759,34 +7452,6 @@ function init() {
   document.getElementById('sortBy').value = 'year-desc';
   document.getElementById('sortBy').addEventListener('change', renderGallery);
 
-  // Cluster group-by & filters
-  document.getElementById('groupBySelect').addEventListener('change', renderCluster);
-  document.getElementById('clusterSearch').addEventListener('input', renderCluster);
-  document.getElementById('clFilterMovement').addEventListener('change', renderCluster);
-  document.getElementById('clFilterMedium').addEventListener('change', renderCluster);
-  document.getElementById('clFilterArtist').addEventListener('change', renderCluster);
-  document.getElementById('clFilterMuseum').addEventListener('change', renderCluster);
-  document.getElementById('clFilterCentury').addEventListener('change', renderCluster);
-  // Play: light table + reset layout
-  document.getElementById('playTrayClear').addEventListener('click', () => {
-    playTray = [];
-    renderPlayTray();
-  });
-  document.getElementById('clResetLayout').addEventListener('click', () => {
-    clearPlayPositions();
-    renderCluster();
-  });
-
-  document.getElementById('clClearFilters').addEventListener('click', () => {
-    document.getElementById('clusterSearch').value = '';
-    document.getElementById('clFilterMovement').value = '';
-    document.getElementById('clFilterMedium').value = '';
-    document.getElementById('clFilterArtist').value = '';
-    document.getElementById('clFilterMuseum').value = '';
-    document.getElementById('clFilterCentury').value = '';
-    renderCluster();
-  });
-
   // Timeline: go to a moment, step 25 years, or return to all of history
   document.getElementById('eraJump').addEventListener('change', (e) => {
     const v = e.target.value;
@@ -7842,25 +7507,10 @@ function init() {
     }, { passive: true });
   })();
 
-  // Zoom controls - Cluster
-  document.getElementById('clZoomIn').addEventListener('click', () => {
-    if (clusterZoom) d3.select('#clusterSvg').transition().duration(300).call(clusterZoom.scaleBy, 1.5);
-  });
-  document.getElementById('clZoomOut').addEventListener('click', () => {
-    if (clusterZoom) d3.select('#clusterSvg').transition().duration(300).call(clusterZoom.scaleBy, 0.67);
-  });
-  document.getElementById('clFit').addEventListener('click', () => {
-    if (clusterZoom) {
-      d3.select('#clusterSvg').transition().duration(500).call(
-        clusterZoom.transform, d3.zoomIdentity
-      );
-    }
-  });
-
   // Resize handler
   window.addEventListener('resize', () => {
     if (currentView === 'timeline') renderTimeline();
-    if (currentView === 'cluster') renderCluster();
+    if (currentView === 'cluster') renderWhy();
   });
 
   // Start on Home (first item in the sidebar)

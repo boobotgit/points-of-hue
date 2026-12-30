@@ -1911,19 +1911,18 @@
       position: absolute;
       left: 0;
       top: 0;
-      width: 84px;
-      height: 84px;
-      margin: -66px 0 0 -42px;
-      transition: opacity 0.4s ease;
+      width: 76px;
+      height: 76px;
+      margin: -38px 0 0 -38px;
       border-radius: 50%;
-      /* a pale halo keeps him visible as he runs across the pictures */
-      background: radial-gradient(closest-side, rgba(249,246,241,0.95), rgba(249,246,241,0.85) 65%, rgba(249,246,241,0));
-      filter: drop-shadow(0 3px 5px rgba(30,30,30,0.22));
+      background: radial-gradient(closest-side,
+        rgba(40, 40, 40, 0.20) 0%,
+        rgba(40, 40, 40, 0.09) 55%,
+        rgba(40, 40, 40, 0) 100%);
     }
-    .alice-rabbit svg { width: 100%; height: 100%; display: block; }
     @media (max-width: 700px) {
       .alice-word { font-size: 20px; padding: 5px 12px; }
-      .alice-rabbit { width: 72px; height: 72px; margin: -56px 0 0 -36px; }
+      .alice-rabbit { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
     }
 
     #landing-puzzle {
@@ -7600,22 +7599,9 @@ function init() {
     const layer = document.createElement('div');
     layer.id = 'aliceTrail';
     layer.setAttribute('aria-hidden', 'true');
-    // An original little white rabbit in waistcoat with a pocket watch, drawn in pencil grey
+    // A soft grey shadow, the same one the menu casts on hover, leads the way down
     layer.innerHTML =
-      '<div class="alice-rabbit"><svg viewBox="0 0 64 64" fill="none" stroke="#2b2b2b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
-        '<path d="M24 8c-3 6-3 14 0 20M31 6c-1 7 0 15 3 21" fill="#fffdf8"/>' +
-        '<path d="M26 10c-1 4-1 9 0 13M31.5 9c0 4 .5 8 1.5 12" stroke="#d9a9a9" stroke-width="1.2"/>' +
-        '<ellipse cx="29" cy="31" rx="9" ry="8" fill="#fffdf8"/>' +
-        '<circle cx="32" cy="29.5" r="1.1" fill="#2b2b2b" stroke="none"/>' +
-        '<path d="M37.5 32.5l1.5.5" />' +
-        '<path d="M22 38c-4 4-5 11-2 16 3 4 12 4 17 1 4-3 5-9 2-14" fill="#fffdf8"/>' +
-        '<path d="M23 40c3 3 11 3 15 0l-1 7c-4 2-10 2-13 0z" fill="#8b3a4a" stroke="#2b2b2b"/>' +
-        '<circle cx="40.5" cy="46" r="3.4" fill="#e7c873"/>' +
-        '<path d="M40.5 44.2v1.9l1.2.8" stroke-width="1"/>' +
-        '<path d="M37 45c1-.6 1.9-.8 2-.6" stroke-width="1"/>' +
-        '<path d="M20 55c-3 0-5 1-6 3M34 56c3 0 6 1 7 3" />' +
-        '<circle cx="17" cy="49" r="3.2" fill="#fffdf8"/>' +
-      '</svg></div>' +
+      '<div class="alice-rabbit"></div>' +
       words.map(w => '<span class="alice-word">' + esc(w) + '</span>').join('');
     puzzle.appendChild(layer);
     const rabbit = layer.querySelector('.alice-rabbit');
@@ -7653,9 +7639,7 @@ function init() {
       let y = window.innerHeight * 0.46 - r.top;
       y = Math.max(20, Math.min(H - 40, y));
       const x = wave(y);
-      const dir = last == null ? 1 : Math.sign(wave(y + 6) - wave(y - 6)) || 1;
-      const hop = Math.abs(Math.sin(y / 22)) * 6;
-      rabbit.style.transform = 'translate(' + x + 'px,' + (y - hop) + 'px) scaleX(' + (dir < 0 ? -1 : 1) + ')';
+      rabbit.style.transform = 'translate(' + x + 'px,' + y + 'px)';
       last = y;
       // Words appear once he has passed them, then fade as he runs on
       const fade = Math.max(360, window.innerHeight * 0.7);

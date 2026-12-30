@@ -2019,7 +2019,8 @@
       opacity: 0;
       transition: opacity 1.2s ease 0.6s;
     }
-    .chalk-on .chalk-caption { opacity: 0.95; }
+    .chalk-caption { opacity: 0.95; }
+    .chalk-caption span { transition: opacity 0.18s ease; }
     @media (prefers-reduced-motion: reduce) {
       .chalk-line, .chalk-shade, .brush-bristle { stroke-dashoffset: 0; }
       .chalk-caption { opacity: 0.95; }
@@ -7430,6 +7431,7 @@ function init() {
       return svg;
     };
 
+    const writing = {};   // pair index -> [letters of the first caption, letters of the second]
     pairs.forEach((pair, i) => {
       const L = pair.querySelector('.puzzle-item[data-side="left"]');
       const R = pair.querySelector('.puzzle-item[data-side="right"]');
@@ -7451,6 +7453,7 @@ function init() {
           div.appendChild(sp);
         });
         (c.side === 'left' ? L : R).appendChild(div);
+        (writing[i] = writing[i] || []).push([...div.children]);
       });
     });
 
@@ -7496,11 +7499,17 @@ function init() {
         paintTo(first, Math.min(1, t * 2));
         paintTo(second, Math.max(0, t * 2 - 1));
       });
-      // captions fade in once their pair is well on screen
-      pairs.forEach((pair, i) => {
-        if (!CAPTIONS[i]) return;
-        const on = pair.getBoundingClientRect().top < vh * 0.7;
-        pair.querySelectorAll('.puzzle-item').forEach(el => el.classList.toggle('chalk-on', on));
+      // captions write themselves letter by letter as you scroll: the first, then the second
+      Object.keys(writing).forEach(i => {
+        const r = pairs[i].getBoundingClientRect();
+        let t = (vh * 0.9 - r.top) / (vh * 0.75);
+        t = Math.max(0, Math.min(1, t));
+        const parts = writing[i];
+        parts.forEach((letters, k) => {
+          const f = Math.max(0, Math.min(1, t * parts.length - k));
+          const shown = Math.round(f * letters.length);
+          letters.forEach((el, n) => { el.style.opacity = n < shown ? '1' : '0'; });
+        });
       });
     };
     const request = () => { if (!tick) { tick = true; requestAnimationFrame(update); } };

@@ -689,6 +689,18 @@
     ============================================================ */
     #clusterView { flex-direction: column; overflow-y: auto; }
     #whyScroll { padding: 0 28px 60px; max-width: 980px; }
+    /* The page's subtitle is a quotation, so it reads as one, not as a label */
+    #clusterView .why-quote {
+      text-transform: none;
+      letter-spacing: 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      max-width: 640px;
+    }
+    #clusterView .why-quote span { font-style: normal; font-family: 'Inter', sans-serif; font-size: 12px; white-space: nowrap; }
     #whyFocus { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 8px 34px; align-items: start; }
     .why-head { grid-column: 1 / -1; }
     .why-head h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 28px; margin: 4px 0 2px; color: #1a1a1a; }
@@ -2421,8 +2433,8 @@
     <section id="clusterView" class="view hidden">
       <div class="view-header">
         <div>
-          <h1>Play</h1>
-          <p id="whySubtitle">Tap an artist or a movement to see who they knew, what they belonged to, and who was working at the same time</p>
+          <h1>Why</h1>
+          <p id="whySubtitle" class="why-quote">“Be as careful of the books you read, as of the company you keep, for your habits and character will be as much influenced by the former as the latter.” <span>— Edwin Paxton Hood</span></p>
         </div>
       </div>
       <div id="whyScroll">

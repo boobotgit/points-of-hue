@@ -5136,7 +5136,8 @@ const TL_COLORS = {
   science: '#3f8481',       // aquamarine
   invention: '#7f8a45',     // peridot
   theatre: '#a8484a',       // ruby
-  war: '#6e2f35'            // oxblood
+  war: '#6e2f35',           // oxblood
+  artist: '#6d4c6e'         // plum garnet
 };
 let tlApi = null;      // the controls the last render built
 
@@ -5163,6 +5164,7 @@ function tlLanes() {
   const lanes = [
     { key: 'movement', label: 'Artistic Movements', short: 'Movements', span: true, color: TL_COLORS.movement },
     { key: 'art', label: 'Artworks', color: TL_COLORS.art },
+    { key: 'artist', label: 'Artists', span: true, color: TL_COLORS.artist },
     { key: 'kingdom', label: 'Kingdoms & empires', short: 'Kingdoms', span: true, color: TL_COLORS.kingdom }
   ];
   ['war', 'politics', 'science', 'invention', 'religion', 'philosophy',
@@ -5187,6 +5189,12 @@ function tlItems() {
   getArtworks().forEach(a => {
     if (a.year == null) return;
     items.push({ lane: 'art', label: a.title, year: a.year, sub: a.artist || '', artwork: a, color: TL_COLORS.art });
+  });
+  whyData().artists.forEach(ar => {
+    if (ar.born == null) return;
+    items.push({ lane: 'artist', label: ar.name, start: ar.born,
+      end: ar.died == null ? thisYear : ar.died, open: ar.died == null, span: true,
+      color: TL_COLORS.artist });
   });
   HISTORY_SPANS.forEach(s => items.push({ lane: 'kingdom', label: s.label, start: s.start,
     end: s.end == null ? thisYear : s.end, open: s.end == null, wiki: s.wiki, span: true,

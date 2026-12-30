@@ -7264,17 +7264,9 @@ function init() {
   (() => {
     const puzzle = document.getElementById('landing-puzzle');
     if (!puzzle) return;
-    // Lewis Carroll, Alice's Adventures in Wonderland (1865), split where a reader breathes
-    const PHRASES = [
-      'In another moment',
-      'down went Alice',
-      'after it, never',
-      'once considering',
-      'how in the world',
-      'she was to',
-      'get out',
-      'again.'
-    ];
+    // One word for each white space beside a picture: the opening line of T. S. Eliot's
+    // Little Gidding (1942), a pause, then his name. Only the one line is quoted.
+    const PHRASES = ['We', 'shall', 'not', 'cease', 'from', 'exploration', null, '— T. S. Eliot'];
     const NS = 'http://www.w3.org/2000/svg';
     const layer = document.createElement('div');
     layer.id = 'aliceTrail';
@@ -7288,7 +7280,7 @@ function init() {
     layer.appendChild(shadow);
     puzzle.appendChild(layer);
 
-    const lines = PHRASES.map((text, i) => {
+    const lines = PHRASES.map((text, i) => ({ text, i })).filter(p => p.text).map(({ text, i }) => {
       const path = document.createElementNS(NS, 'path');
       path.id = 'aliceP' + i;
       path.setAttribute('fill', 'none');
@@ -7313,7 +7305,7 @@ function init() {
       tp.textContent = text;
       t.appendChild(tp);
       svg.appendChild(t);
-      return { text, path, grad, mrect, t, stops: grad.querySelectorAll('stop') };
+      return { text, gap: i, path, grad, mrect, t, stops: grad.querySelectorAll('stop') };
     });
 
     let H = 0, W = 0;
@@ -7340,7 +7332,7 @@ function init() {
       const spots = gaps();
       const baseSize = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
       lines.forEach((ln, i) => {
-        const g = spots[i];
+        const g = spots[ln.gap];
         if (!g) { ln.t.style.display = 'none'; ln.y = 1e9; return; }
         ln.t.style.display = 'none';
         ln.t.style.fontSize = '';

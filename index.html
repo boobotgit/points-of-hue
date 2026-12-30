@@ -1879,9 +1879,9 @@
        image's bottom-right corner touches the right image's top-left
        corner at their shared midpoint. Between pairs, a small connection
        note explains the surprising link. */
-    /* Down the rabbit hole: a white rabbit runs down the home page as you scroll,
-       and the words of the story trail behind him along a wandering line,
-       fading as he leaves them behind. */
+    /* Down the rabbit hole: the sentence writes itself down the home page in a
+       few gently curving lines as you scroll, a soft shadow gliding at the tip
+       of the writing, each line fading once you have read past it. */
     #aliceTrail {
       position: absolute;
       inset: 0;
@@ -1889,25 +1889,20 @@
       z-index: 6;
       overflow: visible;
     }
-    .alice-word {
-      position: absolute;
-      left: 0;
-      top: 0;
-      white-space: nowrap;
+    #aliceTrail svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .alice-line {
       font-family: 'Playfair Display', Georgia, serif;
       font-style: italic;
-      font-size: 24px;
-      font-weight: 500;
-      color: #141414;
-      opacity: 0;
-      transition: opacity 0.6s ease;
-      /* a soft cream glow so each word reads clearly over a painting */
-      background: radial-gradient(closest-side, rgba(249,246,241,0.92), rgba(249,246,241,0.75) 60%, rgba(249,246,241,0));
-      padding: 6px 16px;
-      text-shadow: 0 0 4px #f9f6f1, 0 0 8px #f9f6f1, 0 0 14px #f9f6f1;
-      will-change: opacity;
+      font-size: 27px;
+      fill: #141414;
+      /* a cream outline under each letter so the line reads over any painting */
+      letter-spacing: 0.03em;
+      stroke: rgba(249, 246, 241, 0.9);
+      stroke-width: 4px;
+      stroke-linejoin: round;
+      paint-order: stroke fill;
     }
-    .alice-rabbit {
+    .alice-shadow {
       position: absolute;
       left: 0;
       top: 0;
@@ -1915,14 +1910,16 @@
       height: 76px;
       margin: -38px 0 0 -38px;
       border-radius: 50%;
+      opacity: 0;
+      transition: opacity 0.5s ease;
       background: radial-gradient(closest-side,
         rgba(40, 40, 40, 0.20) 0%,
         rgba(40, 40, 40, 0.09) 55%,
         rgba(40, 40, 40, 0) 100%);
     }
     @media (max-width: 700px) {
-      .alice-word { font-size: 20px; padding: 5px 12px; }
-      .alice-rabbit { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
+      .alice-line { font-size: 21px; stroke-width: 3.5px; }
+      .alice-shadow { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
     }
 
     #landing-puzzle {
@@ -7590,71 +7587,133 @@ function init() {
   document.getElementById('museumForm').addEventListener('submit', handleMuseumFormSubmit);
 
 
-  // Home: the white rabbit, and the words of the story trailing behind him
+  // Home: the sentence writes itself down the page as you scroll
   (() => {
     const puzzle = document.getElementById('landing-puzzle');
     if (!puzzle) return;
-    const QUOTE = 'In another moment down went Alice after it, never once considering how in the world she was to get out again.';
-    const words = QUOTE.split(' ');
+    // Lewis Carroll, Alice's Adventures in Wonderland (1865), split where a reader breathes
+    const PHRASES = [
+      'In another moment',
+      'down went Alice after it,',
+      'never once considering',
+      'how in the world',
+      'she was to get',
+      'out again.'
+    ];
+    const NS = 'http://www.w3.org/2000/svg';
     const layer = document.createElement('div');
     layer.id = 'aliceTrail';
     layer.setAttribute('aria-hidden', 'true');
-    // A soft grey shadow, the same one the menu casts on hover, leads the way down
-    layer.innerHTML =
-      '<div class="alice-rabbit"></div>' +
-      words.map(w => '<span class="alice-word">' + esc(w) + '</span>').join('');
+    const svg = document.createElementNS(NS, 'svg');
+    const defs = document.createElementNS(NS, 'defs');
+    svg.appendChild(defs);
+    layer.appendChild(svg);
+    const shadow = document.createElement('div');
+    shadow.className = 'alice-shadow';
+    layer.appendChild(shadow);
     puzzle.appendChild(layer);
-    const rabbit = layer.querySelector('.alice-rabbit');
-    const wordEls = [...layer.querySelectorAll('.alice-word')];
 
-    let H = 0, W = 0, pos = [];
-    // The wandering line: a slow wave from side to side down the whole page of pictures
-    const wave = (y) => {
-      const period = Math.max(520, W * 1.15);
-      return W / 2 + W * 0.3 * Math.sin((y / period) * Math.PI * 2);
-    };
+    const lines = PHRASES.map((text, i) => {
+      const path = document.createElementNS(NS, 'path');
+      path.id = 'aliceP' + i;
+      path.setAttribute('fill', 'none');
+      defs.appendChild(path);
+      const grad = document.createElementNS(NS, 'linearGradient');
+      grad.id = 'aliceG' + i;
+      grad.setAttribute('gradientUnits', 'userSpaceOnUse');
+      grad.innerHTML = '<stop offset="0" stop-color="#fff"/><stop offset="0" stop-color="#fff"/><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>';
+      defs.appendChild(grad);
+      const mask = document.createElementNS(NS, 'mask');
+      mask.id = 'aliceM' + i;
+      mask.setAttribute('maskUnits', 'userSpaceOnUse');
+      const mrect = document.createElementNS(NS, 'rect');
+      mrect.setAttribute('fill', 'url(#aliceG' + i + ')');
+      mask.appendChild(mrect);
+      defs.appendChild(mask);
+      const t = document.createElementNS(NS, 'text');
+      t.setAttribute('class', 'alice-line');
+      t.setAttribute('mask', 'url(#aliceM' + i + ')');
+      const tp = document.createElementNS(NS, 'textPath');
+      tp.setAttribute('href', '#aliceP' + i);
+      tp.textContent = text;
+      t.appendChild(tp);
+      svg.appendChild(t);
+      return { text, path, grad, mrect, t, stops: grad.querySelectorAll('stop') };
+    });
+
+    let H = 0, W = 0;
     const layout = () => {
       H = puzzle.offsetHeight;
       W = puzzle.offsetWidth;
-      const top = 70, bottom = H - 90;
-      pos = words.map((w, i) => {
-        const y = top + (bottom - top) * (i / Math.max(1, words.length - 1));
-        const x = wave(y);
-        const slope = (wave(y + 4) - wave(y - 4)) / 8;
-        return { x, y, tilt: Math.max(-14, Math.min(14, slope * 18)) };
-      });
-      wordEls.forEach((el, i) => {
-        const p = pos[i];
-        el.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px) translate(-50%,-50%) rotate(' + p.tilt.toFixed(1) + 'deg)';
+      if (!H || !W) return;
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      const top = 90, bottom = H - 110;
+      lines.forEach((ln, i) => {
+        ln.t.style.display = 'none';
+        // measure the phrase, then give it a gentle curve a little longer than itself
+        const probe = document.createElementNS(NS, 'text');
+        probe.setAttribute('class', 'alice-line');
+        probe.textContent = ln.text;
+        svg.appendChild(probe);
+        const tw = probe.getComputedTextLength();
+        svg.removeChild(probe);
+        const len = Math.min(W * 0.94, tw * 1.12 + 16);
+        const y = top + (bottom - top) * (i / (lines.length - 1));
+        // lines drift left and right as they descend, like a meandering stream
+        const cx = W * (i % 2 ? 0.58 : 0.42);
+        const x0 = Math.max(W * 0.04, Math.min(W * 0.96 - len, cx - len / 2));
+        const x1 = x0 + len;
+        const a = (i % 2 ? -1 : 1) * Math.min(16, len * 0.06);
+        ln.path.setAttribute('d', 'M' + x0 + ',' + y + ' C' + (x0 + len / 3) + ',' + (y - a) + ' ' + (x0 + 2 * len / 3) + ',' + (y + a) + ' ' + x1 + ',' + y);
+        ln.grad.setAttribute('x1', x0); ln.grad.setAttribute('x2', x1);
+        ln.grad.setAttribute('y1', 0); ln.grad.setAttribute('y2', 0);
+        ln.mrect.setAttribute('x', x0 - 40); ln.mrect.setAttribute('y', y - 60);
+        ln.mrect.setAttribute('width', len + 80); ln.mrect.setAttribute('height', 120);
+        ln.y = y; ln.x0 = x0; ln.x1 = x1;
+        ln.t.style.display = '';
       });
       update();
     };
 
-    let last = null, tick = false;
+    let tick = false;
     function update() {
       tick = false;
       if (!H) return;
       const r = puzzle.getBoundingClientRect();
-      // The rabbit runs just ahead of the middle of the screen
-      let y = window.innerHeight * 0.46 - r.top;
-      y = Math.max(20, Math.min(H - 40, y));
-      const x = wave(y);
-      rabbit.style.transform = 'translate(' + x + 'px,' + y + 'px)';
-      last = y;
-      // Words appear once he has passed them, then fade as he runs on
-      const fade = Math.max(360, window.innerHeight * 0.7);
-      wordEls.forEach((el, i) => {
-        const behind = y - pos[i].y;
-        let o = 0;
-        if (behind > 10) o = Math.max(0, Math.min(1, 1.25 - behind / fade));
-        el.style.opacity = o.toFixed(2);
+      const anchor = window.innerHeight * 0.5 - r.top;   // the middle of the screen, in page-of-pictures terms
+      const gap = lines.length > 1 ? lines[1].y - lines[0].y : 200;
+      const span = gap * 0.85;                           // scroll needed to write one line
+      const fade = Math.max(gap * 1.6, window.innerHeight * 0.55);
+      const feather = 0.14;
+      let head = null;
+      lines.forEach(ln => {
+        // each line writes itself as it rises past the middle of the screen
+        const f = Math.max(0, Math.min(1, (anchor - (ln.y - span * 0.75)) / span));
+        const e = f * f * (3 - 2 * f);
+        const p = e * (1 + feather);
+        ln.stops[1].setAttribute('offset', Math.max(0, p - feather).toFixed(3));
+        ln.stops[2].setAttribute('offset', Math.min(1, Math.max(0, p)).toFixed(3));
+        const behind = anchor - ln.y;
+        const o = e === 0 ? 0 : Math.max(0, Math.min(1, 1.35 - Math.max(0, behind - span * 0.3) / fade));
+        ln.t.style.opacity = o.toFixed(3);
+        if (e > 0 && e < 1 && head === null) head = { ln, e };
       });
+      // the shadow rides the tip of whichever line is being written
+      if (head) {
+        const L = head.ln.path.getTotalLength();
+        const pt = head.ln.path.getPointAtLength(Math.min(L, head.e * L));
+        shadow.style.transform = 'translate(' + pt.x + 'px,' + (pt.y - 8) + 'px)';
+        shadow.style.opacity = '1';
+      } else {
+        shadow.style.opacity = '0';
+      }
     }
     const request = () => { if (!tick) { tick = true; requestAnimationFrame(update); } };
     window.addEventListener('scroll', request, { passive: true });
     document.addEventListener('scroll', request, { passive: true, capture: true });
     window.addEventListener('resize', layout);
     window.addEventListener('load', layout);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
     layout();
   })();
 

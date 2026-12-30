@@ -1994,19 +1994,15 @@
       fill: none;
       stroke-linecap: round;
       stroke-linejoin: round;
-      vector-effect: non-scaling-stroke;
-      stroke-dasharray: 1;
-      stroke-dashoffset: 1;
+      /* --len is the line's measured length, so it paints itself from start to finish */
+      stroke-dasharray: var(--len, 400);
+      stroke-dashoffset: var(--len, 400);
     }
     /* a faint dark edge keeps white paint visible over white marble */
-    .chalk-shade { stroke: rgba(20, 20, 20, 0.22); stroke-width: 10px; }
-    .chalk-line { stroke: #ffffff; stroke-width: 7px; opacity: 0.86; }
+    .chalk-shade { stroke: rgba(20, 20, 20, 0.22); stroke-width: 2.7; }
+    .chalk-line { stroke: #ffffff; stroke-width: 1.9; opacity: 0.86; }
     /* a thinner, brighter stroke inside the first, like the loaded middle of a brush */
-    .brush-bristle { stroke: #ffffff; stroke-width: 2.6px; opacity: 0.95; }
-    .chalk-on .chalk-line, .chalk-on .chalk-shade, .chalk-on .brush-bristle {
-      transition: stroke-dashoffset 2.6s cubic-bezier(.45,.05,.35,1);
-      stroke-dashoffset: 0;
-    }
+    .brush-bristle { stroke: #ffffff; stroke-width: 0.7; opacity: 0.95; }
     .chalk-caption {
       position: absolute;
       z-index: 4;
@@ -7371,8 +7367,13 @@ function init() {
     if (!pairs.length) return;
     // One pair at a time. A shape is traced on its native picture (in % of the square)
     // and painted first over its partner, then over itself.
-    // Tracings are being redrawn by hand; none for now.
-    const TRACINGS = [    ];
+    // Drawn by hand by the site's owner, then smoothed. The same line is painted over the
+    // Madonna first and then over Duchamp's urinal.
+    const TRACINGS = [
+      { d: 'M74.8,40.9 C74.8,40.4 74.8,38.8 74.6,37.7 C74.5,36.7 74.4,35.5 74,34.6 C73.5,33.6 72.8,32.8 72.1,32.1 C71.3,31.3 70.3,30.8 69.6,30.1 C68.8,29.4 68,28.6 67.3,27.8 C66.7,27 66.1,26.1 65.5,25.2 C65,24.2 64.6,23.3 64.1,22.3 C63.7,21.3 63.3,20.3 62.8,19.4 C62.4,18.4 62,17.4 61.5,16.4 C61.1,15.5 60.7,14.5 60.2,13.5 C59.7,12.6 59.3,11.6 58.8,10.7 C58.2,9.7 57.7,8.8 57.1,7.9 C56.5,7 56,6.1 55.2,5.3 C54.5,4.6 53.6,3.8 52.7,3.5 C51.7,3.2 50.5,3.1 49.5,3.4 C48.6,3.6 47.5,4.3 46.9,5 C46.2,5.8 45.8,6.9 45.4,7.9 C45.1,8.9 45,10 44.7,11 C44.4,12 44.2,13.1 43.8,14.1 C43.4,15 42.8,16 42.3,16.9 C41.7,17.8 41.1,18.6 40.4,19.5 C39.7,20.3 38.9,21 38.2,21.8 C37.5,22.6 36.7,23.3 36,24.1 C35.3,24.9 34.6,25.7 33.9,26.5 C33.2,27.3 32.5,28.2 31.9,29 C31.2,29.8 30.6,30.7 29.9,31.5 C29.2,32.3 28.5,33.1 27.8,33.9 C27.1,34.7 26.3,35.5 25.7,36.3 C25,37.2 24.4,38.1 24,39 C23.5,40 23.2,41 23,42.1 C22.7,43.1 22.5,44.6 22.4,45.2 C22.3,45.8 22.4,45.7 22.4,45.8',
+        // on the Madonna it sits a little left and lower, to outline her
+        native: 'right', box: [0, 0, 100, 100], other: [-3, 9, 97, 109] }
+    ];
     // Words written on pictures, independent of any tracing
     const CAPTIONS = {
       3: [
@@ -7403,12 +7404,16 @@ function init() {
         const p = document.createElementNS(NS, 'path');
         p.setAttribute('d', d);
         p.setAttribute('class', cls);
-        p.setAttribute('pathLength', '1');
         if (cls !== 'chalk-shade') p.setAttribute('filter', 'url(#brushEdge)');
         g.appendChild(p);
       });
       svg.appendChild(g);
       item.appendChild(svg);
+      // measure once it is on the page, then hide the line until it is time to paint
+      g.querySelectorAll('path').forEach(p => {
+        const len = Math.ceil(p.getTotalLength() + 2);
+        p.style.setProperty('--len', len);
+      });
       return svg;
     };
 
@@ -7425,6 +7430,7 @@ function init() {
       });
     });
 
+    const scrolled = [];
     pairs.forEach((pair, i) => {
       const t = TRACINGS[i];
       const L = pair.querySelector('.puzzle-item[data-side="left"]');
@@ -7436,166 +7442,41 @@ function init() {
       const [a0, b0, a1, b1] = t.box, [c0, d0, c1, d1] = t.other;
       const sx = (c1 - c0) / (a1 - a0), sy = (d1 - d0) / (b1 - b0);
       const m = 'matrix(' + sx + ',0,0,' + sy + ',' + (c0 - a0 * sx) + ',' + (d0 - b0 * sy) + ')';
-      layer(otherEl, t.d, m);
-      layer(nativeEl, t.d, null);
-      // when the pair comes into view: paint the partner first, then the original
-      let done = false;
-      const io = new IntersectionObserver(entries => {
-        if (done || !entries.some(e => e.isIntersecting)) return;
-        done = true;
-        io.disconnect();
-        otherEl.classList.add('chalk-on');
-        setTimeout(() => nativeEl.classList.add('chalk-on'), 2200);
-      }, { threshold: 0.55 });
-      io.observe(pair);
-    });
-  })();
-
-  // Home: the sentence writes itself down the page as you scroll
-  (() => {
-    const puzzle = document.getElementById('landing-puzzle');
-    if (!puzzle) return;
-    // One word for each white space beside a picture: the opening line of T. S. Eliot's
-    // Little Gidding (1942), then his name in the space above the last picture.
-    // Only the one line is quoted.
-    const PHRASES = ['We', 'shall', 'not', 'cease', 'from', 'exploration', '— T. S. Eliot', null];
-    const NS = 'http://www.w3.org/2000/svg';
-    const layer = document.createElement('div');
-    layer.id = 'aliceTrail';
-    layer.setAttribute('aria-hidden', 'true');
-    const svg = document.createElementNS(NS, 'svg');
-    const defs = document.createElementNS(NS, 'defs');
-    svg.appendChild(defs);
-    layer.appendChild(svg);
-    const shadow = document.createElement('div');
-    shadow.className = 'alice-shadow';
-    layer.appendChild(shadow);
-    puzzle.appendChild(layer);
-
-    const lines = PHRASES.map((text, i) => ({ text, i })).filter(p => p.text).map(({ text, i }) => {
-      const path = document.createElementNS(NS, 'path');
-      path.id = 'aliceP' + i;
-      path.setAttribute('fill', 'none');
-      defs.appendChild(path);
-      const grad = document.createElementNS(NS, 'linearGradient');
-      grad.id = 'aliceG' + i;
-      grad.setAttribute('gradientUnits', 'userSpaceOnUse');
-      grad.innerHTML = '<stop offset="0" stop-color="#fff"/><stop offset="0" stop-color="#fff"/><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>';
-      defs.appendChild(grad);
-      const mask = document.createElementNS(NS, 'mask');
-      mask.id = 'aliceM' + i;
-      mask.setAttribute('maskUnits', 'userSpaceOnUse');
-      const mrect = document.createElementNS(NS, 'rect');
-      mrect.setAttribute('fill', 'url(#aliceG' + i + ')');
-      mask.appendChild(mrect);
-      defs.appendChild(mask);
-      const t = document.createElementNS(NS, 'text');
-      t.setAttribute('class', 'alice-line');
-      t.setAttribute('mask', 'url(#aliceM' + i + ')');
-      const tp = document.createElementNS(NS, 'textPath');
-      tp.setAttribute('href', '#aliceP' + i);
-      tp.textContent = text;
-      t.appendChild(tp);
-      svg.appendChild(t);
-      return { text, gap: i, path, grad, mrect, t, stops: grad.querySelectorAll('stop') };
+      const first = [...layer(otherEl, t.d, m).querySelectorAll('path')];
+      const second = [...layer(nativeEl, t.d, null).querySelectorAll('path')];
+      scrolled.push({ pair, first, second });
     });
 
-    let H = 0, W = 0;
-    // The empty spaces: beside each picture there is a white space the size of half
-    // a picture, top right of each pair and bottom left. One phrase sits in each.
-    const gaps = () => {
-      const out = [];
-      puzzle.querySelectorAll('.puzzle-pair').forEach(pair => {
-        const l = pair.querySelector('.puzzle-item[data-side="left"]');
-        const r = pair.querySelector('.puzzle-item[data-side="right"]');
-        if (!l || !r) return;
-        const size = l.offsetWidth;
-        const top = pair.offsetTop;
-        out.push({ x: r.offsetLeft, w: size, y: top + size * 0.25 });
-        out.push({ x: l.offsetLeft, w: size, y: top + size * 1.25 });
-      });
-      return out;
-    };
-    const layout = () => {
-      H = puzzle.offsetHeight;
-      W = puzzle.offsetWidth;
-      if (!H || !W) return;
-      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-      const spots = gaps();
-      const baseSize = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-      lines.forEach((ln, i) => {
-        const g = spots[ln.gap];
-        if (!g) { ln.t.style.display = 'none'; ln.y = 1e9; return; }
-        ln.t.style.display = 'none';
-        ln.t.style.fontSize = '';
-        // measure the phrase, and shrink it if it would not fit its white space
-        const probe = document.createElementNS(NS, 'text');
-        probe.setAttribute('class', 'alice-line');
-        probe.textContent = ln.text;
-        svg.appendChild(probe);
-        const natural = parseFloat(getComputedStyle(probe).fontSize) || baseSize;
-        let tw = probe.getComputedTextLength();
-        svg.removeChild(probe);
-        const room = g.w * 0.86;
-        let size = natural;
-        if (tw * 1.1 > room) { size = Math.max(13, natural * room / (tw * 1.1)); tw = tw * size / natural; }
-        ln.t.style.fontSize = size + 'px';
-        const len = Math.min(g.w * 0.94, tw * 1.12 + 12);
-        const y = g.y;
-        const x0 = g.x + (g.w - len) / 2;
-        const x1 = x0 + len;
-        const a = (i % 2 ? -1 : 1) * Math.min(10, len * 0.05);
-        ln.path.setAttribute('d', 'M' + x0 + ',' + y + ' C' + (x0 + len / 3) + ',' + (y - a) + ' ' + (x0 + 2 * len / 3) + ',' + (y + a) + ' ' + x1 + ',' + y);
-        ln.grad.setAttribute('x1', x0); ln.grad.setAttribute('x2', x1);
-        ln.grad.setAttribute('y1', 0); ln.grad.setAttribute('y2', 0);
-        ln.mrect.setAttribute('x', x0 - 40); ln.mrect.setAttribute('y', y - 60);
-        ln.mrect.setAttribute('width', len + 80); ln.mrect.setAttribute('height', 120);
-        ln.y = y; ln.x0 = x0; ln.x1 = x1;
-        ln.t.style.display = '';
-      });
-      update();
-    };
-
+    // The paint follows the scroll: as the pair rises up the screen the partner's line
+    // fills in, then the original's; scrolling back up rewinds it.
+    const paintTo = (paths, f) => paths.forEach(p => {
+      const len = parseFloat(p.style.getPropertyValue('--len')) || 400;
+      p.style.strokeDashoffset = (len * (1 - f)).toFixed(2);
+    });
     let tick = false;
-    function update() {
+    const update = () => {
       tick = false;
-      if (!H) return;
-      const r = puzzle.getBoundingClientRect();
-      const anchor = window.innerHeight * 0.5 - r.top;   // the middle of the screen, in page-of-pictures terms
-      const gap = lines.length > 1 ? lines[1].y - lines[0].y : 200;
-      const span = gap * 0.85;                           // scroll needed to write one line
-      const fade = Math.max(gap * 1.6, window.innerHeight * 0.55);
-      const feather = 0.14;
-      let head = null;
-      lines.forEach(ln => {
-        // each line writes itself as it rises past the middle of the screen
-        const f = Math.max(0, Math.min(1, (anchor - (ln.y - span * 0.75)) / span));
-        const e = f * f * (3 - 2 * f);
-        const p = e * (1 + feather);
-        ln.stops[1].setAttribute('offset', Math.max(0, p - feather).toFixed(3));
-        ln.stops[2].setAttribute('offset', Math.min(1, Math.max(0, p)).toFixed(3));
-        const behind = anchor - ln.y;
-        const o = e === 0 ? 0 : Math.max(0, Math.min(1, 1.35 - Math.max(0, behind - span * 0.3) / fade));
-        ln.t.style.opacity = o.toFixed(3);
-        if (e > 0 && e < 1 && head === null) head = { ln, e };
+      const vh = window.innerHeight;
+      scrolled.forEach(({ pair, first, second }) => {
+        const r = pair.getBoundingClientRect();
+        // 0 when the top of the pair is near the bottom of the screen, 1 when it nears the top
+        let t = (vh * 0.9 - r.top) / (vh * 0.75);
+        t = Math.max(0, Math.min(1, t));
+        paintTo(first, Math.min(1, t * 2));
+        paintTo(second, Math.max(0, t * 2 - 1));
       });
-      // the shadow rides the tip of whichever line is being written
-      if (head) {
-        const L = head.ln.path.getTotalLength();
-        const pt = head.ln.path.getPointAtLength(Math.min(L, head.e * L));
-        shadow.style.transform = 'translate(' + pt.x + 'px,' + (pt.y - 8) + 'px)';
-        shadow.style.opacity = '1';
-      } else {
-        shadow.style.opacity = '0';
-      }
-    }
+      // captions fade in once their pair is well on screen
+      pairs.forEach((pair, i) => {
+        if (!CAPTIONS[i]) return;
+        const on = pair.getBoundingClientRect().top < vh * 0.7;
+        pair.querySelectorAll('.puzzle-item').forEach(el => el.classList.toggle('chalk-on', on));
+      });
+    };
     const request = () => { if (!tick) { tick = true; requestAnimationFrame(update); } };
     window.addEventListener('scroll', request, { passive: true });
     document.addEventListener('scroll', request, { passive: true, capture: true });
-    window.addEventListener('resize', layout);
-    window.addEventListener('load', layout);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
-    layout();
+    window.addEventListener('resize', request);
+    update();
   })();
 
   // Back-to-top arrow

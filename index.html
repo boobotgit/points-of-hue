@@ -5008,7 +5008,8 @@ function tlLanes() {
     const l = EVENT_LANES.find(x => x.key === k);
     if (l) lanes.push({ key: k, label: l.label, color: EVENT_COLORS[k] || '#9e9890' });
   });
-  return lanes;
+  // Strands run in alphabetical order, top to bottom
+  return lanes.sort((x, y) => x.label.localeCompare(y.label));
 }
 
 function tlItems() {

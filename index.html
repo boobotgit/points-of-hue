@@ -221,6 +221,8 @@
       gap: 0;
       max-width: 780px;
     }
+    .cultural-card.has-img { flex-wrap: wrap; }
+    .cultural-img { flex: 0 0 100%; width: 100%; height: auto; max-height: min(60vh, 440px); object-fit: contain; display: block; background: var(--bg-input); margin: 4px 0 10px; border-radius: 4px; }
     .cultural-card {
       display: flex;
       gap: 18px;
@@ -5628,7 +5630,11 @@ function whyConnections(d, sel) {
     const ar = d.artists.get(sel.key);
     if (!ar) return out;
     out.movements = [...ar.movements].map(k => d.movements.get(k)).sort((a, b) => (a.start || 0) - (b.start || 0));
-    out.knew = (d.knew.get(ar.key) || []).map(k => ({ node: d.artists.get(k.key), note: k.note }));
+    out.knew = (d.knew.get(ar.key) || []).map(k => {
+      const node = d.artists.get(k.key);
+      const common = [...node.movements].filter(m => ar.movements.has(m)).map(m => d.movements.get(m).name);
+      return { node, note: k.note, also: common };
+    });
     const knewSet = new Set(out.knew.map(k => k.node.key));
     d.artists.forEach(o => {
       if (o.key === ar.key || knewSet.has(o.key)) return;
@@ -5719,7 +5725,7 @@ function whyRenderFocus(d) {
   // The ring around the centre: the closest ties first
   let ring = [];
   if (sel.type === 'artist') {
-    c.knew.forEach(k => ring.push({ n: k.node, rel: 'knew' }));
+    c.knew.forEach(k => ring.push({ n: k.node, rel: 'knew', both: k.also.length > 0 }));
     c.movements.forEach(m => ring.push({ n: m, rel: 'movement' }));
     c.shared.forEach(s => ring.push({ n: s.node, rel: 'shared' }));
     c.time.forEach(t => ring.push({ n: t.node, rel: 'time' }));
@@ -5740,7 +5746,7 @@ function whyRenderFocus(d) {
     '</div>';
 
   const legend = sel.type === 'artist'
-    ? '<div class="why-legend"><span><i style="background:' + WHY_COLORS.knew + '"></i>knew</span><span><i style="background:' + WHY_COLORS.movement + '"></i>movement</span><span><i style="background:' + WHY_COLORS.shared + '"></i>same movement</span><span><i style="background:' + WHY_COLORS.time + '"></i>working at the same time</span></div>'
+    ? '<div class="why-legend"><span><i style="background:' + WHY_COLORS.knew + '"></i>knew</span><span><i style="background:linear-gradient(90deg,' + WHY_COLORS.knew + ' 50%,' + WHY_COLORS.shared + ' 50%)"></i>knew and same movement</span><span><i style="background:' + WHY_COLORS.movement + '"></i>movement</span><span><i style="background:' + WHY_COLORS.shared + '"></i>same movement</span><span><i style="background:' + WHY_COLORS.time + '"></i>working at the same time</span></div>'
     : '<div class="why-legend"><span><i style="background:' + WHY_COLORS.shared + '"></i>artists in it</span><span><i style="background:' + WHY_COLORS.movement + '"></i>movements at the same time</span></div>';
 
   const section = (title, items) => items.length
@@ -5751,7 +5757,8 @@ function whyRenderFocus(d) {
     '</button>';
   let lists = '';
   if (sel.type === 'artist') {
-    lists += section('Knew', c.knew.map(k => row('artist', k.node.key, k.node.name, k.note)));
+    lists += section('Knew', c.knew.map(k => row('artist', k.node.key, k.node.name,
+      k.note + (k.also.length ? ' · also in ' + k.also.join(', ') : ''))));
     lists += section('Part of', c.movements.map(m => row('movement', m.key, m.name, whySpanText(m))));
     lists += section('Shared a movement with', c.shared.map(s => row('artist', s.node.key, s.node.name, s.via.join(', '))));
     lists += section('Working at the same time as', c.time.map(t => row('artist', t.node.key, t.node.name,
@@ -5774,14 +5781,24 @@ function whyRenderFocus(d) {
   const R = phone ? W * 0.27 : Math.min(W, H) * 0.31;
   const svg = d3.select(svgEl).attr('viewBox', '0 0 ' + W + ' ' + H).attr('width', W).attr('height', H);
   const defs = svg.append('defs');
+  const offsetOf = r => {
+    const dx = r.x - cx, dy = r.y - cy, len = Math.hypot(dx, dy) || 1;
+    return { x: -dy / len * 2.2, y: dx / len * 2.2 };
+  };
   const n = ring.length;
   ring.forEach((r, i) => {
     const ang = -Math.PI / 2 + (i / Math.max(1, n)) * Math.PI * 2;
     r.x = cx + R * Math.cos(ang);
     r.y = cy + R * Math.sin(ang);
   });
+  // knew and shared a movement: a purple line runs beside the orange one
+  svg.append('g').selectAll('line').data(ring.filter(r => r.both)).join('line')
+    .attr('x1', r => cx + offsetOf(r).x).attr('y1', r => cy + offsetOf(r).y)
+    .attr('x2', r => r.x + offsetOf(r).x).attr('y2', r => r.y + offsetOf(r).y)
+    .attr('stroke', WHY_COLORS.shared).attr('stroke-width', 2.4).attr('stroke-opacity', 0.8);
   svg.append('g').selectAll('line').data(ring).join('line')
-    .attr('x1', cx).attr('y1', cy).attr('x2', r => r.x).attr('y2', r => r.y)
+    .attr('x1', r => cx - (r.both ? offsetOf(r).x : 0)).attr('y1', r => cy - (r.both ? offsetOf(r).y : 0))
+    .attr('x2', r => r.x - (r.both ? offsetOf(r).x : 0)).attr('y2', r => r.y - (r.both ? offsetOf(r).y : 0))
     .attr('stroke', r => WHY_COLORS[r.rel]).attr('stroke-width', r => r.rel === 'knew' ? 2.4 : 1.4)
     .attr('stroke-opacity', r => r.rel === 'time' ? 0.45 : 0.75)
     .attr('stroke-dasharray', r => r.rel === 'time' ? '3 4' : null);
@@ -5804,8 +5821,15 @@ function whyRenderFocus(d) {
       g.append('circle').attr('r', r.n.type === 'movement' ? nodeR * 0.62 : nodeR)
         .attr('fill', r.n.type === 'movement' ? WHY_COLORS.movement : '#ececec');
     }
-    g.append('circle').attr('r', r.n.type === 'movement' ? nodeR * 0.62 + 2 : nodeR + 2)
-      .attr('fill', 'none').attr('stroke', WHY_COLORS[r.rel]).attr('stroke-width', 2);
+    const ringR = r.n.type === 'movement' ? nodeR * 0.62 + 2 : nodeR + 2;
+    if (r.both) {
+      g.append('path').attr('d', 'M0,' + (-ringR) + ' A' + ringR + ',' + ringR + ' 0 0,1 0,' + ringR)
+        .attr('fill', 'none').attr('stroke', WHY_COLORS.knew).attr('stroke-width', 3);
+      g.append('path').attr('d', 'M0,' + ringR + ' A' + ringR + ',' + ringR + ' 0 0,1 0,' + (-ringR))
+        .attr('fill', 'none').attr('stroke', WHY_COLORS.shared).attr('stroke-width', 3);
+    } else {
+      g.append('circle').attr('r', ringR).attr('fill', 'none').attr('stroke', WHY_COLORS[r.rel]).attr('stroke-width', 2);
+    }
     const rad = r.n.type === 'movement' ? nodeR * 0.62 : nodeR;
     // on a phone, surnames; on a wide screen, the full name
     let label = phone && r.n.type === 'artist' ? r.n.name.split(' ').slice(-1)[0] : r.n.name;
@@ -5824,6 +5848,23 @@ function whyRenderFocus(d) {
       const step = i % 2 ? 13 : 0;
       t.attr('text-anchor', 'middle').attr('y', uy < 0 ? -rad - 8 - step : rad + 15 + step);
     }
+  });
+
+  // Any names that still touch: nudge the later one further out from the circle
+  const placed = [];
+  gNodes.select('.why-node-label').each(function () {
+    const t = d3.select(this);
+    const r = t.datum();
+    const dx = r.x - cx, dy = r.y - cy;
+    const outY = dy < 0 ? -1 : 1;
+    for (let k = 0; k < 4; k++) {
+      const b = this.getBoundingClientRect();
+      const hit = placed.some(p => b.left < p.right + 3 && p.left < b.right + 3 && b.top < p.bottom && p.top < b.bottom);
+      if (!hit) break;
+      t.attr('y', (+t.attr('y') || 0) + outY * 13);
+      if (Math.abs(dx) > Math.abs(dy)) t.attr('x', (+t.attr('x') || 0) + (dx < 0 ? -6 : 6));
+    }
+    placed.push(this.getBoundingClientRect());
   });
 
   // The centre
@@ -6578,16 +6619,16 @@ function getCulturalItems(kind) { return getCultural()[kind] || []; }
 // Anything added in the browser sits alongside these untouched.
 const SEED_CULTURAL = {
   architecture: [
-    { title: "Palace of Versailles", creator: "Louis Le Vau & Jules Hardouin-Mansart, for Louis XIV", year: 1682, aside: "Versailles, France", wiki: "Palace of Versailles" },
-    { title: "Ghost Ranch", creator: "Georgia O’Keeffe’s home and studio", year: 1940, aside: "Abiquiú, New Mexico", wiki: "Ghost Ranch" },
-    { title: "Art Omi", creator: "Francis Greenburger", year: 1992, aside: "Ghent, New York · sculpture and architecture park", wiki: "Art Omi" },
-    { title: "Teotihuacán", creator: "Teotihuacan civilisation", year: -100, aside: "near Mexico City · c. 100 BCE–550 CE", wiki: "Teotihuacan" },
-    { title: "Chichén Itzá", creator: "Maya", year: 600, aside: "Yucatán, Mexico · El Castillo c. 1000", wiki: "Chichen Itza" },
-    { title: "Forbidden City", creator: "Yongle Emperor, Ming dynasty", year: 1420, aside: "Beijing", wiki: "Forbidden City" },
-    { title: "Temple of Heaven", creator: "Yongle Emperor, Ming dynasty", year: 1420, aside: "Beijing", wiki: "Temple of Heaven" },
-    { title: "Summer Palace", creator: "Qianlong Emperor; rebuilt by Empress Dowager Cixi", year: 1750, aside: "Beijing · rebuilt 1888", wiki: "Summer Palace" },
-    { title: "Big Ben (Elizabeth Tower)", creator: "Augustus Pugin & Charles Barry", year: 1859, aside: "London", wiki: "Big Ben" },
-    { title: "Eiffel Tower", creator: "Gustave Eiffel", year: 1889, aside: "Paris", wiki: "Eiffel Tower" }
+    { title: "Palace of Versailles", creator: "Louis Le Vau & Jules Hardouin-Mansart, for Louis XIV", year: 1682, aside: "Versailles, France", wiki: "Palace of Versailles", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Versailles_Palace_%28FRA%29_%E2%80%93_Equestrian_Olympic_Venue.jpg/500px-Versailles_Palace_%28FRA%29_%E2%80%93_Equestrian_Olympic_Venue.jpg" },
+    { title: "Ghost Ranch", creator: "Georgia O’Keeffe’s home and studio", year: 1940, aside: "Abiquiú, New Mexico", wiki: "Ghost Ranch", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Ghost_Ranch_redrock_cliffs.jpg/500px-Ghost_Ranch_redrock_cliffs.jpg" },
+    { title: "Art Omi", creator: "Francis Greenburger", year: 1992, aside: "Ghent, New York · sculpture and architecture park", wiki: "Art Omi", img: "images/structure-art-omi.jpg" },
+    { title: "Teotihuacán", creator: "Teotihuacan civilisation", year: -100, aside: "near Mexico City · c. 100 BCE–550 CE", wiki: "Teotihuacan", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/ZA77_Teotihuac%C3%A1n_edo_de_mex_Herberto_de_la_rosa.jpg/500px-ZA77_Teotihuac%C3%A1n_edo_de_mex_Herberto_de_la_rosa.jpg" },
+    { title: "Chichén Itzá", creator: "Maya", year: 600, aside: "Yucatán, Mexico · El Castillo c. 1000", wiki: "Chichen Itza", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Chichen_Itza_3.jpg/500px-Chichen_Itza_3.jpg" },
+    { title: "Forbidden City", creator: "Yongle Emperor, Ming dynasty", year: 1420, aside: "Beijing", wiki: "Forbidden City", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/The_Forbidden_City_-_View_from_Coal_Hill.jpg/500px-The_Forbidden_City_-_View_from_Coal_Hill.jpg" },
+    { title: "Temple of Heaven", creator: "Yongle Emperor, Ming dynasty", year: 1420, aside: "Beijing", wiki: "Temple of Heaven", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Temple_of_Heaven_20160323_01.jpg/500px-Temple_of_Heaven_20160323_01.jpg" },
+    { title: "Summer Palace", creator: "Qianlong Emperor; rebuilt by Empress Dowager Cixi", year: 1750, aside: "Beijing · rebuilt 1888", wiki: "Summer Palace", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Longevity_Hill_of_the_Summer_Palace.jpg/500px-Longevity_Hill_of_the_Summer_Palace.jpg" },
+    { title: "Big Ben (Elizabeth Tower)", creator: "Augustus Pugin & Charles Barry", year: 1859, aside: "London", wiki: "Big Ben", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster%2C_London.jpg/500px-Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster%2C_London.jpg" },
+    { title: "Eiffel Tower", creator: "Gustave Eiffel", year: 1889, aside: "Paris", wiki: "Eiffel Tower", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg/500px-Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg" }
   ],
   ballet: [
     { title: 'Firebird', creator: 'George Balanchine & Jerome Robbins', year: 1949, aside: 'New York City Ballet',
@@ -6640,7 +6681,12 @@ function ensureCulturalSeeds() {
     const list = store[kind] || [];
     const have = new Set(list.map(i => (i.title || "").toLowerCase()));
     SEED_CULTURAL[kind].forEach(seed => {
-      if (have.has(seed.title.toLowerCase())) return;
+      if (have.has(seed.title.toLowerCase())) {
+        const ex = list.find(i => (i.title || '').toLowerCase() === seed.title.toLowerCase());
+        if (ex && seed.img && ex.img !== seed.img) ex.img = seed.img;
+        if (ex && seed.wiki && !ex.wiki) ex.wiki = seed.wiki;
+        return;
+      }
       list.push({
         id: generateId(),
         title: seed.title,
@@ -6648,6 +6694,7 @@ function ensureCulturalSeeds() {
         year: seed.year,
         aside: seed.aside,
         wiki: seed.wiki || '',
+        img: seed.img || '',
         pointOfHue: seed.pointOfHue || '',
         createdAt: new Date().toISOString()
       });
@@ -6657,7 +6704,7 @@ function ensureCulturalSeeds() {
   saveCultural(store);
   localStorage.setItem(CULTURAL_SEED_KEY, SEED_CULTURAL_VERSION);
 }
-const SEED_CULTURAL_VERSION = '16';
+const SEED_CULTURAL_VERSION = '17';
 
 // These lists start empty on purpose — they are yours to fill.
 // This clears the old auto-seeded entries once, then never touches your own.
@@ -6703,7 +6750,8 @@ function renderCultural(kind) {
   }
 
   grid.innerHTML = items.map(it =>
-    '<div class="cultural-card" data-cid="' + esc(it.id) + '">' +
+    '<div class="cultural-card' + (it.img ? ' has-img' : '') + '" data-cid="' + esc(it.id) + '">' +
+      (it.img ? '<img class="cultural-img" src="' + safeUrl(it.img) + '" alt="" loading="lazy">' : '') +
       '<div class="cultural-year">' + (it.year != null ? esc(formatYear(it.year)) : '') + '</div>' +
       '<div class="cultural-main">' +
         '<div class="cultural-title">' + esc(it.title) + '</div>' +

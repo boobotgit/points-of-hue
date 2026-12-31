@@ -731,7 +731,21 @@
     .where-none { padding: 30px 4px; color: var(--text-muted); font-style: italic; }
     @media (max-width: 700px) { .where-filter { padding: 0 16px; } }
     /* no adding from the site, and the artworks page is always scattered */
-    .btn-add, #galleryMode { display: none !important; }
+    .btn-add, #galleryMode, .museum-card-actions, .cultural-card .btn-edit, .cultural-card .btn-delete { display: none !important; }
+    /* scattered card pages share the artworks page's look */
+    #artistsGrid.scatter-cards, #museumsGrid.scatter-cards, #patronsGrid.scatter-cards, .cultural-scroll .cultural-grid.scatter-cards {
+      display: block !important; position: relative; overflow-x: hidden;
+      padding: 12px 0 calc(env(safe-area-inset-bottom, 0px) + 80vh) !important;
+      max-width: none !important; gap: 0 !important;
+    }
+    #cardSheet { position: fixed; inset: 0; z-index: 900; background: rgba(250,248,244,0.0); display: flex; align-items: flex-end; justify-content: center; pointer-events: none; transition: background 0.35s ease; }
+    #cardSheet.open { background: rgba(40,38,34,0.32); pointer-events: auto; }
+    .card-sheet-panel { position: relative; width: min(560px, 100%); max-height: 88vh; overflow-y: auto; background: var(--bg-base, #faf8f4); border-radius: 18px 18px 0 0; box-shadow: 0 -10px 40px rgba(0,0,0,0.18); padding: 44px 18px calc(env(safe-area-inset-bottom, 0px) + 24px); transform: translateY(100%); transition: transform 0.45s cubic-bezier(.2,.7,.2,1); -webkit-overflow-scrolling: touch; }
+    #cardSheet.open .card-sheet-panel { transform: none; }
+    @media (min-width: 700px) { #cardSheet { align-items: center; } .card-sheet-panel { border-radius: 18px; max-height: 84vh; } }
+    .card-sheet-close { position: absolute; top: 8px; right: 10px; width: 36px; height: 36px; border: none; background: none; font-size: 28px; line-height: 1; color: #555; cursor: pointer; }
+    .card-sheet-body > * { margin: 0 !important; width: auto !important; box-shadow: none !important; }
+    body.sheet-open { overflow: hidden; }
     .tl-filter { padding: 0 28px; margin: 0 0 14px; position: relative; z-index: 60; }
     @media (max-width: 700px) { .tl-filter { padding: 0 16px; } .why-seg button { padding: 8px 11px; } }
     .why-filter { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 4px 0 18px; }
@@ -6344,10 +6358,10 @@ function updateScatter() {
   scatterTick = true;
   requestAnimationFrame(() => {
     scatterTick = false;
-    const sc = document.getElementById('galleryScroll');
-    const grid = document.getElementById('galleryGrid');
-    if (!sc || !grid || !grid.classList.contains('scatter')) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll('.scatter').forEach(grid => {
+    if (!grid.offsetParent) return;
+    const sc = grid.parentElement;
     // Measure against what is actually on screen: on a phone the whole page
     // scrolls, on a desktop only the gallery box does.
     const box = sc.getBoundingClientRect();
@@ -6373,7 +6387,99 @@ function updateScatter() {
       const img = el.querySelector('img');
       if (img) img.style.filter = 'grayscale(' + grey.toFixed(2) + ') brightness(' + (1 + 0.08 * grey).toFixed(3) + ')';
     });
+    });
   });
+}
+
+
+// The same drifting, scattered pictures as the artworks page, for every page of cards.
+// Each card becomes a picture with its name; tapping it opens the full card on a sheet.
+function scatterCards(grid) {
+  if (!grid) return;
+  const cards = [...grid.children].filter(c => c.matches('.museum-card, .cultural-card'));
+  if (!cards.length) return;
+  const phone = (grid.clientWidth || window.innerWidth) < 700;
+  const slots = phone
+    ? [{ x: 4, w: 50 }, { x: 34, w: 46 }, { x: 50, w: 46 }]
+    : [{ x: 6, w: 30 }, { x: 38, w: 28 }, { x: 64, w: 30 }];
+  const holder = document.createElement('div');
+  holder.className = 'sc-cards';
+  holder.hidden = true;
+  const figs = cards.map((card, i) => {
+    const imgEl = card.querySelector('.museum-card-cover img, .cultural-img, img.patron-avatar');
+    const title = (card.querySelector('.museum-card-name, .cultural-title') || {}).textContent || '';
+    const meta = [card.querySelector('.cultural-year'), card.querySelector('.museum-card-city, .cultural-creator')]
+      .map(e => e && e.textContent.trim()).filter(Boolean).join(' \u00b7 ');
+    const id = title + ':' + i;
+    const slot = slots[i % 3];
+    const w = slot.w + (scatterRand(id, 'w') - 0.5) * 6;
+    const x = Math.max(1, Math.min(99 - w, slot.x + (scatterRand(id, 'x') - 0.5) * (phone ? 6 : 8)));
+    const gap = i === 0 ? 8 : Math.round(10 + scatterRand(id, 'g') * 46);
+    const fig = document.createElement('figure');
+    fig.className = 'sc-item' + (i % 3 === 2 ? ' sc-right' : '');
+    fig.style.cssText = '--x:' + x.toFixed(1) + '%;--w:' + w.toFixed(1) + '%;--gap:' + gap + 'px';
+    fig.dataset.depth = (0.6 + scatterRand(id, 'd') * 0.8).toFixed(2);
+    fig.dataset.drift = ((scatterRand(id, 'r') - 0.5) * 2).toFixed(2);
+    fig.innerHTML = (imgEl && imgEl.getAttribute('src')
+        ? '<img alt="" loading="lazy" src="' + safeUrl(imgEl.getAttribute('src')) + '" />'
+        : '<div class="sc-none">' + esc(title.slice(0, 2).toUpperCase()) + '</div>') +
+      '<figcaption class="sc-cap"><div class="sc-title">' + esc(title) + '</div>' +
+      (meta ? '<div class="sc-meta">' + esc(meta) + '</div>' : '') + '</figcaption>';
+    const img = fig.querySelector('img');
+    if (img) {
+      img.addEventListener('error', () => { img.outerHTML = '<div class="sc-none">' + esc(title.slice(0, 2).toUpperCase()) + '</div>'; });
+      img.addEventListener('load', updateScatter);
+    }
+    fig.addEventListener('click', () => openCardSheet(card, holder));
+    holder.appendChild(card);
+    return fig;
+  });
+  grid.replaceChildren(...figs, holder);
+  grid.classList.add('scatter', 'scatter-cards');
+  updateScatter();
+}
+
+function openCardSheet(card, home) {
+  let sheet = document.getElementById('cardSheet');
+  if (!sheet) {
+    sheet = document.createElement('div');
+    sheet.id = 'cardSheet';
+    sheet.innerHTML = '<div class="card-sheet-panel" role="dialog" aria-modal="true"><button type="button" class="card-sheet-close" aria-label="Close">&times;</button><div class="card-sheet-body"></div></div>';
+    document.body.appendChild(sheet);
+    sheet.addEventListener('click', e => {
+      if (e.target === sheet || e.target.closest('.card-sheet-close')) closeCardSheet();
+      // opening an artwork from inside a card closes the sheet first
+      else if (e.target.closest('[data-artwork-id]')) closeCardSheet();
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCardSheet(); });
+  }
+  closeCardSheet();
+  sheet._card = card; sheet._home = home;
+  sheet.querySelector('.card-sheet-body').appendChild(card);
+  sheet.querySelector('.card-sheet-panel').scrollTop = 0;
+  sheet.classList.add('open');
+  document.body.classList.add('sheet-open');
+}
+function closeCardSheet() {
+  const sheet = document.getElementById('cardSheet');
+  if (!sheet || !sheet._card) return;
+  if (sheet._home && sheet._home.isConnected) sheet._home.appendChild(sheet._card);
+  else sheet._card.remove();
+  sheet._card = null;
+  sheet.classList.remove('open');
+  document.body.classList.remove('sheet-open');
+}
+
+// Every page of cards draws itself the usual way, then scatters.
+{
+  const _artists = renderArtists;
+  renderArtists = function () { _artists(); scatterCards(document.getElementById('artistsGrid')); };
+  const _places = renderPlaces;
+  renderPlaces = function (kind) { _places(kind); if (kind === 'museum') scatterCards(document.getElementById('museumsGrid')); };
+  const _patrons = renderPatrons;
+  renderPatrons = function () { _patrons(); scatterCards(document.getElementById('patronsGrid')); };
+  const _cultural = renderCultural;
+  renderCultural = function (kind) { _cultural(kind); document.querySelectorAll('.cultural-grid').forEach(scatterCards); };
 }
 
 /* ================================================================

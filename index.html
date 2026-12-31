@@ -2489,12 +2489,9 @@
         </div>
       </div>
       <div class="why-filter tl-filter">
-        <div class="why-seg" role="group" aria-label="Show">
-          <button type="button" data-tlshow="all" class="on">All</button>
-          <button type="button" data-tlshow="movement">Movements</button>
-          <button type="button" data-tlshow="artist">Artists</button>
-          <button type="button" data-tlshow="art">Artworks</button>
-        </div>
+        <select class="filter-select why-drop" data-tldrop="movement" aria-label="Choose a movement"><option value="">Movements</option></select>
+        <select class="filter-select why-drop" data-tldrop="artist" aria-label="Choose an artist"><option value="">Artists</option></select>
+        <select class="filter-select why-drop" data-tldrop="art" aria-label="Choose an artwork"><option value="">Artworks</option></select>
         <div class="why-search">
           <input id="tlSearch" type="search" placeholder="Search the timeline…" autocomplete="off" aria-label="Search the timeline">
           <div id="tlMatches" class="why-matches" hidden></div>
@@ -5588,10 +5585,19 @@ function tlFilterInit() {
     document.querySelectorAll('[data-tlshow]').forEach(x => x.classList.toggle('on', x.dataset.tlshow === k));
     renderTimeline();
   };
-  document.querySelectorAll('[data-tlshow]').forEach(b => b.addEventListener('click', () => {
-    setShow(b.dataset.tlshow);
-    if (input.value.trim()) draw();
-  }));
+  const items = tlItems();
+  document.querySelectorAll('[data-tldrop]').forEach(sel => {
+    const lane = sel.dataset.tldrop;
+    const mine = items.filter(it => it.lane === lane)
+      .sort((a, b) => lane === 'art' ? (a.year - b.year) || a.label.localeCompare(b.label) : a.label.localeCompare(b.label));
+    sel.innerHTML = sel.options[0].outerHTML + mine.map((it, i) => '<option value="' + i + '">' + esc(it.label) + ' (' + esc(when(it)) + ')</option>').join('');
+    sel.addEventListener('change', () => {
+      const it = mine[+sel.value];
+      if (!it) return;
+      document.querySelectorAll('[data-tldrop]').forEach(o => { if (o !== sel) o.value = ''; });
+      pick(it);
+    });
+  });
 }
 
 function tlFocusOn(year) {

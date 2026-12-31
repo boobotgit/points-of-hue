@@ -737,6 +737,7 @@
     .why-seg button { background: none; border: none; padding: 8px 15px; font: inherit; font-size: 13px; color: #333; cursor: pointer; }
     .why-seg button + button { border-left: 1px solid var(--border); }
     .why-seg button.on { background: #1f1f1f; color: #fff; }
+    .why-drop { font-size: 16px; max-width: 180px; }
     .why-search { position: relative; flex: 1 1 220px; max-width: 360px; }
     .why-search input { width: 100%; box-sizing: border-box; border: 1px solid var(--border); border-radius: 999px; padding: 9px 16px; font: inherit; font-size: 16px; background: #fff; color: #1f1f1f; }
     .why-search input:focus { outline: none; border-color: #1f1f1f; }
@@ -2526,11 +2527,8 @@
       </div>
       <div id="whyScroll">
         <div class="why-filter">
-          <div class="why-seg" role="group" aria-label="Show">
-            <button type="button" data-show="all" class="on">All</button>
-            <button type="button" data-show="artist">Artists</button>
-            <button type="button" data-show="movement">Movements</button>
-          </div>
+          <select class="filter-select why-drop" id="whyArtistDrop" aria-label="Choose an artist"><option value="">Artists</option></select>
+          <select class="filter-select why-drop" id="whyMovementDrop" aria-label="Choose a movement"><option value="">Movements</option></select>
           <div class="why-search">
             <input id="whySearch" type="search" placeholder="Type a name…" autocomplete="off" aria-label="Find an artist or movement">
             <div id="whyMatches" class="why-matches" hidden></div>
@@ -2551,7 +2549,7 @@
       <div class="view-header">
         <div>
           <h1>Artworks</h1>
-          <p id="galleryCount">Your collection</p>
+          <p id="galleryCount">See the artworks I&#39;ve experienced in the order of their creation</p>
         </div>
         <div class="header-controls">
           <span class="gallery-mode" id="galleryMode">
@@ -2563,11 +2561,12 @@
       </div>
       <div id="galleryControls">
         <input id="gallerySearch" type="text" placeholder="Search by title, artist, movement..." />
+        <select class="filter-select" id="filterArtist"><option value="">All artists</option></select>
+        <select class="filter-select" id="filterMuseum"><option value="">All museums</option></select>
         <select class="filter-select" id="filterMovement"><option value="">All movements</option></select>
-        <select class="filter-select" id="filterMedium"><option value="">All mediums</option></select>
         <select class="filter-select" id="sortBy" autocomplete="off">
-          <option value="year-desc" selected>Newest first</option>
-          <option value="year-asc">Oldest first</option>
+          <option value="year-asc" selected>Oldest first</option>
+          <option value="year-desc">Newest first</option>
           <option value="title">Title (A–Z)</option>
           <option value="artist">Artist (A–Z)</option>
           <option value="added">Recently added</option>
@@ -5936,6 +5935,20 @@ function whyApplyFilter() {
 
 function whyRenderPicker(d) {
   whyFilterInit();
+  const aDrop = document.getElementById('whyArtistDrop'), mDrop = document.getElementById('whyMovementDrop');
+  if (aDrop && mDrop) {
+    const arts = [...d.artists.values()].sort((a, b) => a.name.localeCompare(b.name));
+    const movs = [...d.movements.values()].sort((a, b) => a.name.localeCompare(b.name));
+    aDrop.innerHTML = '<option value="">Artists</option>' + arts.map(a => '<option value="' + esc(a.key) + '">' + esc(a.name) + '</option>').join('');
+    mDrop.innerHTML = '<option value="">Movements</option>' + movs.map(m => '<option value="' + esc(m.key) + '">' + esc(m.name) + '</option>').join('');
+    aDrop.value = whySelected && whySelected.type === 'artist' ? whySelected.key : '';
+    mDrop.value = whySelected && whySelected.type === 'movement' ? whySelected.key : '';
+    if (!aDrop.dataset.ready) {
+      aDrop.dataset.ready = mDrop.dataset.ready = '1';
+      aDrop.addEventListener('change', () => { if (aDrop.value) whySelect('artist', aDrop.value, true); });
+      mDrop.addEventListener('change', () => { if (mDrop.value) whySelect('movement', mDrop.value, true); });
+    }
+  }
   const sel = whySelected;
   const movs = [...d.movements.values()].sort((a, b) => (a.start ?? 1e9) - (b.start ?? 1e9) || a.name.localeCompare(b.name));
   document.getElementById('whyMovements').innerHTML = movs.map(m =>
@@ -6151,22 +6164,25 @@ function renderGallery() {
   const artworks = getArtworks();
   const search = document.getElementById('gallerySearch').value.toLowerCase().trim();
   const fMovement = document.getElementById('filterMovement').value;
-  const fMedium = document.getElementById('filterMedium').value;
+  const fArtist = document.getElementById('filterArtist').value;
+  const fMuseum = document.getElementById('filterMuseum').value;
   const fSort = document.getElementById('sortBy').value;
 
   // Populate filter dropdowns
   const movements = [...new Set(artworks.map(a => a.movement).filter(Boolean))].sort();
-  const mediums = [...new Set(artworks.map(a => a.medium).filter(Boolean))].sort();
+  const fill = (id, all, values, cur) => {
+    document.getElementById(id).innerHTML = '<option value="">' + all + '</option>' + values.map(v => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(v)}</option>`).join('');
+  };
+  fill('filterArtist', 'All artists', [...new Set(artworks.map(a => a.artist).filter(Boolean))].sort((a, b) => a.localeCompare(b)), fArtist);
+  fill('filterMuseum', 'All museums', [...new Set(artworks.map(a => a.location).filter(Boolean))].sort((a, b) => a.localeCompare(b)), fMuseum);
   const movSel = document.getElementById('filterMovement');
-  const medSel = document.getElementById('filterMedium');
   const curMov = movSel.value;
-  const curMed = medSel.value;
   movSel.innerHTML = '<option value="">All movements</option>' + movements.map(m => `<option value="${esc(m)}"${m === curMov ? ' selected' : ''}>${esc(m)}</option>`).join('');
-  medSel.innerHTML = '<option value="">All mediums</option>' + mediums.map(m => `<option value="${esc(m)}"${m === curMed ? ' selected' : ''}>${esc(m)}</option>`).join('');
 
   let filtered = artworks.filter(a => {
     if (fMovement && a.movement !== fMovement) return false;
-    if (fMedium && a.medium !== fMedium) return false;
+    if (fArtist && a.artist !== fArtist) return false;
+    if (fMuseum && a.location !== fMuseum) return false;
     if (search) {
       const hay = [a.title, a.artist, a.movement, a.medium, a.location, a.description, ...(a.tags || [])].join(' ').toLowerCase();
       if (!hay.includes(search)) return false;
@@ -6182,7 +6198,7 @@ function renderGallery() {
     case 'added': filtered.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || '')); break;
   }
 
-  document.getElementById('galleryCount').textContent = `${filtered.length} of ${artworks.length} artworks`;
+  document.getElementById('galleryCount').textContent = "See the artworks I've experienced in the order of their creation";
   const grid = document.getElementById('galleryGrid');
 
   markGalleryMode();
@@ -7926,9 +7942,10 @@ function init() {
   document.getElementById('galleryAddBtn').addEventListener('click', () => openAddModal(null));
   document.getElementById('gallerySearch').addEventListener('input', renderGallery);
   document.getElementById('filterMovement').addEventListener('change', renderGallery);
-  document.getElementById('filterMedium').addEventListener('change', renderGallery);
+  document.getElementById('filterArtist').addEventListener('change', renderGallery);
+  document.getElementById('filterMuseum').addEventListener('change', renderGallery);
   // Safari restores a menu's last choice on reload; always open newest first.
-  document.getElementById('sortBy').value = 'year-desc';
+  document.getElementById('sortBy').value = 'year-asc';
   document.getElementById('sortBy').addEventListener('change', renderGallery);
 
   // Timeline: go to a moment, step 25 years, or return to all of history

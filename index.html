@@ -2579,7 +2579,7 @@
       <div class="view-header">
         <div>
           <h1>Artists</h1>
-          <p id="artistsCount">See who has made the art I&#39;ve experienced in the order of their birth year</p>
+          <p id="artistsCount">See who made the art I&#39;ve experienced, in the order of the artists&#39; birth year</p>
         </div>
       </div>
       <div class="why-filter where-filter">
@@ -6689,7 +6689,7 @@ function renderArtists() {
     .map(([name, works]) => ({ name, works }))
     .sort((x, y) => born(x.name) - born(y.name) || x.name.localeCompare(y.name));
 
-  document.getElementById('artistsCount').textContent = "See who has made the art I've experienced in the order of their birth year";
+  document.getElementById('artistsCount').textContent = "See who made the art I've experienced, in the order of the artists' birth year";
   // three menus: one artist, the maker of one artwork, or everyone in one movement
   const fA = document.getElementById('artFilterArtist'), fW = document.getElementById('artFilterWork'), fM = document.getElementById('artFilterMovement');
   if (fA) {

@@ -754,6 +754,11 @@
     .why-seg button + button { border-left: 1px solid var(--border); }
     .why-seg button.on { background: #1f1f1f; color: #fff; }
     .why-drop { font-size: 16px; max-width: 180px; }
+    /* on every page the search sits on its own line, under the filters */
+    .why-filter .why-search, #galleryControls .why-search { flex: 1 1 100%; max-width: 420px; }
+    #galleryControls { flex-wrap: wrap; }
+    #galleryControls .why-search { margin: 0 auto 0 0; align-self: flex-start; }
+    #galleryControls .why-search input { width: 100%; max-width: none; box-sizing: border-box; border: 1px solid var(--border); border-radius: 999px; padding: 9px 16px; font-size: 16px; background: #fff; }
     .why-empty-note { font-size: 13px; color: var(--text-dim); margin: 0 0 10px; }
     #whyPick { display: none !important; }
     .why-empty { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 20px; color: var(--text-muted); margin: 40px 0 10px; }
@@ -2577,7 +2582,6 @@
         </div>
       </div>
       <div id="galleryControls">
-        <input id="gallerySearch" type="text" placeholder="Search by title, artist, movement..." />
         <select class="filter-select" id="filterArtist"><option value="">All artists</option></select>
         <select class="filter-select" id="filterMuseum"><option value="">All museums</option></select>
         <select class="filter-select" id="filterMovement"><option value="">All movements</option></select>
@@ -2588,6 +2592,7 @@
           <option value="artist">Artist (A–Z)</option>
           <option value="added">Recently added</option>
         </select>
+        <div class="why-search"><input id="gallerySearch" type="search" placeholder="Search by title, artist, movement…" autocomplete="off" aria-label="Search artworks" /></div>
       </div>
       <div id="galleryScroll"><div id="galleryGrid"></div></div>
     </section>

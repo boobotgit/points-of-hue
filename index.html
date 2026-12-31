@@ -715,6 +715,8 @@
     .why-centre-arc { font-size: 12px; fill: #1f1f1f; }
     .why-legend { grid-column: 1; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; color: var(--text-muted); margin: 0 0 6px; }
     .why-legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+    .why-legend span { white-space: nowrap; }
+    .why-swatch { vertical-align: middle; margin-right: 6px; }
     .why-more { grid-column: 1; font-size: 12px; color: var(--text-dim); margin: 0; }
     .why-lists { grid-column: 2; grid-row: 2 / span 3; }
     .why-list { margin: 0 0 18px; }
@@ -724,12 +726,27 @@
     .why-row-detail { display: block; font-size: 12px; color: var(--text-muted); margin-top: 2px; line-height: 1.4; }
     .why-row:hover .why-row-name { color: #000; text-decoration: underline; text-underline-offset: 3px; }
     .why-none { color: var(--text-muted); font-style: italic; }
+    .why-filter { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 4px 0 18px; }
+    .why-seg { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; background: #fff; }
+    .why-seg button { background: none; border: none; padding: 8px 15px; font: inherit; font-size: 13px; color: #333; cursor: pointer; }
+    .why-seg button + button { border-left: 1px solid var(--border); }
+    .why-seg button.on { background: #1f1f1f; color: #fff; }
+    .why-search { position: relative; flex: 1 1 220px; max-width: 360px; }
+    .why-search input { width: 100%; box-sizing: border-box; border: 1px solid var(--border); border-radius: 999px; padding: 9px 16px; font: inherit; font-size: 16px; background: #fff; color: #1f1f1f; }
+    .why-search input:focus { outline: none; border-color: #1f1f1f; }
+    .why-matches { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 6px); background: #fff; border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.10); max-height: 300px; overflow-y: auto; }
+    .why-match { display: flex; justify-content: space-between; gap: 10px; width: 100%; background: none; border: none; border-bottom: 1px solid var(--border-light); padding: 10px 14px; text-align: left; font: inherit; cursor: pointer; }
+    .why-match:hover, .why-match.hi { background: #f4f2ee; }
+    .why-match b { font-weight: 400; font-family: 'Playfair Display', Georgia, serif; font-size: 15px; color: #1f1f1f; }
+    .why-match span { font-size: 11.5px; color: var(--text-dim); white-space: nowrap; }
+    .why-match-none { padding: 10px 14px; font-size: 13px; color: var(--text-muted); font-style: italic; }
+    #whyPick.show-artist .why-pick-mov, #whyPick.show-movement .why-pick-art { display: none; }
     #whyPick { margin-top: 34px; border-top: 1px solid var(--border-light); padding-top: 18px; }
     .why-pick-title { font-family: 'Inter', sans-serif; font-size: 10.5px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-dim); margin: 14px 0 10px; }
     .why-chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .why-chip { background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 13px; color: #222; cursor: pointer; }
-    .why-chip:hover { border-color: #8b3a4a; color: #8b3a4a; }
-    .why-chip.on { background: #8b3a4a; border-color: #8b3a4a; color: #fffdf8; }
+    .why-chip:hover { border-color: #b0243f; color: #b0243f; }
+    .why-chip.on { background: #b0243f; border-color: #b0243f; color: #fffdf8; }
     .why-people { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 14px 10px; }
     .why-person { background: none; border: none; padding: 4px; cursor: pointer; text-align: center; font: inherit; border-radius: 10px; }
     .why-person img, .why-initials { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto 6px; background: #ececec; }
@@ -2486,16 +2503,27 @@
       <div class="view-header">
         <div>
           <h1>Why</h1>
-          <p id="whySubtitle" class="why-quote">“Be as careful of the books you read, as of the company you keep, for your habits and character will be as much influenced by the former as the latter.” <span>— Edwin Paxton Hood</span></p>
+          <p id="whySubtitle">See who was connected with who - see who was part of what movement.</p>
         </div>
       </div>
       <div id="whyScroll">
+        <div class="why-filter">
+          <div class="why-seg" role="group" aria-label="Show">
+            <button type="button" data-show="all" class="on">All</button>
+            <button type="button" data-show="artist">Artists</button>
+            <button type="button" data-show="movement">Movements</button>
+          </div>
+          <div class="why-search">
+            <input id="whySearch" type="search" placeholder="Type a name…" autocomplete="off" aria-label="Find an artist or movement">
+            <div id="whyMatches" class="why-matches" hidden></div>
+          </div>
+        </div>
         <div id="whyFocus"></div>
         <div id="whyPick">
-          <h2 class="why-pick-title">Movements</h2>
-          <div id="whyMovements" class="why-chips"></div>
-          <h2 class="why-pick-title">Artists</h2>
-          <div id="whyArtists" class="why-people"></div>
+          <div class="why-pick-mov"><h2 class="why-pick-title">Movements</h2>
+          <div id="whyMovements" class="why-chips"></div></div>
+          <div class="why-pick-art"><h2 class="why-pick-title">Artists</h2>
+          <div id="whyArtists" class="why-people"></div></div>
         </div>
       </div>
     </section>
@@ -5608,7 +5636,12 @@ const ARTIST_LINKS = [
 ];
 
 const WHY_ERAS = new Set(['other', 'ancient', 'medieval']);
-const WHY_COLORS = { movement: '#8b3a4a', knew: '#b25f3c', shared: '#74568a', time: '#9a9a9a' };
+const WHY_COLORS = { movement: '#b0243f', knew: '#d9771e', shared: '#3a63c4', time: '#8a8a8a' };
+// each tie has its own shape, so they stay apart on a small screen
+const WHY_DASH = { knew: null, movement: '10 5', shared: '0.1 5', time: '2 4' };
+const WHY_WIDTH = { knew: 3, movement: 2.6, shared: 3.2, time: 1.4 };
+const whySwatch = rel => '<svg class="why-swatch" width="30" height="8" viewBox="0 0 30 8"><line x1="2" y1="4" x2="28" y2="4" stroke="' + WHY_COLORS[rel] + '" stroke-width="' + WHY_WIDTH[rel] + '" stroke-linecap="round"' + (WHY_DASH[rel] ? ' stroke-dasharray="' + WHY_DASH[rel] + '"' : '') + '/></svg>';
+const whySwatchBoth = () => '<svg class="why-swatch" width="30" height="10" viewBox="0 0 30 10"><line x1="2" y1="3" x2="28" y2="3" stroke="' + WHY_COLORS.knew + '" stroke-width="2.6" stroke-linecap="round"/><line x1="2" y1="7.5" x2="28" y2="7.5" stroke="' + WHY_COLORS.shared + '" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="0.1 4.5"/></svg>';
 let whySelected = null;   // { type: 'artist' | 'movement', key }
 
 function whyParseLife(text) {
@@ -5756,7 +5789,70 @@ function whySelect(type, key, scroll) {
   }
 }
 
+let whyShow = 'all';
+function whyFilterInit() {
+  const input = document.getElementById('whySearch');
+  if (!input || input.dataset.ready) return;
+  input.dataset.ready = '1';
+  const list = document.getElementById('whyMatches');
+  let hits = [], hi = 0;
+  const pick = h => { input.value = ''; list.hidden = true; whyApplyFilter(); whySelect(h.type, h.key, true); input.blur(); };
+  const draw = () => {
+    const q = input.value.trim().toLowerCase();
+    whyApplyFilter();
+    if (!q) { list.hidden = true; return; }
+    const d = whyData();
+    const all = [];
+    if (whyShow !== 'movement') d.artists.forEach(a => all.push({ type: 'artist', key: a.key, name: a.name, note: whyLifeText(a) || 'artist' }));
+    if (whyShow !== 'artist') d.movements.forEach(m => all.push({ type: 'movement', key: m.key, name: m.name, note: 'movement' }));
+    hits = all.filter(h => h.name.toLowerCase().includes(q))
+      .sort((a, b) => (b.name.toLowerCase().startsWith(q) - a.name.toLowerCase().startsWith(q)) || a.name.localeCompare(b.name)).slice(0, 12);
+    hi = 0;
+    list.innerHTML = hits.length ? hits.map((h, i) => '<button type="button" class="why-match' + (i === 0 ? ' hi' : '') + '" data-i="' + i + '"><b>' + esc(h.name) + '</b><span>' + esc(h.note) + '</span></button>').join('')
+      : '<div class="why-match-none">No artist or movement by that name yet.</div>';
+    list.hidden = false;
+    list.querySelectorAll('[data-i]').forEach(b => b.addEventListener('click', () => pick(hits[+b.dataset.i])));
+  };
+  input.addEventListener('input', draw);
+  input.addEventListener('focus', draw);
+  input.addEventListener('keydown', e => {
+    if (list.hidden || !hits.length) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      hi = (hi + (e.key === 'ArrowDown' ? 1 : hits.length - 1)) % hits.length;
+      list.querySelectorAll('.why-match').forEach((b, i) => b.classList.toggle('hi', i === hi));
+    } else if (e.key === 'Enter') { e.preventDefault(); pick(hits[hi]); }
+    else if (e.key === 'Escape') { list.hidden = true; }
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.why-search')) list.hidden = true; });
+  document.querySelectorAll('.why-seg [data-show]').forEach(b => b.addEventListener('click', () => {
+    whyShow = b.dataset.show;
+    document.querySelectorAll('.why-seg [data-show]').forEach(x => x.classList.toggle('on', x === b));
+    whyApplyFilter();
+    if (input.value.trim()) draw();
+    const d = whyData();
+    // choosing a kind shows one of that kind in the web
+    if (whyShow !== 'all' && whySelected && whySelected.type !== whyShow) {
+      const first = whyShow === 'artist' ? (d.artists.has('Jackson Pollock') ? 'Jackson Pollock' : [...d.artists.keys()][0])
+        : [...d.movements.values()].sort((a, b) => (a.start ?? 1e9) - (b.start ?? 1e9))[0].key;
+      whySelect(whyShow, first, false);
+    }
+  }));
+}
+// the lists below follow the filter: one kind or both, narrowed by what is typed
+function whyApplyFilter() {
+  const pickEl = document.getElementById('whyPick');
+  if (!pickEl) return;
+  pickEl.classList.toggle('show-artist', whyShow === 'artist');
+  pickEl.classList.toggle('show-movement', whyShow === 'movement');
+  const q = (document.getElementById('whySearch').value || '').trim().toLowerCase();
+  pickEl.querySelectorAll('.why-chip, .why-person').forEach(b => {
+    b.style.display = !q || b.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
+
 function whyRenderPicker(d) {
+  whyFilterInit();
   const sel = whySelected;
   const movs = [...d.movements.values()].sort((a, b) => (a.start ?? 1e9) - (b.start ?? 1e9) || a.name.localeCompare(b.name));
   document.getElementById('whyMovements').innerHTML = movs.map(m =>
@@ -5772,6 +5868,7 @@ function whyRenderPicker(d) {
     '</button>').join('');
   document.querySelectorAll('#whyMovements [data-mov]').forEach(b => b.addEventListener('click', () => whySelect('movement', b.dataset.mov, true)));
   document.querySelectorAll('#whyArtists [data-art]').forEach(b => b.addEventListener('click', () => whySelect('artist', b.dataset.art, true)));
+  whyApplyFilter();
 }
 
 function whyRenderFocus(d) {
@@ -5804,8 +5901,8 @@ function whyRenderFocus(d) {
     '</div>';
 
   const legend = sel.type === 'artist'
-    ? '<div class="why-legend"><span><i style="background:' + WHY_COLORS.knew + '"></i>knew</span><span><i style="background:linear-gradient(90deg,' + WHY_COLORS.knew + ' 50%,' + WHY_COLORS.shared + ' 50%)"></i>knew and same movement</span><span><i style="background:' + WHY_COLORS.movement + '"></i>movement</span><span><i style="background:' + WHY_COLORS.shared + '"></i>same movement</span><span><i style="background:' + WHY_COLORS.time + '"></i>working at the same time</span></div>'
-    : '<div class="why-legend"><span><i style="background:' + WHY_COLORS.shared + '"></i>artists in it</span><span><i style="background:' + WHY_COLORS.movement + '"></i>movements at the same time</span></div>';
+    ? '<div class="why-legend"><span>' + whySwatch('knew') + 'friends</span><span>' + whySwatchBoth() + 'friends and same movement</span><span>' + whySwatch('movement') + 'movement</span><span>' + whySwatch('shared') + 'same movement</span><span>' + whySwatch('time') + 'working at the same time</span></div>'
+    : '<div class="why-legend"><span>' + whySwatch('shared') + 'artists in it</span><span>' + whySwatch('movement') + 'movements at the same time</span></div>';
 
   const section = (title, items) => items.length
     ? '<section class="why-list"><h3>' + esc(title) + '</h3>' + items.join('') + '</section>' : '';
@@ -5815,7 +5912,7 @@ function whyRenderFocus(d) {
     '</button>';
   let lists = '';
   if (sel.type === 'artist') {
-    lists += section('Knew', c.knew.map(k => row('artist', k.node.key, k.node.name,
+    lists += section('Friends', c.knew.map(k => row('artist', k.node.key, k.node.name,
       k.note + (k.also.length ? ' · also in ' + k.also.join(', ') : ''))));
     lists += section('Part of', c.movements.map(m => row('movement', m.key, m.name, whySpanText(m))));
     lists += section('Shared a movement with', c.shared.map(s => row('artist', s.node.key, s.node.name, s.via.join(', '))));
@@ -5853,13 +5950,15 @@ function whyRenderFocus(d) {
   svg.append('g').selectAll('line').data(ring.filter(r => r.both)).join('line')
     .attr('x1', r => cx + offsetOf(r).x).attr('y1', r => cy + offsetOf(r).y)
     .attr('x2', r => r.x + offsetOf(r).x).attr('y2', r => r.y + offsetOf(r).y)
-    .attr('stroke', WHY_COLORS.shared).attr('stroke-width', 2.4).attr('stroke-opacity', 0.8);
+    .attr('stroke', WHY_COLORS.shared).attr('stroke-width', WHY_WIDTH.shared).attr('stroke-opacity', 0.95)
+    .attr('stroke-linecap', 'round').attr('stroke-dasharray', WHY_DASH.shared);
   svg.append('g').selectAll('line').data(ring).join('line')
     .attr('x1', r => cx - (r.both ? offsetOf(r).x : 0)).attr('y1', r => cy - (r.both ? offsetOf(r).y : 0))
     .attr('x2', r => r.x - (r.both ? offsetOf(r).x : 0)).attr('y2', r => r.y - (r.both ? offsetOf(r).y : 0))
-    .attr('stroke', r => WHY_COLORS[r.rel]).attr('stroke-width', r => r.rel === 'knew' ? 2.4 : 1.4)
-    .attr('stroke-opacity', r => r.rel === 'time' ? 0.45 : 0.75)
-    .attr('stroke-dasharray', r => r.rel === 'time' ? '3 4' : null);
+    .attr('stroke', r => WHY_COLORS[r.rel]).attr('stroke-width', r => WHY_WIDTH[r.rel])
+    .attr('stroke-opacity', r => r.rel === 'time' ? 0.6 : 0.95)
+    .attr('stroke-linecap', 'round')
+    .attr('stroke-dasharray', r => WHY_DASH[r.rel]);
 
   const nodeR = phone ? 17 : 21;
   const gNodes = svg.append('g').selectAll('g').data(ring).join('g')

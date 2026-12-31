@@ -2636,7 +2636,7 @@
       <div class="view-header">
         <div>
           <h1>Museums</h1>
-          <p id="museumsCount">See where the art lives</p>
+          <p id="museumsCount">See where the art I&#39;ve experienced currently lives</p>
         </div>
         <div class="header-controls">
           <button class="btn-add" id="addMuseumBtn">+ Add Museum</button>
@@ -7215,7 +7215,7 @@ function renderPlaces(kind) {
   const countEl = document.getElementById(isSite ? 'sitesCount' : 'museumsCount');
   const noun = isSite ? 'site' : 'museum';
   if (!isSite) {
-    countEl.textContent = 'See where the art lives';
+    countEl.textContent = "See where the art I've experienced currently lives";
     // country list from the museums themselves; the filter and search narrow the cards
     const sel = document.getElementById('museumCountry');
     const input = document.getElementById('museumSearch');

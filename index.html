@@ -735,7 +735,7 @@
     /* scattered card pages share the artworks page's look */
     #artistsGrid.scatter-cards, #museumsGrid.scatter-cards, #patronsGrid.scatter-cards, .cultural-scroll .cultural-grid.scatter-cards {
       display: block !important; position: relative; overflow-x: hidden;
-      padding: 12px 0 calc(env(safe-area-inset-bottom, 0px) + 80vh) !important;
+      padding: 12px 0 calc(env(safe-area-inset-bottom, 0px) + 48px) !important;
       max-width: none !important; gap: 0 !important;
     }
     #cardSheet { position: fixed; inset: 0; z-index: 900; background: rgba(250,248,244,0.0); display: flex; align-items: flex-end; justify-content: center; pointer-events: none; transition: background 0.35s ease; }
@@ -754,6 +754,7 @@
     .why-seg button + button { border-left: 1px solid var(--border); }
     .why-seg button.on { background: #1f1f1f; color: #fff; }
     .why-drop { font-size: 16px; max-width: 180px; }
+    .why-empty { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 20px; color: var(--text-muted); margin: 40px 0 10px; }
     .why-search { position: relative; flex: 1 1 220px; max-width: 360px; }
     .why-search input { width: 100%; box-sizing: border-box; border: 1px solid var(--border); border-radius: 999px; padding: 9px 16px; font: inherit; font-size: 16px; background: #fff; color: #1f1f1f; }
     .why-search input:focus { outline: none; border-color: #1f1f1f; }
@@ -1079,7 +1080,7 @@
       display: block;
       position: relative;
       /* enough runway for the last picture to reach the middle of the screen */
-      padding: 12px 0 80vh;
+      padding: 12px 0 48px;
       overflow-x: hidden;
     }
     .sc-item {
@@ -1825,7 +1826,8 @@
       border-radius: 50%;
       border: 1px solid var(--border-light);
       background: var(--bg-main);
-      color: var(--text-muted);
+      color: #1f1f1f;
+      display: flex; align-items: center; justify-content: center; padding: 0;
       font-family: 'Playfair Display', Georgia, serif;
       font-size: 19px;
       line-height: 1;
@@ -2310,7 +2312,7 @@
       /* the scattered gallery sets its own sides, and needs room below the last
          picture so it can rise to the middle of the screen and come into colour */
       #galleryGrid.scatter {
-        padding: 12px 0 calc(env(safe-area-inset-bottom, 0px) + 80vh) !important;
+        padding: 12px 0 calc(env(safe-area-inset-bottom, 0px) + 48px) !important;
       }
       #galleryScroll, #museumsScroll, #artistsScroll, #patronsScroll, #sitesScroll {
         overflow: visible !important;
@@ -2865,7 +2867,7 @@
 
 <!-- Tooltip -->
 <!-- Back to the top of whichever page you are on -->
-<button type="button" id="toTopBtn" aria-label="Back to top" title="Back to top">&uarr;</button>
+<button type="button" id="toTopBtn" aria-label="Back to top" title="Back to top"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16.5V4M4.5 9.5L10 4l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 
 <div class="tooltip hidden" id="tooltip">
   <div class="tooltip-title" id="tooltipTitle"></div>
@@ -4879,7 +4881,7 @@ function switchView(name) {
   if (name === 'home') document.body.classList.remove('has-scrolled');
 
   if (name === 'timeline') renderTimeline();
-  if (name === 'cluster') renderWhy();
+  if (name === 'cluster') { whySelected = null; renderWhy(); }
   if (name === 'gallery') renderGallery();
   if (name === 'artists') renderArtists();
   if (name === 'patrons') renderPatrons();
@@ -5876,11 +5878,10 @@ function whySpanText(mv) {
 
 function renderWhy() {
   const d = whyData();
-  if (!whySelected || !(whySelected.type === 'artist' ? d.artists.has(whySelected.key) : d.movements.has(whySelected.key))) {
-    whySelected = d.artists.has('Jackson Pollock') ? { type: 'artist', key: 'Jackson Pollock' }
-      : { type: 'artist', key: [...d.artists.keys()][0] };
-  }
+  if (whySelected && !(whySelected.type === 'artist' ? d.artists.has(whySelected.key) : d.movements.has(whySelected.key))) whySelected = null;
   whyRenderPicker(d);
+  // nothing chosen yet: just the invitation
+  if (!whySelected) { document.getElementById('whyFocus').innerHTML = '<p class="why-empty">Filter to an artist or movement</p>'; return; }
   whyRenderFocus(d);
 }
 
@@ -5976,7 +5977,7 @@ function whyRenderPicker(d) {
       mDrop.addEventListener('change', () => { if (mDrop.value) whySelect('movement', mDrop.value, true); });
     }
   }
-  const sel = whySelected;
+  const sel = whySelected || {};
   const movs = [...d.movements.values()].sort((a, b) => (a.start ?? 1e9) - (b.start ?? 1e9) || a.name.localeCompare(b.name));
   document.getElementById('whyMovements').innerHTML = movs.map(m =>
     '<button type="button" class="why-chip' + (sel.type === 'movement' && sel.key === m.key ? ' on' : '') +
@@ -6362,13 +6363,17 @@ function updateScatter() {
     document.querySelectorAll('.scatter').forEach(grid => {
     if (!grid.offsetParent) return;
     const sc = grid.parentElement;
+    // near the end there is no room to scroll the last pictures up to the middle,
+    // so once the bottom of the page is in view they all arrive
+    const gb = grid.getBoundingClientRect().bottom;
     // Measure against what is actually on screen: on a phone the whole page
     // scrolls, on a desktop only the gallery box does.
     const box = sc.getBoundingClientRect();
     const top = Math.max(box.top, 0);
     const bottom = Math.min(box.bottom, window.innerHeight);
     const height = Math.max(1, bottom - top);
-    const mid = top + height * 0.5;
+    let mid = top + height * 0.5;
+    if (gb <= bottom + 40) mid = Math.max(mid, gb);
     grid.querySelectorAll('.sc-item').forEach(el => {
       const r = el.getBoundingClientRect();
       const centre = r.top + r.height * 0.35;

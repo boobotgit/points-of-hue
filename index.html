@@ -731,11 +731,11 @@
     .where-none { padding: 30px 4px; color: var(--text-muted); font-style: italic; }
     @media (max-width: 700px) { .where-filter { padding: 0 16px; } }
     /* no adding from the site, and the artworks page is always scattered */
-    .btn-add, #galleryMode, .museum-card-actions, .cultural-card .btn-edit, .cultural-card .btn-delete { display: none !important; }
+    .btn-add, #galleryMode, #sortBy, .museum-card-actions, .cultural-card .btn-edit, .cultural-card .btn-delete { display: none !important; }
     /* scattered card pages share the artworks page's look */
     #artistsGrid.scatter-cards, #museumsGrid.scatter-cards, #patronsGrid.scatter-cards, .cultural-scroll .cultural-grid.scatter-cards {
       display: block !important; position: relative; overflow-x: hidden;
-      padding: 12px 0 calc(env(safe-area-inset-bottom, 0px) + 48px) !important;
+      padding: 12px 0 calc(env(safe-area-inset-bottom, 0px) + 84px) !important;
       max-width: none !important; gap: 0 !important;
     }
     #cardSheet { position: fixed; inset: 0; z-index: 900; background: rgba(250,248,244,0.0); display: flex; align-items: flex-end; justify-content: center; pointer-events: none; transition: background 0.35s ease; }
@@ -1080,7 +1080,7 @@
       display: block;
       position: relative;
       /* enough runway for the last picture to reach the middle of the screen */
-      padding: 12px 0 48px;
+      padding: 12px 0 84px;
       overflow-x: hidden;
     }
     .sc-item {
@@ -2312,7 +2312,7 @@
       /* the scattered gallery sets its own sides, and needs room below the last
          picture so it can rise to the middle of the screen and come into colour */
       #galleryGrid.scatter {
-        padding: 12px 0 calc(env(safe-area-inset-bottom, 0px) + 48px) !important;
+        padding: 12px 0 calc(env(safe-area-inset-bottom, 0px) + 84px) !important;
       }
       #galleryScroll, #museumsScroll, #artistsScroll, #patronsScroll, #sitesScroll {
         overflow: visible !important;
@@ -6194,7 +6194,7 @@ function renderGallery() {
   const fMovement = document.getElementById('filterMovement').value;
   const fArtist = document.getElementById('filterArtist').value;
   const fMuseum = document.getElementById('filterMuseum').value;
-  const fSort = document.getElementById('sortBy').value;
+  const fSort = 'year-asc';   // always in the order they were made; no sorting menu
 
   // Populate filter dropdowns
   const movements = [...new Set(artworks.map(a => a.movement).filter(Boolean))].sort();
@@ -6373,7 +6373,14 @@ function updateScatter() {
     const bottom = Math.min(box.bottom, window.innerHeight);
     const height = Math.max(1, bottom - top);
     let mid = top + height * 0.5;
-    if (gb <= bottom + 40) mid = Math.max(mid, gb);
+    // As the end of the page nears, the line pictures arrive at slides down to the
+    // bottom of the screen, so the last ones finish sharp, full size and in colour.
+    const scroller = sc.scrollHeight > sc.clientHeight + 4 ? sc : document.scrollingElement;
+    const viewH = scroller === sc ? sc.clientHeight : (window.visualViewport ? window.visualViewport.height : window.innerHeight);
+    const left = Math.max(0, scroller.scrollHeight - scroller.scrollTop - viewH);
+    const near = Math.max(0, Math.min(1, 1 - left / (height * 0.7)));
+    mid = mid + (Math.max(bottom, gb) - mid) * near;
+    if (left < 8) mid = Math.max(mid, gb + height);
     grid.querySelectorAll('.sc-item').forEach(el => {
       const r = el.getBoundingClientRect();
       const centre = r.top + r.height * 0.35;

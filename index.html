@@ -731,7 +731,7 @@
     .where-none { padding: 30px 4px; color: var(--text-muted); font-style: italic; }
     @media (max-width: 700px) { .where-filter { padding: 0 16px; } }
     /* no adding from the site, and the artworks page is always scattered */
-    .btn-add, #galleryMode, #sortBy, #eraJump, .museum-card-actions, .cultural-card .btn-edit, .cultural-card .btn-delete { display: none !important; }
+    .btn-add, #galleryMode, #sortBy, #eraJump, #tlDetails, #tlToList, .museum-card-actions, .cultural-card .btn-edit, .cultural-card .btn-delete { display: none !important; }
     /* scattered card pages share the artworks page's look */
     #artistsGrid.scatter-cards, #museumsGrid.scatter-cards, #patronsGrid.scatter-cards, .cultural-scroll .cultural-grid.scatter-cards {
       display: block !important; position: relative; overflow-x: hidden;
@@ -754,6 +754,11 @@
     .why-seg button + button { border-left: 1px solid var(--border); }
     .why-seg button.on { background: #1f1f1f; color: #fff; }
     .why-drop { font-size: 16px; max-width: 180px; }
+    .tl-pop-kind { font-size: 11.5px; letter-spacing: 0.04em; color: var(--text-dim); display: flex; align-items: center; gap: 7px; }
+    .tl-pop-kind i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    .tl-pop-title { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 24px; margin: 8px 0 4px; color: #1a1a1a; }
+    .tl-pop-sub { font-size: 13px; color: var(--text-muted); margin: 0 0 10px; }
+    .tl-pop-text { font-size: 15px; line-height: 1.6; color: #2b2b2b; margin: 12px 0 0; }
     /* on every page the search sits on its own line, under the filters */
     .why-filter .why-search, #galleryControls .why-search { flex: 1 1 100%; max-width: 420px; }
     #galleryControls { flex-wrap: wrap; }
@@ -5548,8 +5553,18 @@ function renderTimeline() {
         const dx = Math.abs(xf(d.year) - mx);
         if (dx < best) { best = dx; hit = d; }
       });
+    } else if (lane) {
+      // a bar: movement, artist or kingdom
+      spanSel.data().forEach(d => {
+        if (d.lane !== lane.key || hit) return;
+        if (my >= d._y - 2 && my <= d._y + SPAN_ROW + 1 && mx >= d._x1 - 4 && mx <= d._x2 + 4) hit = d;
+      });
     }
-    if (tlFocus != null && hit) { tlOpenItem(hit, items); return; }
+    if (hit) {
+      tlPopup(hit, laneByKey[hit.lane]);
+      if (tlFocus == null) focusOn(hit.span ? Math.round(hit.start + Math.min(25, (hit.end - hit.start) / 2)) : hit.year);
+      return;
+    }
     let yr;
     if (hit) yr = hit.year;
     else if (tlFocus == null) yr = tlOverYear(mx, left, plotW);
@@ -5594,6 +5609,7 @@ function tlFilterInit() {
     // make sure its line is showing, then zoom to it
     if (tlShow !== 'all' && tlShow !== it.lane) setShow('all');
     tlFocusOn(yearOf(it));
+    tlPopup(it, tlLanes().find(l => l.key === it.lane));
     const v = document.getElementById('timelineView');
     window.scrollTo({ top: 0, behavior: 'smooth' });
     if (v && v.scrollHeight > v.clientHeight + 4) v.scrollTo({ top: 0, behavior: 'smooth' });
@@ -5719,6 +5735,25 @@ function tlRenderDetails(items, lanes) {
     });
   });
   box.querySelectorAll('.tl-jump').forEach(b => b.addEventListener('click', () => tlFocusOn(+b.dataset.y)));
+}
+
+// A tap on the timeline opens a pop-up: an artwork opens its own panel,
+// anything else shows its dates and a short Wikipedia summary.
+async function tlPopup(item, lane) {
+  if (!item) return;
+  if (item.artwork) { openDetailPanel(item.artwork); return; }
+  const when = item.span ? formatYear(item.start) + ' – ' + (item.open ? 'today' : formatYear(item.end)) : formatYear(item.year);
+  const kind = lane ? lane.label : '';
+  const card = document.createElement('div');
+  card.className = 'tl-pop';
+  card.innerHTML = '<div class="tl-pop-kind"><i style="background:' + esc(item.color || '#888') + '"></i>' + esc(kind) + ' · ' + esc(when) + '</div>' +
+    '<h3 class="tl-pop-title">' + esc(item.label) + '</h3>' +
+    (item.sub ? '<p class="tl-pop-sub">' + esc(item.sub) + '</p>' : '') +
+    '<p class="tl-pop-text">Looking it up…</p>';
+  openCardSheet(card, null);
+  const text = await fetchWikiExtract(wikiTitleFor(item.label, item.wiki));
+  const p = card.querySelector('.tl-pop-text');
+  if (p) p.textContent = text || 'No summary found for this one yet.';
 }
 
 // An artwork opens its panel; anything else unfolds its Wikipedia summary in the list

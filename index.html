@@ -5886,7 +5886,7 @@ function renderWhy() {
   if (whySelected && !(whySelected.type === 'artist' ? d.artists.has(whySelected.key) : d.movements.has(whySelected.key))) whySelected = null;
   whyRenderPicker(d);
   // nothing chosen yet: just the invitation
-  if (!whySelected) { document.getElementById('whyFocus').innerHTML = '<p class="why-empty">Filter to an artist or movement</p><p class="why-empty-note">click on the names and movements that appear to connect more dots</p>'; return; }
+  if (!whySelected) { document.getElementById('whyFocus').innerHTML = '<p class="why-empty">filter to an artist or a movement to create your own mapping.</p><p class="why-empty-note">click anything in the map to see more connections.</p>'; return; }
   whyRenderFocus(d);
 }
 

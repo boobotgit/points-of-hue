@@ -730,6 +730,8 @@
     .where-filter .filter-select { font-size: 16px; }
     .where-none { padding: 30px 4px; color: var(--text-muted); font-style: italic; }
     @media (max-width: 700px) { .where-filter { padding: 0 16px; } }
+    /* no adding from the site, and the artworks page is always scattered */
+    .btn-add, #galleryMode { display: none !important; }
     .tl-filter { padding: 0 28px; margin: 0 0 14px; position: relative; z-index: 60; }
     @media (max-width: 700px) { .tl-filter { padding: 0 16px; } .why-seg button { padding: 8px 11px; } }
     .why-filter { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 4px 0 18px; }
@@ -2577,8 +2579,13 @@
       <div class="view-header">
         <div>
           <h1>Artists</h1>
-          <p id="artistsCount">The hands behind the work</p>
+          <p id="artistsCount">See who has made the art I&#39;ve experienced in the order of their birth year</p>
         </div>
+      </div>
+      <div class="why-filter where-filter">
+        <select class="filter-select why-drop" id="artFilterArtist" aria-label="Artist"><option value="">Artists</option></select>
+        <select class="filter-select why-drop" id="artFilterWork" aria-label="Artwork"><option value="">Artworks</option></select>
+        <select class="filter-select why-drop" id="artFilterMovement" aria-label="Movement"><option value="">Movements</option></select>
       </div>
       <div id="artistsScroll"><div id="artistsGrid"></div></div>
     </section>
@@ -6253,8 +6260,7 @@ function renderGallery() {
 /* ---- Gallery: scattered view ---- */
 const GALLERY_MODE_KEY = 'artatlas_gallery_mode';
 function getGalleryMode() {
-  try { return localStorage.getItem(GALLERY_MODE_KEY) === 'list' ? 'list' : 'scatter'; }
-  catch (e) { return 'scatter'; }
+  return 'scatter';   // the scattered view only
 }
 function setGalleryMode(mode) {
   try { localStorage.setItem(GALLERY_MODE_KEY, mode); } catch (e) {}
@@ -6677,12 +6683,34 @@ function renderArtists() {
     if (!groups.has(name)) groups.set(name, []);
     groups.get(name).push(a);
   });
-  const artists = [...groups.entries()]
+  // in order of birth year; anyone without a known birth year comes last
+  const born = name => { const w = whyData().artists.get(name); return w && w.born != null ? w.born : 1e9; };
+  let artists = [...groups.entries()]
     .map(([name, works]) => ({ name, works }))
-    .sort((x, y) => x.name.localeCompare(y.name));
+    .sort((x, y) => born(x.name) - born(y.name) || x.name.localeCompare(y.name));
 
-  document.getElementById('artistsCount').textContent =
-    artists.length === 0 ? 'No artists yet' : `${artists.length} artist${artists.length !== 1 ? 's' : ''}`;
+  document.getElementById('artistsCount').textContent = "See who has made the art I've experienced in the order of their birth year";
+  // three menus: one artist, the maker of one artwork, or everyone in one movement
+  const fA = document.getElementById('artFilterArtist'), fW = document.getElementById('artFilterWork'), fM = document.getElementById('artFilterMovement');
+  if (fA) {
+    const keep = [fA.value, fW.value, fM.value];
+    const opt = (v, t) => '<option value="' + esc(v) + '">' + esc(t) + '</option>';
+    fA.innerHTML = '<option value="">Artists</option>' + artists.map(a => opt(a.name, a.name)).join('');
+    fW.innerHTML = '<option value="">Artworks</option>' + artworks.slice().sort((a, b) => a.title.localeCompare(b.title)).map(a => opt(a.id, a.title + (a.artist ? ' · ' + a.artist : ''))).join('');
+    fM.innerHTML = '<option value="">Movements</option>' + [...new Set(artworks.map(a => a.movement).filter(Boolean))].sort((a, b) => a.localeCompare(b)).map(m => opt(m, m)).join('');
+    [fA.value, fW.value, fM.value] = keep;
+    if (!fA.dataset.ready) {
+      fA.dataset.ready = '1';
+      [fA, fW, fM].forEach(sel => sel.addEventListener('change', () => {
+        // one menu at a time
+        [fA, fW, fM].forEach(o => { if (o !== sel) o.value = ''; });
+        renderArtists();
+      }));
+    }
+    if (fA.value) artists = artists.filter(a => a.name === fA.value);
+    else if (fW.value) { const w = artworks.find(a => a.id === fW.value); artists = artists.filter(a => w && a.works.includes(w)); }
+    else if (fM.value) artists = artists.filter(a => a.works.some(w => w.movement === fM.value));
+  }
 
   if (artists.length === 0) {
     grid.innerHTML = `<div class="empty-state">

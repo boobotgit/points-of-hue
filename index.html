@@ -726,6 +726,10 @@
     .why-row-detail { display: block; font-size: 12px; color: var(--text-muted); margin-top: 2px; line-height: 1.4; }
     .why-row:hover .why-row-name { color: #000; text-decoration: underline; text-underline-offset: 3px; }
     .why-none { color: var(--text-muted); font-style: italic; }
+    .where-filter { padding: 0 28px; margin: 0 0 14px; }
+    .where-filter .filter-select { font-size: 16px; }
+    .where-none { padding: 30px 4px; color: var(--text-muted); font-style: italic; }
+    @media (max-width: 700px) { .where-filter { padding: 0 16px; } }
     .tl-filter { padding: 0 28px; margin: 0 0 14px; position: relative; z-index: 60; }
     @media (max-width: 700px) { .tl-filter { padding: 0 16px; } .why-seg button { padding: 8px 11px; } }
     .why-filter { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 4px 0 18px; }
@@ -2629,10 +2633,16 @@
       <div class="view-header">
         <div>
           <h1>Museums</h1>
-          <p id="museumsCount">Places you've explored</p>
+          <p id="museumsCount">See where the art lives</p>
         </div>
         <div class="header-controls">
           <button class="btn-add" id="addMuseumBtn">+ Add Museum</button>
+        </div>
+      </div>
+      <div class="why-filter where-filter">
+        <select class="filter-select" id="museumCountry" aria-label="Country"><option value="">All countries</option></select>
+        <div class="why-search">
+          <input id="museumSearch" type="search" placeholder="Search museums, cities or art…" autocomplete="off" aria-label="Search museums">
         </div>
       </div>
       <div id="museumsScroll"><div id="museumsGrid"></div></div>
@@ -7148,15 +7158,46 @@ function renderMuseums() { renderPlaces('museum'); }
 // Museums and sites share a card; only the filter and the target grid differ.
 function renderPlaces(kind) {
   const isSite = kind === 'site';
-  const museums = getMuseums()
+  let museums = getMuseums()
     .filter(m => (m.type === 'site') === isSite)
     .sort((a, b) => a.name.localeCompare(b.name));
   const grid = document.getElementById(isSite ? 'sitesGrid' : 'museumsGrid');
   const countEl = document.getElementById(isSite ? 'sitesCount' : 'museumsCount');
   const noun = isSite ? 'site' : 'museum';
-  countEl.textContent = museums.length === 0
-    ? ('No ' + noun + 's yet')
-    : (museums.length + ' ' + noun + (museums.length !== 1 ? 's' : ''));
+  if (!isSite) {
+    countEl.textContent = 'See where the art lives';
+    // country list from the museums themselves; the filter and search narrow the cards
+    const sel = document.getElementById('museumCountry');
+    const input = document.getElementById('museumSearch');
+    if (sel && !sel.dataset.ready) {
+      sel.dataset.ready = '1';
+      sel.addEventListener('change', () => renderPlaces('museum'));
+      input.addEventListener('input', () => renderPlaces('museum'));
+    }
+    if (sel) {
+      const keep = sel.value;
+      const countries = [...new Set(museums.map(m => (m.country || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+      sel.innerHTML = '<option value="">All countries</option>' + countries.map(c => '<option value="' + esc(c) + '">' + esc(c) + ' (' + museums.filter(m => (m.country || '').trim() === c).length + ')</option>').join('');
+      sel.value = countries.includes(keep) ? keep : '';
+      const country = sel.value;
+      const q = (input.value || '').trim().toLowerCase();
+      const total = museums.length;
+      museums = museums.filter(m => {
+        if (country && (m.country || '').trim() !== country) return false;
+        if (!q) return true;
+        const hay = [m.name, m.city, m.country, m.notes].concat(getArtworksForMuseum(m).flatMap(a => [a.title, a.artist])).join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+      if (total && !museums.length) {
+        grid.innerHTML = '<div class="where-none">No museums match that yet.</div>';
+        return;
+      }
+    }
+  } else {
+    countEl.textContent = museums.length === 0
+      ? ('No ' + noun + 's yet')
+      : (museums.length + ' ' + noun + (museums.length !== 1 ? 's' : ''));
+  }
 
   if (museums.length === 0) {
     grid.innerHTML = `<div class="empty-state">

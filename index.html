@@ -3125,6 +3125,15 @@ const HISTORY_EVENTS = [
   {"year":1841,"label":"Paint in a tube","category":"invention","wiki":"John Goffe Rand"},
   {"year":1886,"label":"Automobile","category":"invention","wiki":"Benz Patent-Motorwagen"},
   {"year":1955,"label":"Acrylic artists’ paint","category":"invention","wiki":"Acrylic paint"},
+  {"year":1430,"label":"Oil paint perfected (Flanders)","category":"invention","wiki":"Oil painting"},
+  {"year":1839,"label":"Camera: first practical photographs","category":"invention","wiki":"Daguerreotype"},
+  {"year":1895,"label":"Moving image: first public film screening","category":"invention","wiki":"Auguste and Louis Lumière"},
+  {"year":1930,"label":"Alkyd enamel paint","category":"invention","wiki":"Alkyd"},
+  {"year":1956,"label":"Artificial intelligence named as a field","category":"invention","wiki":"Dartmouth workshop"},
+  {"year":1975,"label":"Digital camera","category":"invention","wiki":"Digital camera"},
+  {"year":1984,"label":"3D printing","category":"invention","wiki":"3D printing"},
+  {"year":2008,"label":"Blockchain","category":"invention","wiki":"Blockchain"},
+  {"year":2022,"label":"GenAI: image and text generators go public","category":"invention","wiki":"Generative artificial intelligence"},
 ];
 
 // One line per strand of history, drawn in this order under the artworks.
@@ -5273,6 +5282,9 @@ function tlItems() {
     if (a.year == null) return;
     items.push({ lane: 'art', label: a.title, year: a.year, sub: a.artist || '', artwork: a, color: TL_COLORS.art });
   });
+  // works shown on the timeline only (not in the collection pages); they open their Wikipedia summary
+  [{ year: 1070, label: 'Bayeux Tapestry', sub: 'embroidered in England, c. 1070s', wiki: 'Bayeux Tapestry' }]
+    .forEach(t => items.push({ lane: 'art', label: t.label, year: t.year, sub: t.sub, wiki: t.wiki, color: TL_COLORS.art }));
   whyData().artists.forEach(ar => {
     if (ar.born == null) return;
     items.push({ lane: 'artist', label: ar.name, start: ar.born,

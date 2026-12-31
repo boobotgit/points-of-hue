@@ -336,8 +336,8 @@
       font-size: 12px;
       color: var(--text-dim);
       margin-top: 3px;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      text-transform: lowercase;
     }
     .header-controls {
       display: flex;
@@ -731,7 +731,7 @@
     .where-none { padding: 30px 4px; color: var(--text-muted); font-style: italic; }
     @media (max-width: 700px) { .where-filter { padding: 0 16px; } }
     /* no adding from the site, and the artworks page is always scattered */
-    .btn-add, #galleryMode, #sortBy, .museum-card-actions, .cultural-card .btn-edit, .cultural-card .btn-delete { display: none !important; }
+    .btn-add, #galleryMode, #sortBy, #eraJump, .museum-card-actions, .cultural-card .btn-edit, .cultural-card .btn-delete { display: none !important; }
     /* scattered card pages share the artworks page's look */
     #artistsGrid.scatter-cards, #museumsGrid.scatter-cards, #patronsGrid.scatter-cards, .cultural-scroll .cultural-grid.scatter-cards {
       display: block !important; position: relative; overflow-x: hidden;
@@ -2602,6 +2602,9 @@
         <select class="filter-select why-drop" id="artFilterArtist" aria-label="Artist"><option value="">Artists</option></select>
         <select class="filter-select why-drop" id="artFilterWork" aria-label="Artwork"><option value="">Artworks</option></select>
         <select class="filter-select why-drop" id="artFilterMovement" aria-label="Movement"><option value="">Movements</option></select>
+        <div class="why-search">
+          <input id="artistSearch" type="search" placeholder="Search artists, artworks or movements…" autocomplete="off" aria-label="Search artists">
+        </div>
       </div>
       <div id="artistsScroll"><div id="artistsGrid"></div></div>
     </section>
@@ -6825,6 +6828,15 @@ function renderArtists() {
         renderArtists();
       }));
     }
+    const sIn = document.getElementById('artistSearch');
+    if (sIn && !sIn.dataset.ready) { sIn.dataset.ready = '1'; sIn.addEventListener('input', renderArtists); }
+    const q = sIn ? sIn.value.trim().toLowerCase() : '';
+    if (q) artists = artists.filter(a => {
+      const bio = ARTIST_BIO[a.name];
+      const hay = [a.name].concat(a.works.flatMap(w => [w.title, w.movement, w.location]),
+        bio ? [bio.born, bio.worked].concat(bio.movements || [], bio.mediums || []) : []).join(' ').toLowerCase();
+      return hay.includes(q);
+    });
     if (fA.value) artists = artists.filter(a => a.name === fA.value);
     else if (fW.value) { const w = artworks.find(a => a.id === fW.value); artists = artists.filter(a => w && a.works.includes(w)); }
     else if (fM.value) artists = artists.filter(a => a.works.some(w => w.movement === fM.value));

@@ -726,6 +726,8 @@
     .why-row-detail { display: block; font-size: 12px; color: var(--text-muted); margin-top: 2px; line-height: 1.4; }
     .why-row:hover .why-row-name { color: #000; text-decoration: underline; text-underline-offset: 3px; }
     .why-none { color: var(--text-muted); font-style: italic; }
+    .tl-filter { padding: 0 28px; margin: 0 0 14px; position: relative; z-index: 60; }
+    @media (max-width: 700px) { .tl-filter { padding: 0 16px; } .why-seg button { padding: 8px 11px; } }
     .why-filter { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 4px 0 18px; }
     .why-seg { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; background: #fff; }
     .why-seg button { background: none; border: none; padding: 8px 15px; font: inherit; font-size: 13px; color: #333; cursor: pointer; }
@@ -2463,7 +2465,7 @@
       <div class="view-header">
         <div>
           <h1>Timeline</h1>
-          <p id="timelineCount">Click to see a 50-year block of history</p>
+          <p id="timelineCount">See the context surrounding movements, artists, and artworks</p>
         </div>
         <div class="header-controls">
           <select class="filter-select" id="eraJump">
@@ -2479,6 +2481,18 @@
             <option value="1950">Abstract Expressionism</option>
             <option value="2000">Contemporary</option>
           </select>
+        </div>
+      </div>
+      <div class="why-filter tl-filter">
+        <div class="why-seg" role="group" aria-label="Show">
+          <button type="button" data-tlshow="all" class="on">All</button>
+          <button type="button" data-tlshow="movement">Movements</button>
+          <button type="button" data-tlshow="artist">Artists</button>
+          <button type="button" data-tlshow="art">Artworks</button>
+        </div>
+        <div class="why-search">
+          <input id="tlSearch" type="search" placeholder="Search the timeline…" autocomplete="off" aria-label="Search the timeline">
+          <div id="tlMatches" class="why-matches" hidden></div>
         </div>
       </div>
       <div id="tlBarSentinel" aria-hidden="true"></div>
@@ -5201,10 +5215,11 @@ function tlLanes() {
     const l = EVENT_LANES.find(x => x.key === k);
     if (l) lanes.push({ key: k, label: l.label, color: TL_COLORS[k] || '#777' });
   });
-  // Artistic movements lead, kingdoms close, the rest run alphabetically between
-  const first = lanes.filter(l => l.key === 'movement');
+  // Movements, artists and artworks lead, kingdoms close, the rest run alphabetically between
+  const lead = ['movement', 'artist', 'art'];
+  const first = lead.map(k => lanes.find(l => l.key === k)).filter(Boolean);
   const last = lanes.filter(l => l.key === 'kingdom');
-  const rest = lanes.filter(l => l.key !== 'movement' && l.key !== 'kingdom').sort((x, y) => x.label.localeCompare(y.label));
+  const rest = lanes.filter(l => !lead.includes(l.key) && l.key !== 'kingdom').sort((x, y) => x.label.localeCompare(y.label));
   return first.concat(rest, last);
 }
 
@@ -5234,6 +5249,7 @@ function tlItems() {
 }
 
 function renderTimeline() {
+  tlFilterInit();
   const area = document.getElementById('timelineArea');
   const svgEl = document.getElementById('timelineSvg');
   const coarse = window.matchMedia('(pointer: coarse)').matches;
@@ -5242,7 +5258,7 @@ function renderTimeline() {
   const left = phone ? 78 : 140;
   const right = phone ? 10 : 30;
   const plotW = Math.max(120, W - left - right);
-  const lanes = tlLanes();
+  const lanes = tlLanes().filter(l => tlShow === 'all' || l.key === tlShow);
   const laneByKey = Object.fromEntries(lanes.map(l => [l.key, l]));
   const items = tlItems().filter(it => laneByKey[it.lane]);
 
@@ -5512,6 +5528,63 @@ function renderTimeline() {
   finish();
 }
 
+let tlShow = 'all';
+function tlFilterInit() {
+  const input = document.getElementById('tlSearch');
+  if (!input || input.dataset.ready) return;
+  input.dataset.ready = '1';
+  const list = document.getElementById('tlMatches');
+  const KIND = { movement: 'movement', artist: 'artist', art: 'artwork', kingdom: 'kingdom' };
+  let hits = [], hi = 0;
+  const yearOf = it => it.span ? Math.round(it.start + Math.min(25, (it.end - it.start) / 2)) : it.year;
+  const when = it => it.span ? formatYear(it.start) + '–' + (it.open ? 'today' : formatYear(it.end)) : formatYear(it.year);
+  const pick = it => {
+    input.value = ''; list.hidden = true; input.blur();
+    // make sure its line is showing, then zoom to it
+    if (tlShow !== 'all' && tlShow !== it.lane) setShow('all');
+    tlFocusOn(yearOf(it));
+    const v = document.getElementById('timelineView');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (v && v.scrollHeight > v.clientHeight + 4) v.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  const draw = () => {
+    const q = input.value.trim().toLowerCase();
+    if (!q) { list.hidden = true; return; }
+    const lanes = Object.fromEntries(tlLanes().map(l => [l.key, l]));
+    hits = tlItems().filter(it => lanes[it.lane] && (tlShow === 'all' || it.lane === tlShow))
+      .filter(it => it.label.toLowerCase().includes(q) || (it.sub || '').toLowerCase().includes(q))
+      .sort((a, b) => (b.label.toLowerCase().startsWith(q) - a.label.toLowerCase().startsWith(q)) || a.label.localeCompare(b.label))
+      .slice(0, 14);
+    hi = 0;
+    list.innerHTML = hits.length ? hits.map((it, i) => '<button type="button" class="why-match' + (i === 0 ? ' hi' : '') + '" data-i="' + i + '"><b>' + esc(it.label) + '</b><span>' +
+      esc((KIND[it.lane] || (lanes[it.lane] ? lanes[it.lane].label.toLowerCase() : '')) + ' · ' + when(it)) + '</span></button>').join('')
+      : '<div class="why-match-none">Nothing on the timeline by that name yet.</div>';
+    list.hidden = false;
+    list.querySelectorAll('[data-i]').forEach(b => b.addEventListener('click', () => pick(hits[+b.dataset.i])));
+  };
+  input.addEventListener('input', draw);
+  input.addEventListener('focus', draw);
+  input.addEventListener('keydown', e => {
+    if (list.hidden || !hits.length) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      hi = (hi + (e.key === 'ArrowDown' ? 1 : hits.length - 1)) % hits.length;
+      list.querySelectorAll('.why-match').forEach((b, i) => b.classList.toggle('hi', i === hi));
+    } else if (e.key === 'Enter') { e.preventDefault(); pick(hits[hi]); }
+    else if (e.key === 'Escape') { list.hidden = true; }
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.tl-filter .why-search')) list.hidden = true; });
+  const setShow = k => {
+    tlShow = k;
+    document.querySelectorAll('[data-tlshow]').forEach(x => x.classList.toggle('on', x.dataset.tlshow === k));
+    renderTimeline();
+  };
+  document.querySelectorAll('[data-tlshow]').forEach(b => b.addEventListener('click', () => {
+    setShow(b.dataset.tlshow);
+    if (input.value.trim()) draw();
+  }));
+}
+
 function tlFocusOn(year) {
   if (!tlApi) { tlFocus = tlClampCentre(year); renderTimeline(); return; }
   tlApi.focusOn(year);
@@ -5526,7 +5599,7 @@ function tlUpdateChrome(items, lanes) {
   const count = document.getElementById('timelineCount');
   if (tlFocus == null) {
     bar.classList.add('hidden');
-    count.textContent = 'Click to see a 50-year block of history';
+    count.textContent = 'See the context surrounding movements, artists, and artworks';
   } else {
     bar.classList.remove('hidden');
     document.getElementById('tlRange').textContent =
